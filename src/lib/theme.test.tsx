@@ -60,6 +60,9 @@ describe("the palette", () => {
     walk("src");
     expect(bad).toEqual([]);
   });
+  it("lets Tailwind use the border colour (for outlines such as the empty XP blocks)", () => {
+    expect(css).toMatch(/--color-border:\s*var\(--border\)/);
+  });
   it("puts the soft glow on the bottom edge, from the bottom glow token and nothing else", () => {
     const body = css.match(/\nbody\s*{([^}]*)}/)![1];
     expect(body).toMatch(/radial-gradient\(ellipse [\d.]+% [\d.]+% at 50% 10\d%, var\(--glow-bottom\)/);

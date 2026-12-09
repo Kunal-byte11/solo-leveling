@@ -14,7 +14,9 @@ export function XpBar({ xp, xpToNext }: { xp: number; xpToNext: number }) {
       {Array.from({ length: SEGMENTS }, (_, i) => (
         <span
           key={i}
-          className={`h-[14px] flex-1 ${i < filled ? "bg-glow shadow-[0_0_6px_var(--glow-soft)]" : "bg-line"}`}
+          data-filled={i < filled}
+          // An empty block is an outline in the border colour, so the whole bar is easy to see before it fills.
+          className={`h-[14px] flex-1 border ${i < filled ? "border-glow bg-glow" : "border-border"}`}
         />
       ))}
     </div>

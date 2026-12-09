@@ -30,6 +30,7 @@
   --color-panel: var(--panel);
   --color-glow: var(--glow);
   --color-line: var(--line);
+  --color-border: var(--border);
   --color-muted: var(--muted);
   --color-danger: var(--danger);
   --color-gold: var(--gold);
@@ -58,8 +59,9 @@
 .glow-text {
   text-shadow: 0 0 22px var(--glow-soft);
 }
+/* The one glow on the Status screen: the rank letter's box. */
 [data-rank][data-rank-glow] {
-  box-shadow: 0 0 18px color-mix(in srgb, var(--rank) 40%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--rank) 45%, transparent);
 }
 html {
   color-scheme: dark;
