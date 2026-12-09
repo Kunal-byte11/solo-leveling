@@ -181,6 +181,15 @@ describe("the DSA quest shows how many of the day's problems are logged", () => 
     expect(within(card("dsa")).queryByTestId("quest-count")).not.toBeInTheDocument();
   });
 });
+describe("the rank badge on the Quests screen", () => {
+  it("shows the rank letter in its rank colour with a thin accent border", () => {
+    render(<QuestsView />);
+    const badge = screen.getByLabelText("Rank E");
+    expect(badge).toHaveAttribute("data-rank", "E");
+    expect(badge.className).toMatch(/\bborder\b/);
+    expect(badge.className).toMatch(/\bborder-glow\b/);
+  });
+});
 describe("quest card labels", () => {
   it("shows the Bonus label at 13px", () => {
     render(<QuestsView />);

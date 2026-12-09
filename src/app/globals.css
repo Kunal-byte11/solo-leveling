@@ -44,7 +44,7 @@
   --font-mono: var(--font-jetbrains);
   --font-display: var(--font-rajdhani);
 }
-/* The rank letter takes its rank's colour. */
+/* The rank letter takes its rank's colour. Its thin border stays the accent colour (border-glow on the badge). */
 [data-rank="E"] { --rank: var(--rank-e); }
 [data-rank="D"] { --rank: var(--rank-d); }
 [data-rank="C"] { --rank: var(--rank-c); }
@@ -53,7 +53,6 @@
 [data-rank="S"] { --rank: var(--rank-s); }
 [data-rank] {
   color: var(--rank);
-  border-color: var(--rank);
 }
 /* A glow on text, for the one big number that carries a screen's glow (for example the level in the level-up screen). */
 .glow-text {

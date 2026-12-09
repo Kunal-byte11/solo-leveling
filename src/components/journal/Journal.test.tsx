@@ -156,7 +156,8 @@ describe("the PIN screen", () => {
     for (let i = 0; i < 5; i++) {
       type(await screen.findByLabelText("PIN"), "9999");
       fireEvent.click(screen.getByRole("button", { name: "Open" }));
-      await waitFor(() => expect((pinBox() as HTMLInputElement).value).toBe(""));
+      // Wait until the PIN has been checked, so the next try is not typed while the last one is still being worked out.
+      await waitFor(() => expect(screen.getByLabelText("Enter PIN")).toHaveAttribute("aria-busy", "false"));
     }
     expect(await screen.findByRole("alert")).toHaveTextContent(/Too many tries. Wait \d+ seconds/);
     type(pinBox(), PIN);

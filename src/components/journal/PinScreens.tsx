@@ -55,7 +55,7 @@ export function PinLock({ record, onUnlock, onForgot }: { record: PinRecord; onU
     } else setWrong(tries);
   }
   return (
-    <form onSubmit={submit} className="system-panel max-w-sm space-y-4 p-4" aria-label="Enter PIN">
+    <form onSubmit={submit} aria-busy={busy} className="system-panel max-w-sm space-y-4 p-4" aria-label="Enter PIN">
       {pinInput({ id: "journal-pin", label: "PIN", value: pin, onChange: setPin, autoFocus: true })}
       {paused ? (
         <p role="alert" className="text-sm text-danger">

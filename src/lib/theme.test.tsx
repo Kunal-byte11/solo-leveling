@@ -34,6 +34,11 @@ describe("the palette", () => {
   it("gives every rank in the game a colour rule", () => {
     for (const { rank } of RANKS) expect(css, rank).toMatch(new RegExp(`\\[data-rank="${rank}"\\]\\s*{\\s*--rank:\\s*var\\(--rank-${rank.toLowerCase()}\\)`));
   });
+  it("colours only the rank letter, so the badge's thin border stays the accent colour", () => {
+    const rule = css.match(/\n\[data-rank\]\s*{([^}]*)}/)![1];
+    expect(rule).toMatch(/color:\s*var\(--rank\)/);
+    expect(rule).not.toMatch(/border/);
+  });
   it("gives pop-up windows a solid panel (no transparency) and all four brackets", () => {
     expect(tokens["panel-solid"]).toMatch(/^#[0-9a-f]{6}$/i);
     expect(css).toMatch(/\.system-panel\[data-opaque="true"\]\s*{\s*background:\s*var\(--panel-solid\)/);

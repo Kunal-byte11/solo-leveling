@@ -26,12 +26,12 @@ export function Checkbox({
   onChange: (v: boolean) => void;
 }) {
   return (
-    <label className="flex cursor-pointer items-center gap-3 text-sm">
+    <label className="flex min-h-7 cursor-pointer items-center gap-3 text-sm">
       <input
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="h-4 w-4 accent-[var(--glow)]"
+        className="h-7 w-7 shrink-0 accent-[var(--glow)]"
       />
       {label}
     </label>

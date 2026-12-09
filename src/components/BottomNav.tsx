@@ -30,7 +30,7 @@ export function BottomNav() {
                 }`}
               >
                 {active ? (
-                  <span aria-hidden className="absolute inset-x-0 top-0 h-[2px] bg-glow shadow-[0_0_8px_var(--glow)]" />
+                  <span aria-hidden className="absolute inset-x-0 top-0 h-[2px] bg-glow" />
                 ) : null}
                 <NavIcon name={icon} />
                 {label}

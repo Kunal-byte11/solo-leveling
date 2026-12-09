@@ -77,7 +77,7 @@ describe("(2) the DSA quest card shows the problem, an Open problem link and a t
   it("shows a timer that starts at zero out of ten minutes", async () => {
     mount(store());
     await loaded();
-    expect(screen.getByTestId("dsa-card-timer")).toHaveTextContent(`00:00:00 / ${DSA_MIN_MINUTES}:00`);
+    expect(screen.getByTestId("dsa-card-timer")).toHaveTextContent("00:00:00");
   });
   it("opening the link from the card marks it opened and starts the timer", async () => {
     const [a] = ids(1);
@@ -731,6 +731,65 @@ describe("the holiday plan on screen: 2 new, 2 redo, 1 from memory", () => {
     await waitFor(() => expect(redoCard()).toHaveAttribute("data-state", "done"));
     expect(s.dsaRows.at(-1)).toMatchObject({ problemId: "dsa-30", slot: "bonus", result: "memory" });
     expect(dsaCard()).not.toHaveAttribute("data-state", "done");
+  });
+});
+describe("the card's link buttons and timer", () => {
+  it("makes Open problem and Learn this topic at least 44px tall, as bordered buttons", async () => {
+    mount(store());
+    await loaded();
+    const line = within(dsaCard().closest("li")!);
+    for (const name of [/Open problem/, /Learn this topic/]) {
+      const a = line.getByRole("link", { name });
+      expect(a.className, String(name)).toMatch(/min-h-\[44px\]/);
+      expect(a.className, String(name)).toMatch(/\bborder\b/);
+    }
+  });
+  it("puts the timer on its own line", async () => {
+    mount(store());
+    await loaded();
+    const timer = within(dsaCard().closest("li")!).getByTestId("dsa-card-timer");
+    expect(timer.className).toMatch(/\bbasis-full\b/);
+    expect(timer.closest("a")).toBeNull();
+  });
+});
+describe("both timer thresholds on the card", () => {
+  const thresholds = () => [...screen.getByTestId("dsa-card-thresholds").children] as HTMLElement[];
+  it("shows 5:00 for Saw the solution and Redid it from memory, and 10:00 for the other two", async () => {
+    mount(store());
+    await loaded();
+    expect(thresholds().map((li) => li.textContent?.replace(/^[✓·]\s*/, ""))).toEqual([
+      `${DSA_SHORT_MIN_MINUTES}:00 Saw the solution or Redid it from memory`,
+      `${DSA_MIN_MINUTES}:00 Solved alone or Solved with hints`,
+    ]);
+  });
+  it("starts with neither reached, and the timer on its own line above them", async () => {
+    mount(store());
+    await loaded();
+    expect(thresholds().map((li) => li.dataset.reached)).toEqual(["false", "false"]);
+    const line = screen.getByTestId("dsa-card-line");
+    const order = [...line.children].map((c) => (c as HTMLElement).dataset.testid).filter(Boolean);
+    expect(order.indexOf("dsa-card-timer")).toBeLessThan(order.indexOf("dsa-card-thresholds"));
+  });
+  it("ticks each one off as its time is worked: first 5, then 10", async () => {
+    const [a] = ids(1);
+    work(a, DSA_SHORT_MIN_MINUTES);
+    mount(store());
+    await loaded();
+    expect(thresholds().map((li) => li.dataset.reached)).toEqual(["true", "false"]);
+    expect(thresholds()[0].textContent).toMatch(/^✓/);
+  });
+  it("shows both reached after 10 minutes, and neither before the link was opened", async () => {
+    const [a] = ids(1);
+    work(a, DSA_MIN_MINUTES);
+    const { unmount } = mount(store());
+    await loaded();
+    expect(thresholds().map((li) => li.dataset.reached)).toEqual(["true", "true"]);
+    unmount();
+    window.localStorage.clear();
+    work(a, 30, false);
+    mount(store());
+    await loaded();
+    expect(thresholds().map((li) => li.dataset.reached)).toEqual(["false", "false"]);
   });
 });
 describe("'Learn this topic' on the card", () => {
