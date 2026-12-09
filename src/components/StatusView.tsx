@@ -24,6 +24,8 @@ export function StatusView() {
             <div className="flex items-center gap-6">
               <div
                 aria-label={`Rank ${rank}`}
+                data-rank={rank}
+                data-rank-glow
                 className="flex h-32 w-32 shrink-0 items-center justify-center border border-glow font-display text-8xl font-bold text-glow shadow-[0_0_18px_var(--glow-soft)]"
               >
                 {rank}

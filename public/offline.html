@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Offline | Solo Leveling System</title>
 <style>
-  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #050914; color: #d8e6ff; font-family: system-ui, sans-serif; }
-  main { max-width: 26rem; padding: 1.5rem; border: 1px solid #3b9cff; box-shadow: 0 0 14px rgba(59,156,255,.35); }
-  h1 { margin: 0 0 .5rem; font-size: 1.25rem; letter-spacing: .12em; text-transform: uppercase; color: #3b9cff; }
-  p { margin: 0 0 1rem; color: #9fb6da; line-height: 1.5; }
-  button { background: none; border: 1px solid #3b9cff; color: #3b9cff; padding: .6rem 1rem; font: inherit; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+  /* Same names and values as :root in src/app/globals.css. A test keeps them equal. */
+  :root { --background: #07050f; --foreground: #ece6ff; --border: #6d3df0; --glow: #a78bfa; --glow-soft: rgba(167, 139, 250, 0.4); --muted: #a79bc9; }
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: var(--background); color: var(--foreground); font-family: system-ui, sans-serif; }
+  main { max-width: 26rem; padding: 1.5rem; border: 1px solid var(--border); box-shadow: 0 0 14px var(--glow-soft); }
+  h1 { margin: 0 0 .5rem; font-size: 1.25rem; letter-spacing: .12em; text-transform: uppercase; color: var(--glow); }
+  p { margin: 0 0 1rem; color: var(--muted); line-height: 1.5; }
+  button { background: none; border: 1px solid var(--glow); color: var(--glow); padding: .6rem 1rem; font: inherit; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
 </style>
 </head>
 <body>

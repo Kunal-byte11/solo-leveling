@@ -37,3 +37,10 @@ describe("StatusView", () => {
     expect(screen.getByText("0 / 100 XP")).toBeInTheDocument();
   });
 });
+describe("rank colour", () => {
+  it("marks the rank letter with its rank, so the theme can colour it", () => {
+    render(<StatusView />);
+    const badge = screen.getByLabelText("Rank E");
+    expect(badge).toHaveAttribute("data-rank", "E");
+  });
+});

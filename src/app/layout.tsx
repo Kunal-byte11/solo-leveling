@@ -5,6 +5,7 @@ import { BottomNav } from "@/components/BottomNav";
 import { LevelUpOverlay } from "@/components/LevelUpOverlay";
 import { RegisterServiceWorker } from "@/components/RegisterServiceWorker";
 import { SupabaseGame } from "@/components/SupabaseGame";
+import { THEME_BACKGROUND } from "@/lib/theme";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050914",
+  themeColor: THEME_BACKGROUND,
   viewportFit: "cover",
 };
 

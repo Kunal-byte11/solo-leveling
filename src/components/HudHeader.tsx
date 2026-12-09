@@ -25,6 +25,7 @@ export function HudHeader() {
     <section className="system-panel flex flex-wrap items-center gap-x-6 gap-y-4 p-4">
       <div
         aria-label={`Rank ${rank}`}
+        data-rank={rank}
         className="flex h-24 w-24 shrink-0 items-center justify-center border border-glow font-display text-6xl font-bold text-glow"
       >
         {rank}

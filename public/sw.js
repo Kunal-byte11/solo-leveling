@@ -1,6 +1,6 @@
 // Caches the app shell only: static assets and page HTML. Quest data, logins and every
 // cross-origin request (Supabase, YouTube) always go to the network and are never stored.
-const CACHE = "shell-v1";
+const CACHE = "shell-v2";
 const PRECACHE = ["/offline.html", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
