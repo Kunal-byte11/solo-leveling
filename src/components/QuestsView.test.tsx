@@ -181,3 +181,11 @@ describe("the DSA quest shows how many of the day's problems are logged", () => 
     expect(within(card("dsa")).queryByTestId("quest-count")).not.toBeInTheDocument();
   });
 });
+describe("quest card labels", () => {
+  it("shows the Bonus label at 13px", () => {
+    render(<QuestsView />);
+    const label = within(card("redo")).getByTestId("quest-badge");
+    expect(label).toHaveTextContent("Bonus");
+    expect(label.className).toMatch(/text-\[13px\]/);
+  });
+});

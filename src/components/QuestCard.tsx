@@ -62,7 +62,7 @@ export function QuestCard({ quest, index, state, onSelect, hint, count, locked, 
               </span>
             ) : null}
             {quest.required ? null : (
-              <span className="border border-dashed border-line px-1.5 py-0.5 font-mono text-xs uppercase tracking-wider text-muted">
+              <span data-testid="quest-badge" className="border border-dashed border-line px-1.5 py-0.5 font-mono text-[13px] uppercase tracking-wider text-muted">
                 {quest.slug === "gym" ? "Optional" : "Bonus"}
               </span>
             )}
