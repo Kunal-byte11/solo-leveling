@@ -34,6 +34,12 @@ describe("the palette", () => {
   it("gives every rank in the game a colour rule", () => {
     for (const { rank } of RANKS) expect(css, rank).toMatch(new RegExp(`\\[data-rank="${rank}"\\]\\s*{\\s*--rank:\\s*var\\(--rank-${rank.toLowerCase()}\\)`));
   });
+  it("gives pop-up windows a solid panel (no transparency) and all four brackets", () => {
+    expect(tokens["panel-solid"]).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(css).toMatch(/\.system-panel\[data-opaque="true"\]\s*{\s*background:\s*var\(--panel-solid\)/);
+    expect(css).toMatch(/\.system-panel\[data-brackets="all"\]::before/);
+    for (const c of ["tl", "tr", "bl", "br"]) expect(css).toContain(`.bracket[data-corner="${c}"]`);
+  });
   it("puts the soft glow on the bottom edge, from the bottom glow token and nothing else", () => {
     const body = css.match(/\nbody\s*{([^}]*)}/)![1];
     expect(body).toMatch(/radial-gradient\(ellipse [\d.]+% [\d.]+% at 50% 10\d%, var\(--glow-bottom\)/);

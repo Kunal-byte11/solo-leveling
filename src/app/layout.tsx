@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, JetBrains_Mono, Rajdhani } from "next/font/google";
 import "./globals.css";
 import { BottomNav } from "@/components/BottomNav";
+import { DailyQuestPopup } from "@/components/DailyQuestPopup";
 import { LevelUpOverlay } from "@/components/LevelUpOverlay";
 import { RegisterServiceWorker } from "@/components/RegisterServiceWorker";
 import { SupabaseGame } from "@/components/SupabaseGame";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-[calc(68px+env(safe-area-inset-bottom)+24px)]">{children}</main>
         <BottomNav />
         <LevelUpOverlay />
+        <DailyQuestPopup />
         <RegisterServiceWorker />
         </SupabaseGame>
       </body>

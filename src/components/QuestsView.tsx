@@ -13,6 +13,7 @@ import {
 import { DSA_DAILY_RESULTS, REDO_AFTER_DAYS } from "@/lib/dsa/config";
 import { bonusSlot } from "@/lib/dsa/daily";
 import { dsaView } from "@/lib/dsa/state";
+import { displayQuest } from "@/lib/quests/display";
 import type { StoredQuest } from "@/lib/storage/types";
 import { GateBanner } from "./GateBanner";
 import { HudHeader } from "./HudHeader";
@@ -39,11 +40,7 @@ export function QuestsView() {
 
   const progress = useMemo(() => deriveProgress(history, dsaRows), [history, dsaRows]);
   const view = useMemo(() => (day ? dsaView(DSA_ROADMAP, history, dsaRows, day) : null), [day, history, dsaRows]);
-  // A DSA quest made earlier today, before the holiday setting, still says 2. Show today's real number.
-  const shown = (q: StoredQuest): StoredQuest =>
-    q.slug === "dsa" && !q.completedAt
-      ? { ...q, title: `DSA: solve and log ${DSA_DAILY_RESULTS} problems`, params: { ...q.params, target: DSA_DAILY_RESULTS } }
-      : q;
+  const shown = displayQuest;
   const required = quests.filter((q) => q.required);
   const requiredDone = required.filter((q) => q.completedAt).length;
   const allDone = required.length > 0 && requiredDone === required.length;

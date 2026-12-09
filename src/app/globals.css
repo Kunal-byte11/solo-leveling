@@ -4,6 +4,7 @@
   --background: #07050f;
   --foreground: #ece6ff; /* text */
   --panel: rgba(20, 12, 40, 0.75);
+  --panel-solid: #110a22; /* the panel colour over the background with nothing showing through, for pop-up windows */
   --border: #6d3df0; /* panel border */
   --line: #2a1d5c; /* dim border: dividers, empty bars, inputs */
   --glow: #a78bfa; /* accent */
@@ -53,6 +54,10 @@
   color: var(--rank);
   border-color: var(--rank);
 }
+/* A glow on text, for the one big number that carries a screen's glow (for example the level in the level-up screen). */
+.glow-text {
+  text-shadow: 0 0 22px var(--glow-soft);
+}
 [data-rank][data-rank-glow] {
   box-shadow: 0 0 18px color-mix(in srgb, var(--rank) 40%, transparent);
 }
@@ -101,6 +106,25 @@ body {
   border-top: 0;
 }
 
+/* A pop-up window: nothing behind it shows through, and all four corners have brackets. */
+.system-panel[data-opaque="true"] {
+  background: var(--panel-solid);
+}
+.system-panel[data-brackets="all"]::before,
+.system-panel[data-brackets="all"]::after {
+  display: none;
+}
+.bracket {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--glow);
+  pointer-events: none;
+}
+.bracket[data-corner="tl"] { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
+.bracket[data-corner="tr"] { top: -2px; right: -2px; border-left: 0; border-bottom: 0; }
+.bracket[data-corner="bl"] { bottom: -2px; left: -2px; border-right: 0; border-top: 0; }
+.bracket[data-corner="br"] { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
 /* Accent: used sparingly, only for the one thing to do next. */
 .system-panel[data-accent="true"] {
   border-color: var(--glow);
