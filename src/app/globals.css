@@ -125,6 +125,14 @@ body {
 .bracket[data-corner="tr"] { top: -2px; right: -2px; border-left: 0; border-bottom: 0; }
 .bracket[data-corner="bl"] { bottom: -2px; left: -2px; border-right: 0; border-top: 0; }
 .bracket[data-corner="br"] { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
+/* Keyboard focus: a 2px ring in the accent colour on everything that can take focus (buttons, links, fields,
+   scrolling lists), in place of the browser's own (blue) ring. Text boxes marked outline-none show focus with an accent
+   border instead. The ring appears at once: it is left out of the colour transition that links and buttons have. */
+:focus-visible:not(.outline-none) {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+  transition-property: color, background-color, border-color, fill, stroke;
+}
 /* Accent: used sparingly, only for the one thing to do next. */
 .system-panel[data-accent="true"] {
   border-color: var(--glow);

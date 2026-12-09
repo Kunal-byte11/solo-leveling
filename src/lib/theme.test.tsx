@@ -40,6 +40,26 @@ describe("the palette", () => {
     expect(css).toMatch(/\.system-panel\[data-brackets="all"\]::before/);
     for (const c of ["tl", "tr", "bl", "br"]) expect(css).toContain(`.bracket[data-corner="${c}"]`);
   });
+  it("draws keyboard focus as a 2px ring in the accent colour, on everything that can take focus", () => {
+    const rule = css.match(/\n:focus-visible:not\(\.outline-none\)\s*{([^}]*)}/)![1];
+    expect(rule).toMatch(/outline:\s*2px solid var\(--glow\)/);
+    expect(rule).not.toMatch(/#|rgb|blue/i);
+    // the ring is not part of a colour transition, so it is the accent from the first frame
+    expect(rule).toMatch(/transition-property:[^;]*\bcolor\b/);
+    expect(rule).not.toMatch(/transition-property:[^;]*outline/);
+  });
+  it("uses no Tailwind blue anywhere, and no other focus colour", () => {
+    const bad: string[] = [];
+    const walk = (dir: string) => {
+      for (const f of readdirSync(path.join(root, dir))) {
+        const rel = path.join(dir, f);
+        if (statSync(path.join(root, rel)).isDirectory()) walk(rel);
+        else if (/\.tsx?$/.test(f) && !/\.test\./.test(f) && /(?:ring|outline|border|bg|text|accent|fill|stroke|shadow)-(?:blue|sky|cyan|indigo)-|focus(?:-visible)?:(?:ring|outline)-/.test(readFileSync(path.join(root, rel), "utf8"))) bad.push(rel);
+      }
+    };
+    walk("src");
+    expect(bad).toEqual([]);
+  });
   it("puts the soft glow on the bottom edge, from the bottom glow token and nothing else", () => {
     const body = css.match(/\nbody\s*{([^}]*)}/)![1];
     expect(body).toMatch(/radial-gradient\(ellipse [\d.]+% [\d.]+% at 50% 10\d%, var\(--glow-bottom\)/);
