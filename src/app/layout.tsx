@@ -4,6 +4,7 @@ import "./globals.css";
 import { BottomNav } from "@/components/BottomNav";
 import { DailyQuestPopup } from "@/components/DailyQuestPopup";
 import { LevelUpOverlay } from "@/components/LevelUpOverlay";
+import { PenaltyScreen } from "@/components/PenaltyScreen";
 import { RegisterServiceWorker } from "@/components/RegisterServiceWorker";
 import { SupabaseGame } from "@/components/SupabaseGame";
 import { THEME_BACKGROUND } from "@/lib/theme";
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-[calc(68px+env(safe-area-inset-bottom)+24px)]">{children}</main>
         <BottomNav />
         <LevelUpOverlay />
+        <PenaltyScreen />
         <DailyQuestPopup />
         <RegisterServiceWorker />
         </SupabaseGame>

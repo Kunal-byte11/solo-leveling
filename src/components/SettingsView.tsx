@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/client";
 import credits from "@/data/gym/credits.json";
 import { PageTitle } from "./PageTitle";
 import { usePlayer } from "./PlayerProvider";
+import { PreviewButtons } from "./PreviewButtons";
 import { SystemPanel } from "./SystemPanel";
 
 const button =
@@ -122,6 +123,7 @@ export function SettingsView() {
             <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap border border-line p-3 font-mono text-xs text-muted">{credits.licence}</pre>
           </details>
         </SystemPanel>
+        <PreviewButtons />
         <SystemPanel title="Account">
           <button type="button" className={button} disabled={!storage} onClick={signOut}>
             Sign out
