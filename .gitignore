@@ -32,6 +32,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# The example lists the names of the keys, with no values, so it is kept in git.
+!.env.example
 
 # vercel
 .vercel
@@ -42,3 +44,10 @@ next-env.d.ts
 
 # review screenshots
 /screenshots/
+
+# Voice samples to listen to (made by scripts/audition-voice.mjs)
+/audition/
+
+# Music and videos for personal use only: never commit these (copyrighted, and large)
+/music/
+/music-audio/

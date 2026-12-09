@@ -252,7 +252,7 @@ describe("the PIN screen", () => {
       await enter();
       await screen.findByText("Loading...");
       expect(document.body.textContent).not.toMatch(/Day \d|For my family|Best:/);
-      expect(s.journalReads.full).toBe(2);
+      await waitFor(() => expect(s.journalReads.full).toBe(2));
       release();
       expect(await day()).toHaveTextContent("Day 12");
     });

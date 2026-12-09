@@ -107,6 +107,10 @@ body {
   border-top: 0;
 }
 
+/* While the music bar is showing above the bottom menu, leave room for it at the bottom of every page. */
+html[data-mini-player] main {
+  padding-bottom: calc(68px + env(safe-area-inset-bottom) + 24px + 72px);
+}
 /* A pop-up window: nothing behind it shows through, and all four corners have brackets. */
 .system-panel[data-opaque="true"] {
   background: var(--panel-solid);

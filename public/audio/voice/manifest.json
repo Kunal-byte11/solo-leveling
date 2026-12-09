@@ -1,0 +1,180 @@
+{
+  "lines": {
+    "daily-1": {
+      "text": "Notification. <pauses> A new day. A new gate. Rise, and clear it.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "ded9613e450aec74",
+      "bytes": 55484,
+      "madeAt": "2026-12-09T09:40:35.771Z"
+    },
+    "daily-2": {
+      "text": "The System has chosen you. <pauses> Do not waste today.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "5d8143d7a807d6b9",
+      "bytes": 30284,
+      "madeAt": "2026-12-09T09:40:37.043Z"
+    },
+    "daily-3": {
+      "text": "Daily quest has arrived. <pauses> Weakness is only a level you have not passed yet.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "1bd92e25853e0076",
+      "bytes": 44900,
+      "madeAt": "2026-12-09T09:40:38.315Z"
+    },
+    "daily-4": {
+      "text": "Every hunter starts at the bottom. <pauses> Only the ones who show up, climb.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "680bbe9363c2dc4d",
+      "bytes": 36332,
+      "madeAt": "2026-12-09T09:40:39.414Z"
+    },
+    "daily-5": {
+      "text": "Discipline is the strongest power you can awaken. <pauses> Begin.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "2d5943ebe4f4525f",
+      "bytes": 32552,
+      "madeAt": "2026-12-09T09:40:40.682Z"
+    },
+    "daily-6": {
+      "text": "Yesterday is gone. <pauses> Today, you level up.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "c2b900347a4ecf57",
+      "bytes": 29780,
+      "madeAt": "2026-12-09T09:40:41.765Z"
+    },
+    "levelup-1": {
+      "text": "Level up. <pauses> You are stronger than you were yesterday.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "1f22bb4869e7c666",
+      "bytes": 33056,
+      "madeAt": "2026-12-09T09:40:43.021Z"
+    },
+    "levelup-2": {
+      "text": "Level up. <pauses> Every battle you survived made you stronger. Keep climbing.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "458fbbd6bc771124",
+      "bytes": 45908,
+      "madeAt": "2026-12-09T09:40:44.299Z"
+    },
+    "levelup-3": {
+      "text": "Level up. <pauses> The weak fear the grind. You made it your habit.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "58fa1a139fdaf61c",
+      "bytes": 40364,
+      "madeAt": "2026-12-09T09:40:45.510Z"
+    },
+    "levelup-4": {
+      "text": "Level up. <pauses> Do not stop. The next gate is already open.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "001f4854cb572737",
+      "bytes": 39356,
+      "madeAt": "2026-12-09T09:40:46.825Z"
+    },
+    "rankup-1": {
+      "text": "Rank up. <pauses> You were not born strong. You became strong, one day at a time.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "749e20d339bca822",
+      "bytes": 42632,
+      "madeAt": "2026-12-09T09:40:48.227Z"
+    },
+    "rankup-2": {
+      "text": "Rank up. <pauses> Those who doubted you will remember this day.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "beff40c81a976996",
+      "bytes": 32552,
+      "madeAt": "2026-12-09T09:40:49.466Z"
+    },
+    "rankup-3": {
+      "text": "Rank up. <pauses> A new rank. A new gate. Rise further.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "8ec9a11732a7b0a1",
+      "bytes": 43640,
+      "madeAt": "2026-12-09T09:40:50.695Z"
+    },
+    "rankup-4": {
+      "text": "Rank up. <pauses> Power belongs to those who never quit.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "5aa3e77868dc2ba5",
+      "bytes": 30284,
+      "madeAt": "2026-12-09T09:40:51.949Z"
+    },
+    "penalty-1": {
+      "text": "Warning. Penalty quest issued. <pauses> You fell today. Rise tomorrow, stronger.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "38174a664abfe325",
+      "bytes": 47672,
+      "madeAt": "2026-12-09T09:40:53.518Z"
+    },
+    "penalty-2": {
+      "text": "Warning. Penalty quest issued. <pauses> Failure is only data. Get up, and fix it.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "1cd048e2cc075218",
+      "bytes": 50444,
+      "madeAt": "2026-12-09T09:40:54.890Z"
+    },
+    "penalty-3": {
+      "text": "Warning. Penalty quest issued. <pauses> The penalty is small. Quitting would cost far more.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "2168dc44758ce75b",
+      "bytes": 52712,
+      "madeAt": "2026-12-09T09:40:56.558Z"
+    },
+    "penalty-4": {
+      "text": "Warning. Penalty quest issued. <pauses> A hunter does not hide from a mistake. Face it, and move on.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "02d6e151cf2b5e3a",
+      "bytes": 57248,
+      "madeAt": "2026-12-09T09:40:58.145Z"
+    },
+    "timesup-1": {
+      "text": "Time's up. <pauses> The urge has passed. You are the one in control.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "824ea0cd1ebd2374",
+      "bytes": 39356,
+      "madeAt": "2026-12-09T09:40:59.463Z"
+    },
+    "timesup-2": {
+      "text": "Time's up. <pauses> You waited it out. That is real strength.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "851a9bfdc74cb388",
+      "bytes": 35324,
+      "madeAt": "2026-12-09T09:41:00.654Z"
+    },
+    "timesup-3": {
+      "text": "Time's up. <pauses> Every minute you held on, you grew stronger.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "a1f0882a6b9f98af",
+      "bytes": 33056,
+      "madeAt": "2026-12-09T09:41:01.842Z"
+    },
+    "timesup-4": {
+      "text": "Time's up. <pauses> You did not give in. Remember this feeling.",
+      "provider": "gnani",
+      "voice": "Arko",
+      "fingerprint": "3bbb4f07802b7d4f",
+      "bytes": 34820,
+      "madeAt": "2026-12-09T09:41:03.126Z"
+    }
+  }
+}

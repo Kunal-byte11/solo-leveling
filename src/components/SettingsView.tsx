@@ -11,6 +11,7 @@ import { PageTitle } from "./PageTitle";
 import { usePlayer } from "./PlayerProvider";
 import { PreviewButtons } from "./PreviewButtons";
 import { SystemPanel } from "./SystemPanel";
+import { VoicePanel } from "./VoicePanel";
 
 const button =
   "border border-line px-3 py-2 font-mono text-[13px] uppercase tracking-widest hover:border-glow disabled:opacity-40";
@@ -110,6 +111,12 @@ export function SettingsView() {
             Open
           </Link>
         </SystemPanel>
+        <SystemPanel title="Music">
+          <p className="mb-3 text-sm text-muted">Your own songs, kept on this device. Plays while you train.</p>
+          <Link href="/settings/music" className={`${button} inline-block`}>
+            Open
+          </Link>
+        </SystemPanel>
         <SystemPanel title="Credits">
           <p className="text-sm">
             Exercise names, muscles and written steps come from{" "}
@@ -123,6 +130,7 @@ export function SettingsView() {
             <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap border border-line p-3 font-mono text-xs text-muted">{credits.licence}</pre>
           </details>
         </SystemPanel>
+        <VoicePanel />
         <PreviewButtons />
         <SystemPanel title="Account">
           <button type="button" className={button} disabled={!storage} onClick={signOut}>

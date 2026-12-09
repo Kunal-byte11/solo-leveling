@@ -1,9 +1,11 @@
 "use client";
+import { useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { PENALTY_QUEST_MINUTES, PENALTY_XP_PER_MISSED_QUEST } from "@/lib/engine/config";
 import { numberSizeClass } from "@/lib/fit-number";
 import { previewPenalty, useOverlayState } from "@/lib/overlay-state";
 import { PENALTY_TEMPLATE } from "@/lib/quests/templates";
+import { playVoice } from "@/lib/voice/play";
 import { usePlayer } from "./PlayerProvider";
 
 /**
@@ -16,6 +18,9 @@ export function PenaltyScreen() {
   const reduce = useReducedMotion() ?? false;
   const real = penalties.length > 0;
   const open = real || penaltyPreview;
+  useEffect(() => {
+    if (open) playVoice("penalty");
+  }, [open]);
   // A preview uses the game's own numbers and wording, and says so.
   const days = real ? penalties.length : 1;
   const lost = real ? penalties.reduce((n, p) => n + p.lost, 0) : PENALTY_XP_PER_MISSED_QUEST;

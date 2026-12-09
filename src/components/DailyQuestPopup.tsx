@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { closeDaily, openDailyIfDue, useOverlayState } from "@/lib/overlay-state";
 import { displayQuest } from "@/lib/quests/display";
+import { playVoice } from "@/lib/voice/play";
 import { usePlayer } from "./PlayerProvider";
 
 export const KICKER = "[ NOTIFICATION ]";
@@ -25,6 +26,9 @@ function useTyped(text: string, instant: boolean): string {
 function Popup({ reduce, preview, onAccept }: { reduce: boolean; preview: boolean; onAccept: () => void }) {
   const { quests } = usePlayer();
   const typed = useTyped(HEADLINE, reduce);
+  useEffect(() => {
+    playVoice("daily");
+  }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => (e.key === "Escape" || e.key === "Enter") && onAccept();
     window.addEventListener("keydown", onKey);

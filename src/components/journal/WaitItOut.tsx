@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import { WAIT_CHOICES, WAIT_MESSAGE_GRACE_MINUTES, WAIT_VIBRATION_MS } from "@/lib/journal/config";
 import { formatCountdown } from "@/lib/time";
+import { playVoice } from "@/lib/voice/play";
+import { MusicBar } from "../music/MusicBar";
 
 export const WAIT_KEY = "journal-wait";
 /**
@@ -45,7 +47,9 @@ export function WaitItOut({ why, onClose }: { why: string; onClose: () => void }
   const over = endAt !== null && left === 0;
   // The phone buzzes once when the time runs out (where the browser allows it; iPhones do not).
   useEffect(() => {
-    if (over) navigator.vibrate?.([...WAIT_VIBRATION_MS]);
+    if (!over) return;
+    navigator.vibrate?.([...WAIT_VIBRATION_MS]);
+    playVoice("timesup");
   }, [over]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
@@ -101,6 +105,7 @@ export function WaitItOut({ why, onClose }: { why: string; onClose: () => void }
           Urges rise, peak and fade, usually within 10 to 15 minutes. You do not have to decide anything else right now. Stand up, drink a glass of water, walk
           around, and breathe out slowly. Then check back in.
         </p>
+        <MusicBar variant="inline" />
         <button type="button" onClick={close} className="h-12 border border-line font-mono text-sm uppercase tracking-widest hover:border-glow">
           {over ? "Done" : "Close"}
         </button>

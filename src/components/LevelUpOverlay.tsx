@@ -5,6 +5,7 @@ import type { PlayerState } from "@/lib/engine/types";
 import { nextRank, rankForLevel } from "@/lib/engine";
 import { readBaseline, statChanges, writeBaseline, type Baseline } from "@/lib/level-baseline";
 import { previewLevel, useOverlayState } from "@/lib/overlay-state";
+import { playVoice } from "@/lib/voice/play";
 import { usePlayer, type LevelUpEvent } from "./PlayerProvider";
 
 /** The CONTINUE button shows up this long after the screen opens. It must be well inside 3 seconds. */
@@ -35,6 +36,9 @@ function Panel({ event, player, reduce, preview, onContinue }: { event: LevelUpE
   const level = useCountUp(from, event.level, reduce);
   const changes = statChanges(baseline, player.stats);
   const [ready, setReady] = useState(false);
+  useEffect(() => {
+    playVoice(event.rankedUp ? "rankup" : "levelup");
+  }, [event.rankedUp]);
   useEffect(() => {
     const id = setTimeout(() => setReady(true), reduce ? 0 : CONTINUE_AFTER_MS);
     return () => clearTimeout(id);

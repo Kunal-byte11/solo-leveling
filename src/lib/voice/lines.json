@@ -1,0 +1,59 @@
+{
+  "moments": {
+    "daily": "The daily quest popup opens",
+    "levelup": "The level-up screen opens",
+    "rankup": "The rank-up screen opens",
+    "penalty": "The penalty screen opens",
+    "timesup": "The wait-it-out timer ends"
+  },
+  "lines": [
+    { "id": "daily-1", "moment": "daily", "text": "Notification. <pauses> A new day. A new gate. Rise, and clear it." },
+    { "id": "daily-2", "moment": "daily", "text": "The System has chosen you. <pauses> Do not waste today." },
+    { "id": "daily-3", "moment": "daily", "text": "Daily quest has arrived. <pauses> Weakness is only a level you have not passed yet." },
+    { "id": "daily-4", "moment": "daily", "text": "Every hunter starts at the bottom. <pauses> Only the ones who show up, climb." },
+    { "id": "daily-5", "moment": "daily", "text": "Discipline is the strongest power you can awaken. <pauses> Begin." },
+    { "id": "daily-6", "moment": "daily", "text": "Yesterday is gone. <pauses> Today, you level up." },
+    { "id": "levelup-1", "moment": "levelup", "text": "Level up. <pauses> You are stronger than you were yesterday." },
+    { "id": "levelup-2", "moment": "levelup", "text": "Level up. <pauses> Every battle you survived made you stronger. Keep climbing." },
+    { "id": "levelup-3", "moment": "levelup", "text": "Level up. <pauses> The weak fear the grind. You made it your habit." },
+    { "id": "levelup-4", "moment": "levelup", "text": "Level up. <pauses> Do not stop. The next gate is already open." },
+    { "id": "rankup-1", "moment": "rankup", "text": "Rank up. <pauses> You were not born strong. You became strong, one day at a time." },
+    { "id": "rankup-2", "moment": "rankup", "text": "Rank up. <pauses> Those who doubted you will remember this day." },
+    { "id": "rankup-3", "moment": "rankup", "text": "Rank up. <pauses> A new rank. A new gate. Rise further." },
+    { "id": "rankup-4", "moment": "rankup", "text": "Rank up. <pauses> Power belongs to those who never quit." },
+    { "id": "penalty-1", "moment": "penalty", "text": "Warning. Penalty quest issued. <pauses> You fell today. Rise tomorrow, stronger." },
+    { "id": "penalty-2", "moment": "penalty", "text": "Warning. Penalty quest issued. <pauses> Failure is only data. Get up, and fix it." },
+    { "id": "penalty-3", "moment": "penalty", "text": "Warning. Penalty quest issued. <pauses> The penalty is small. Quitting would cost far more." },
+    { "id": "penalty-4", "moment": "penalty", "text": "Warning. Penalty quest issued. <pauses> A hunter does not hide from a mistake. Face it, and move on." },
+    { "id": "timesup-1", "moment": "timesup", "text": "Time's up. <pauses> The urge has passed. You are the one in control." },
+    { "id": "timesup-2", "moment": "timesup", "text": "Time's up. <pauses> You waited it out. That is real strength." },
+    { "id": "timesup-3", "moment": "timesup", "text": "Time's up. <pauses> Every minute you held on, you grew stronger." },
+    { "id": "timesup-4", "moment": "timesup", "text": "Time's up. <pauses> You did not give in. Remember this feeling." }
+  ],
+  "gnani": {
+    "model": "timbre-v3.0",
+    "voice": "Arko",
+    "language": "en-IN",
+    "speed": 0.8,
+    "audio_config": { "container": "mp3", "sample_rate": 24000, "bitrate": "64k" }
+  },
+  "sarvam": {
+    "model": "bulbul:v3",
+    "speaker": "shubh",
+    "language_code": "en-IN",
+    "output_audio_codec": "mp3",
+    "speech_sample_rate": 24000,
+    "pace": 0.85,
+    "pitch": -0.4
+  },
+  "deepen": {
+    "enabled": true,
+    "pitch": 0.84,
+    "bass_db": 6,
+    "bass_hz": 110,
+    "echo_ms": [55, 95],
+    "loudness_lufs": -16,
+    "sample_rate": 32000,
+    "bitrate": "56k"
+  }
+}

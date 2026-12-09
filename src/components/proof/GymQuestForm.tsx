@@ -9,6 +9,7 @@ import { swapsFor } from "@/lib/gym/swaps";
 import type { CompletionRecord } from "@/lib/roadmap/pick";
 import { restLeftMs, startRest, type Rest } from "@/lib/timer";
 import { useWakeLock } from "@/lib/wakelock";
+import { MusicBar } from "../music/MusicBar";
 import { ExercisePicker } from "../ExercisePicker";
 import { Instructions } from "../Instructions";
 import { WorkoutBar } from "../WorkoutBar";
@@ -166,6 +167,7 @@ export function GymQuestForm({ draftKey, minSets, routine, day, history, onSubmi
 
   return (
     <form onSubmit={finish} className="space-y-4">
+      <MusicBar variant="inline" />
       {routine ? (
         <label className="flex items-center gap-3">
           <span className="font-mono text-[13px] uppercase tracking-widest text-foreground">Session</span>
