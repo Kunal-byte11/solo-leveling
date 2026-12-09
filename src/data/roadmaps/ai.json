@@ -1,0 +1,3042 @@
+{
+  "id": "ai",
+  "title": "AI Engineer",
+  "version": 1,
+  "stages": [
+    {
+      "id": "p1-foundations",
+      "title": "Phase 1: Python, Git, SQL, FastAPI",
+      "topics": [
+        {
+          "id": "1-python-basics",
+          "title": "Loops, functions, lists & dicts",
+          "group": "Python Basics to Advance",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "1-python-oop",
+          "title": "OOP (Object-Oriented Programming)",
+          "group": "Python Basics to Advance",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "1-python-decorators",
+          "title": "Decorators & generators",
+          "group": "Python Basics to Advance",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "1-python-async",
+          "title": "async / await",
+          "group": "Python Basics to Advance",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "1-python-types",
+          "title": "Type hints & virtual environments",
+          "group": "Python Basics to Advance",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "1-numpy-arrays",
+          "title": "Arrays & vectorization",
+          "group": "NumPy",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "1-numpy-slicing",
+          "title": "Indexing, slicing & broadcasting",
+          "group": "NumPy",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "1-numpy-linalg",
+          "title": "Matrix & math operations",
+          "group": "NumPy",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "1-pandas-df",
+          "title": "Series & DataFrames",
+          "group": "Pandas",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "1-pandas-clean",
+          "title": "Filtering, cleaning & missing data",
+          "group": "Pandas",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "1-pandas-agg",
+          "title": "GroupBy, merges & CSV/Excel ETL",
+          "group": "Pandas",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "1-viz-matplotlib",
+          "title": "Matplotlib basics",
+          "group": "Data Visualization Tools",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "1-viz-seaborn",
+          "title": "Seaborn statistical plots",
+          "group": "Data Visualization Tools",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "1-viz-eda",
+          "title": "Exploratory data charts",
+          "group": "Data Visualization Tools",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "1-pydantic-models",
+          "title": "BaseModel & data validation",
+          "group": "Pydantic",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "1-pydantic-nested",
+          "title": "Nested schemas & custom validators",
+          "group": "Pydantic",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "1-pydantic-structured",
+          "title": "Structured outputs for FastAPI & LLMs",
+          "group": "Pydantic",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "2-git-basics",
+          "title": "Commits, staging & history",
+          "group": "Git & GitHub",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "2-git-branching",
+          "title": "Branching & merging",
+          "group": "Git & GitHub",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "2-git-prs",
+          "title": "Pull requests & code review",
+          "group": "Git & GitHub",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "2-linux-nav",
+          "title": "File navigation & permissions",
+          "group": "Linux & Bash",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "2-linux-pipes",
+          "title": "Pipes, grep & processes",
+          "group": "Linux & Bash",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "2-linux-scripts",
+          "title": "Bash scripting & env variables",
+          "group": "Linux & Bash",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "2-react-jsx",
+          "title": "Components, props & JSX",
+          "group": "React One Shot",
+          "priority": "bonus",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "2-react-hooks",
+          "title": "Hooks (useState, useEffect)",
+          "group": "React One Shot",
+          "priority": "bonus",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "2-react-api",
+          "title": "Fetching APIs & demo UIs",
+          "group": "React One Shot",
+          "priority": "bonus",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "3-fastapi-routes",
+          "title": "Path/query params & routing",
+          "group": "FastAPI",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "3-fastapi-models",
+          "title": "Request/response Pydantic schemas",
+          "group": "FastAPI",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "3-fastapi-async",
+          "title": "Async endpoints & dependencies",
+          "group": "FastAPI",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "3-rest-design",
+          "title": "RESTful resource design",
+          "group": "REST API",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "3-rest-methods",
+          "title": "HTTP methods & status codes",
+          "group": "REST API",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "3-rest-json",
+          "title": "JSON payloads & error handling",
+          "group": "REST API",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "3-auth-apikeys",
+          "title": "API keys & password hashing",
+          "group": "Authentication",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "3-auth-jwt",
+          "title": "JWT tokens",
+          "group": "Authentication",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "3-auth-oauth",
+          "title": "OAuth2 & role-based access",
+          "group": "Authentication",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "3-kafka-topics",
+          "title": "Topics, partitions & brokers",
+          "group": "Kafka Basics",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "3-kafka-prod-cons",
+          "title": "Producers & consumer groups",
+          "group": "Kafka Basics",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "3-kafka-events",
+          "title": "Async background event pipelines",
+          "group": "Kafka Basics",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "3-ws-basics",
+          "title": "WebSockets bidirectional messaging",
+          "group": "WebSocket & Streaming",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "3-sse-streaming",
+          "title": "Server-Sent Events (SSE) for LLM token streaming",
+          "group": "WebSocket & Streaming",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "4-sql-joins",
+          "title": "SELECT, WHERE & Joins",
+          "group": "SQL",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "4-sql-agg",
+          "title": "Aggregations & GROUP BY",
+          "group": "SQL",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "4-sql-windows",
+          "title": "Window functions & CTEs",
+          "group": "SQL",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "4-sql-indexes",
+          "title": "Indexes & schema design",
+          "group": "SQL",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        }
+      ],
+      "playlist": [
+        {
+          "kind": "video",
+          "id": "v-_aWbUudZ5Yo",
+          "youtubeId": "_aWbUudZ5Yo",
+          "label": "Python full course",
+          "title": "Python Full Course for Beginners to Advanced | 12 Hours Complete Tutorial + Python Book",
+          "channel": "Sheryians AI School",
+          "topic": "Python basics to advanced",
+          "seconds": 41715,
+          "role": "core",
+          "note": "Core Python. Skip chapters you already know.",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Introduction & course overview",
+              "topics": []
+            },
+            {
+              "t": 133,
+              "title": "Python history & origin",
+              "topics": []
+            },
+            {
+              "t": 287,
+              "title": "How Python works internally",
+              "topics": []
+            },
+            {
+              "t": 379,
+              "title": "Installation & VS Code setup",
+              "topics": []
+            },
+            {
+              "t": 932,
+              "title": "Comments & variables",
+              "topics": []
+            },
+            {
+              "t": 1519,
+              "title": "Data types in Python",
+              "topics": []
+            },
+            {
+              "t": 2068,
+              "title": "Strings & type conversion",
+              "topics": []
+            },
+            {
+              "t": 3109,
+              "title": "Input & output in Python",
+              "topics": []
+            },
+            {
+              "t": 3551,
+              "title": "Operators in Python (all types)",
+              "topics": []
+            },
+            {
+              "t": 5967,
+              "title": "If-Else & conditional statements",
+              "topics": []
+            },
+            {
+              "t": 8174,
+              "title": "Loops concept in Python",
+              "topics": [
+                "1-python-basics"
+              ]
+            },
+            {
+              "t": 10219,
+              "title": "For loop questions & practice",
+              "topics": [
+                "1-python-basics"
+              ]
+            },
+            {
+              "t": 13237,
+              "title": "While loop questions & mini game",
+              "topics": [
+                "1-python-basics"
+              ]
+            },
+            {
+              "t": 14782,
+              "title": "Functions in Python",
+              "topics": [
+                "1-python-basics"
+              ]
+            },
+            {
+              "t": 16235,
+              "title": "Data structures overview",
+              "topics": [
+                "1-python-basics"
+              ]
+            },
+            {
+              "t": 16418,
+              "title": "Lists in Python",
+              "topics": [
+                "1-python-basics"
+              ]
+            },
+            {
+              "t": 19020,
+              "title": "Tuples in Python",
+              "topics": []
+            },
+            {
+              "t": 19570,
+              "title": "Sets in Python",
+              "topics": []
+            },
+            {
+              "t": 20971,
+              "title": "Dictionaries in Python",
+              "topics": [
+                "1-python-basics"
+              ]
+            },
+            {
+              "t": 23004,
+              "title": "Exception handling",
+              "topics": []
+            },
+            {
+              "t": 24203,
+              "title": "File handling basics",
+              "topics": []
+            },
+            {
+              "t": 24750,
+              "title": "File handling project",
+              "topics": []
+            },
+            {
+              "t": 26657,
+              "title": "Object Oriented Programming (OOP)",
+              "topics": [
+                "1-python-oop"
+              ]
+            },
+            {
+              "t": 33512,
+              "title": "Advanced Python concepts",
+              "topics": [
+                "1-python-decorators"
+              ]
+            },
+            {
+              "t": 36309,
+              "title": "OOPs project — Bank Management System",
+              "topics": [
+                "1-python-oop"
+              ]
+            },
+            {
+              "t": 41690,
+              "title": "Outro & next steps",
+              "topics": []
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "id": "v-AB3J8ufDYHQ",
+          "youtubeId": "AB3J8ufDYHQ",
+          "label": "Git and GitHub (Hindi)",
+          "title": "Complete Git and GitHub Tutorial for Beginners in Hindi (2027) | Full Course",
+          "channel": "CodeWithHarry",
+          "topic": "Git and GitHub",
+          "seconds": 9091,
+          "role": "core",
+          "note": "Hindi. Needed before any project goes on GitHub.",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Gabbar Singh Opening Skit (Sholay Parody)",
+              "topics": []
+            },
+            {
+              "t": 335,
+              "title": "Introduction to Git & GitHub Course",
+              "topics": []
+            },
+            {
+              "t": 408,
+              "title": "What Is Git? (Version Control Explained)",
+              "topics": [
+                "2-git-basics"
+              ]
+            },
+            {
+              "t": 443,
+              "title": "How Linus Torvalds Created Git!",
+              "topics": []
+            },
+            {
+              "t": 559,
+              "title": "Centralised vs Distributed Version Control Systems",
+              "topics": []
+            },
+            {
+              "t": 665,
+              "title": "Git vs GitHub Explained",
+              "topics": []
+            },
+            {
+              "t": 822,
+              "title": "Installing Git on Windows & Mac",
+              "topics": []
+            },
+            {
+              "t": 1187,
+              "title": "How Git Works Internally?",
+              "topics": [
+                "2-git-basics"
+              ]
+            },
+            {
+              "t": 1397,
+              "title": "Hands-on Git Commands (git init, add, commit, status, log)",
+              "topics": [
+                "2-git-basics"
+              ]
+            },
+            {
+              "t": 2143,
+              "title": "Git Scenario 1: Single User Setup & Workflow",
+              "topics": [
+                "2-git-basics"
+              ]
+            },
+            {
+              "t": 2786,
+              "title": "Ignoring Files in Git (.gitignore)",
+              "topics": [
+                "2-git-basics"
+              ]
+            },
+            {
+              "t": 3194,
+              "title": "Tracking Empty Directories (.gitkeep)",
+              "topics": []
+            },
+            {
+              "t": 3358,
+              "title": "Branching in Git (git branch, checkout, switch, merge)",
+              "topics": [
+                "2-git-branching"
+              ]
+            },
+            {
+              "t": 4417,
+              "title": "Resolving Merge Conflicts in Git",
+              "topics": [
+                "2-git-branching"
+              ]
+            },
+            {
+              "t": 4733,
+              "title": "Stashing in Git (git stash & pop)",
+              "topics": [
+                "2-git-branching"
+              ]
+            },
+            {
+              "t": 5164,
+              "title": "Git Tags & Version Releases",
+              "topics": []
+            },
+            {
+              "t": 5348,
+              "title": "Git Rebase Explained (Merge vs Rebase)",
+              "topics": [
+                "2-git-branching"
+              ]
+            },
+            {
+              "t": 5918,
+              "title": "Using GitHub to Host Repositories (Push, Pull, Clone, Remote)",
+              "topics": [
+                "2-git-prs"
+              ]
+            },
+            {
+              "t": 6737,
+              "title": "GitHub Desktop: GUI for Git and GitHub",
+              "topics": []
+            },
+            {
+              "t": 7670,
+              "title": "Using Git & GitHub Inside VS Code",
+              "topics": []
+            },
+            {
+              "t": 8135,
+              "title": "Git Scenario 2: Multi-User Team Setup (Pull Requests & Collaboration)",
+              "topics": [
+                "2-git-prs"
+              ]
+            },
+            {
+              "t": 8853,
+              "title": "Modern Git Workflow Used in Companies",
+              "topics": [
+                "2-git-prs"
+              ]
+            },
+            {
+              "t": 8963,
+              "title": "Conclusion & Next Steps",
+              "topics": []
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "id": "v--58TX3yCHI4",
+          "youtubeId": "-58TX3yCHI4",
+          "label": "REST API primer",
+          "title": "API Full Course for Beginners (2026) | REST APIs | Vishwa Sir | upGrad",
+          "channel": "upGrad",
+          "topic": "REST, HTTP and JSON",
+          "seconds": 4275,
+          "role": "core",
+          "note": "Short primer before FastAPI. It mentions JavaScript, so focus on the HTTP ideas.",
+          "topics": [
+            "3-rest-design",
+            "3-rest-methods",
+            "3-rest-json"
+          ],
+          "chapters": []
+        },
+        {
+          "kind": "video",
+          "id": "v-pGQfWLN2tMY",
+          "youtubeId": "pGQfWLN2tMY",
+          "label": "FastAPI full course (Pydantic, Postgres, Docker)",
+          "title": "FastAPI Full Course: Build & Deploy a Real API (Pydantic + PostgreSQL + Docker)",
+          "channel": "Sheryians AI School",
+          "topic": "FastAPI",
+          "seconds": 31075,
+          "role": "core",
+          "note": "Also teaches Pydantic (2:29:30), SQLAlchemy with PostgreSQL (5:12:30), Docker (7:44:10) and a Render deploy (8:13:15).",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Course Overview & Introduction",
+              "topics": []
+            },
+            {
+              "t": 160,
+              "title": "What is an API? (Client-Server Architecture)",
+              "topics": [
+                "3-rest-design"
+              ]
+            },
+            {
+              "t": 480,
+              "title": "What is FastAPI & Why Developers Love It",
+              "topics": []
+            },
+            {
+              "t": 690,
+              "title": "Virtual Environment Setup & Installation",
+              "topics": [
+                "1-python-types"
+              ]
+            },
+            {
+              "t": 900,
+              "title": "Writing Your First FastAPI Endpoint (main.py & Uvicorn)",
+              "topics": [
+                "3-fastapi-routes"
+              ]
+            },
+            {
+              "t": 1065,
+              "title": "Exploring Interactive Swagger UI (/docs)",
+              "topics": []
+            },
+            {
+              "t": 1440,
+              "title": "HTTP Methods Overview (GET, POST, PUT, DELETE)",
+              "topics": [
+                "3-rest-methods"
+              ]
+            },
+            {
+              "t": 2145,
+              "title": "Loading JSON Data via Helper Function",
+              "topics": [
+                "3-rest-json"
+              ]
+            },
+            {
+              "t": 2580,
+              "title": "Understanding HTTP Status Codes",
+              "topics": [
+                "3-rest-methods"
+              ]
+            },
+            {
+              "t": 3050,
+              "title": "Path Parameters & Error Handling (HTTPException)",
+              "topics": [
+                "3-fastapi-routes",
+                "3-rest-json"
+              ]
+            },
+            {
+              "t": 4380,
+              "title": "Customizing Path Parameters (Descriptions & Validation)",
+              "topics": [
+                "3-fastapi-routes"
+              ]
+            },
+            {
+              "t": 4760,
+              "title": "Introduction to Query Parameters",
+              "topics": [
+                "3-fastapi-routes"
+              ]
+            },
+            {
+              "t": 5115,
+              "title": "Filtering Data with Query Parameters",
+              "topics": [
+                "3-fastapi-routes"
+              ]
+            },
+            {
+              "t": 6230,
+              "title": "Sorting Data (Sort By & Order Logic)",
+              "topics": [
+                "3-fastapi-routes"
+              ]
+            },
+            {
+              "t": 7600,
+              "title": "Implementing Pagination (Offset, Limit & Calculation)",
+              "topics": [
+                "3-fastapi-routes"
+              ]
+            },
+            {
+              "t": 8970,
+              "title": "Pydantic Fundamentals & The Need for Data Validation",
+              "topics": [
+                "1-pydantic-models"
+              ]
+            },
+            {
+              "t": 9420,
+              "title": "Creating Pydantic Base Models & Type Hints",
+              "topics": [
+                "1-python-types",
+                "1-pydantic-models"
+              ]
+            },
+            {
+              "t": 9915,
+              "title": "Adding Field Constraints (gt, lt, min_length)",
+              "topics": [
+                "1-pydantic-models"
+              ]
+            },
+            {
+              "t": 10440,
+              "title": "Email Validation with EmailStr",
+              "topics": []
+            },
+            {
+              "t": 10800,
+              "title": "Custom Validation using @field_validator",
+              "topics": [
+                "1-pydantic-nested"
+              ]
+            },
+            {
+              "t": 11710,
+              "title": "Dynamic Grade Calculation using @computed_field",
+              "topics": [
+                "1-pydantic-nested"
+              ]
+            },
+            {
+              "t": 12080,
+              "title": "Converting Models to Dict using .model_dump()",
+              "topics": []
+            },
+            {
+              "t": 13455,
+              "title": "Building CRUD: Request Body & POST Route (/create-student)",
+              "topics": [
+                "3-fastapi-models"
+              ]
+            },
+            {
+              "t": 15675,
+              "title": "Building CRUD: PUT Route (/update-student with Partial Updates)",
+              "topics": []
+            },
+            {
+              "t": 16845,
+              "title": "Building CRUD: DELETE Route (/delete-student)",
+              "topics": []
+            },
+            {
+              "t": 17610,
+              "title": "Testing Frontends (Streamlit & HTML/CSS UI with CORS)",
+              "topics": []
+            },
+            {
+              "t": 18750,
+              "title": "Connecting FastAPI to PostgreSQL via SQLAlchemy",
+              "topics": []
+            },
+            {
+              "t": 19050,
+              "title": "Database URL, .env Setup & Creating the Engine",
+              "topics": []
+            },
+            {
+              "t": 20680,
+              "title": "Defining SQLAlchemy Database Models (DeclarativeBase)",
+              "topics": []
+            },
+            {
+              "t": 21300,
+              "title": "Managing Database Sessions with get_db & Dependency Injection",
+              "topics": [
+                "3-fastapi-async"
+              ]
+            },
+            {
+              "t": 21660,
+              "title": "Full API Rewrite: Pydantic Input/Output Schemas",
+              "topics": [
+                "1-pydantic-structured",
+                "3-fastapi-models"
+              ]
+            },
+            {
+              "t": 23235,
+              "title": "Database Endpoints: Fetching Single Student",
+              "topics": []
+            },
+            {
+              "t": 24300,
+              "title": "Formatting Responses with response_model",
+              "topics": [
+                "1-pydantic-structured",
+                "3-fastapi-models"
+              ]
+            },
+            {
+              "t": 24960,
+              "title": "Database Endpoints: Creating New Student",
+              "topics": []
+            },
+            {
+              "t": 25590,
+              "title": "Database Endpoints: Updating Existing Student",
+              "topics": []
+            },
+            {
+              "t": 26315,
+              "title": "Database Endpoints: Deleting a Student",
+              "topics": []
+            },
+            {
+              "t": 26540,
+              "title": "Database Endpoints: Fetch All, Filters, Sorting & Pagination",
+              "topics": []
+            },
+            {
+              "t": 27850,
+              "title": "Containerization with Docker & Docker Compose",
+              "topics": [
+                "5-genai3-deploy",
+                "tutor-docker"
+              ]
+            },
+            {
+              "t": 29595,
+              "title": "Cloud Deployment on Render",
+              "topics": [
+                "5-genai3-deploy",
+                "tutor-cloud"
+              ]
+            },
+            {
+              "t": 31020,
+              "title": "Outro & Summary",
+              "topics": []
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "id": "v-p1epCuYb5OQ",
+          "youtubeId": "p1epCuYb5OQ",
+          "label": "SQL in one shot",
+          "title": "Complete SQL in 1 shot for Data analytics in 2025",
+          "channel": "Sheryians AI School",
+          "topic": "SQL",
+          "seconds": 19133,
+          "role": "core",
+          "note": "Joins, aggregations and window functions.",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "intro",
+              "topics": []
+            },
+            {
+              "t": 32,
+              "title": "SQL Basics",
+              "topics": [
+                "4-sql-joins"
+              ]
+            },
+            {
+              "t": 778,
+              "title": "Windows Installation",
+              "topics": []
+            },
+            {
+              "t": 1047,
+              "title": "MAC Installation",
+              "topics": []
+            },
+            {
+              "t": 1509,
+              "title": "Important things in PgAdmin",
+              "topics": []
+            },
+            {
+              "t": 1878,
+              "title": "Basic CRUD operations",
+              "topics": [
+                "4-sql-joins"
+              ]
+            },
+            {
+              "t": 3398,
+              "title": "Data Types in SQL",
+              "topics": []
+            },
+            {
+              "t": 4587,
+              "title": "Constraints in SQL",
+              "topics": [
+                "4-sql-indexes"
+              ]
+            },
+            {
+              "t": 5394,
+              "title": "Exercise 1 / Test 1",
+              "topics": []
+            },
+            {
+              "t": 6360,
+              "title": "Some Problems",
+              "topics": []
+            },
+            {
+              "t": 6853,
+              "title": "Clauses in SQL",
+              "topics": [
+                "4-sql-joins"
+              ]
+            },
+            {
+              "t": 7880,
+              "title": "Operators in SQL",
+              "topics": [
+                "4-sql-joins"
+              ]
+            },
+            {
+              "t": 8771,
+              "title": "Aggregation Function",
+              "topics": [
+                "4-sql-agg"
+              ]
+            },
+            {
+              "t": 9122,
+              "title": "Exercise 2 / Test 2",
+              "topics": []
+            },
+            {
+              "t": 9903,
+              "title": "String Functions",
+              "topics": []
+            },
+            {
+              "t": 10841,
+              "title": "Alter with Examples",
+              "topics": []
+            },
+            {
+              "t": 12176,
+              "title": "Case in SQL",
+              "topics": []
+            },
+            {
+              "t": 13344,
+              "title": "Relationships",
+              "topics": [
+                "4-sql-indexes"
+              ]
+            },
+            {
+              "t": 13691,
+              "title": "One to One Relationship",
+              "topics": [
+                "4-sql-indexes"
+              ]
+            },
+            {
+              "t": 14377,
+              "title": "One to Many relationship",
+              "topics": [
+                "4-sql-indexes"
+              ]
+            },
+            {
+              "t": 14796,
+              "title": "Joins",
+              "topics": [
+                "4-sql-joins"
+              ]
+            },
+            {
+              "t": 15573,
+              "title": "Exercise 3 / Test 3",
+              "topics": []
+            },
+            {
+              "t": 17185,
+              "title": "Many to many Relationship",
+              "topics": [
+                "4-sql-indexes"
+              ]
+            },
+            {
+              "t": 17952,
+              "title": "Important Message",
+              "topics": []
+            },
+            {
+              "t": 18120,
+              "title": "Views is SQL",
+              "topics": []
+            },
+            {
+              "t": 18586,
+              "title": "Procedures",
+              "topics": []
+            },
+            {
+              "t": 19090,
+              "title": "Outro",
+              "topics": []
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "id": "v-e01GGTKmtpc",
+          "youtubeId": "e01GGTKmtpc",
+          "label": "Linux and Bash (Hindi)",
+          "title": "Linux For DevOps In One Shot | Complete Beginners to Advanced Linux (Hindi)",
+          "channel": "TrainWithShubham",
+          "topic": "Linux and Bash",
+          "seconds": 20759,
+          "role": "core",
+          "note": "Hindi. Permissions, pipes and scripting.",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Intro",
+              "topics": []
+            },
+            {
+              "t": 106,
+              "title": "How does the Internet Work? What are servers?",
+              "topics": []
+            },
+            {
+              "t": 990,
+              "title": "What is Linux OS? How to Setup a Linux Server?",
+              "topics": []
+            },
+            {
+              "t": 3160,
+              "title": "Linux Basic Commands For DevOps Engineers",
+              "topics": [
+                "2-linux-nav"
+              ]
+            },
+            {
+              "t": 5940,
+              "title": "Advanced Linux Commands For DevOps",
+              "topics": [
+                "2-linux-pipes"
+              ]
+            },
+            {
+              "t": 7070,
+              "title": "Users and Groups Management in Linux",
+              "topics": [
+                "2-linux-nav"
+              ]
+            },
+            {
+              "t": 9930,
+              "title": "File Management In Linux",
+              "topics": [
+                "2-linux-nav"
+              ]
+            },
+            {
+              "t": 12040,
+              "title": "File Transfer Commands",
+              "topics": []
+            },
+            {
+              "t": 13060,
+              "title": "Linux Networking Commands",
+              "topics": []
+            },
+            {
+              "t": 16230,
+              "title": "Pro Linux Commands AWK, GREP, FIND, SED",
+              "topics": [
+                "2-linux-pipes"
+              ]
+            },
+            {
+              "t": 18218,
+              "title": "Linux Volume Management",
+              "topics": []
+            },
+            {
+              "t": 20700,
+              "title": "LVM (Logical Volume Manager) In Linux",
+              "topics": []
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "id": "v-pkKn8q5AvsY",
+          "youtubeId": "pkKn8q5AvsY",
+          "label": "Authentication: JWT and refresh tokens (Node)",
+          "title": "Complete Authentication System | JWT, Refresh Token, OTP, Logout All Devices",
+          "channel": "Sheryians Coding School",
+          "topic": "Authentication",
+          "seconds": 9797,
+          "role": "skim",
+          "note": "Built with Node and Express, not Python. Learn the ideas, then redo them in FastAPI.",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Introduction",
+              "topics": []
+            },
+            {
+              "t": 50,
+              "title": "What is Authentication",
+              "topics": [
+                "3-auth-apikeys"
+              ]
+            },
+            {
+              "t": 249,
+              "title": "How Authentication System Works",
+              "topics": [
+                "3-auth-apikeys"
+              ]
+            },
+            {
+              "t": 853,
+              "title": "Registering User & MongoDB Database Setup",
+              "topics": [
+                "3-auth-apikeys"
+              ]
+            },
+            {
+              "t": 2893,
+              "title": "Identifying User from Request",
+              "topics": [
+                "3-auth-jwt"
+              ]
+            },
+            {
+              "t": 3680,
+              "title": "Access Token & Refresh Token Working",
+              "topics": [
+                "3-auth-jwt"
+              ]
+            },
+            {
+              "t": 4584,
+              "title": "Implementing Access Token, Refresh Token & Token Rotation",
+              "topics": [
+                "3-auth-jwt"
+              ]
+            },
+            {
+              "t": 5476,
+              "title": "Managing Sessions, Logout & Logout From All Devices Feature",
+              "topics": []
+            },
+            {
+              "t": 7659,
+              "title": "OTP Based Authentication Working",
+              "topics": []
+            },
+            {
+              "t": 8003,
+              "title": "OTP Based Authentication Implementation",
+              "topics": []
+            },
+            {
+              "t": 9760,
+              "title": "Outro",
+              "topics": []
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "id": "v-lRArylZCeOs",
+          "youtubeId": "lRArylZCeOs",
+          "label": "Pydantic crash course",
+          "title": "Pydantic Crash Course | Data Validation in Python | CampusX",
+          "channel": "CampusX",
+          "topic": "Pydantic",
+          "seconds": 5130,
+          "role": "optional",
+          "note": "Mostly repeats the Pydantic section inside the FastAPI video. Watch it only to go deeper.",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Intro",
+              "topics": []
+            },
+            {
+              "t": 145,
+              "title": "Why is Pydantic used?",
+              "topics": [
+                "1-pydantic-models"
+              ]
+            },
+            {
+              "t": 804,
+              "title": "How does Pydantic Works?",
+              "topics": [
+                "1-pydantic-models"
+              ]
+            },
+            {
+              "t": 2970,
+              "title": "Field Validator",
+              "topics": [
+                "1-pydantic-nested"
+              ]
+            },
+            {
+              "t": 3805,
+              "title": "Model Validator",
+              "topics": [
+                "1-pydantic-nested"
+              ]
+            },
+            {
+              "t": 4005,
+              "title": "Computed Fields",
+              "topics": [
+                "1-pydantic-nested"
+              ]
+            },
+            {
+              "t": 4304,
+              "title": "Nested Models",
+              "topics": [
+                "1-pydantic-nested"
+              ]
+            },
+            {
+              "t": 4730,
+              "title": "Serialization",
+              "topics": []
+            },
+            {
+              "t": 5100,
+              "title": "Outro",
+              "topics": []
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "id": "v-ZJJHm_bd9Zo",
+          "youtubeId": "ZJJHm_bd9Zo",
+          "label": "Kafka crash course (Node)",
+          "title": "Apache Kafka Crash Course | What is Kafka?",
+          "channel": "Piyush Garg",
+          "topic": "Kafka basics",
+          "seconds": 4624,
+          "role": "optional",
+          "note": "Queues and events. It ends with Node.js. Optional for your Python stack.",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Kafka Introduction",
+              "topics": []
+            },
+            {
+              "t": 18,
+              "title": "Problem Statement",
+              "topics": [
+                "3-kafka-topics"
+              ]
+            },
+            {
+              "t": 795,
+              "title": "How Kafka Solves the Problem",
+              "topics": [
+                "3-kafka-events"
+              ]
+            },
+            {
+              "t": 1350,
+              "title": "Architecture of Kafka",
+              "topics": [
+                "3-kafka-topics"
+              ]
+            },
+            {
+              "t": 2255,
+              "title": "Consumer Groups in Kafka",
+              "topics": [
+                "3-kafka-prod-cons"
+              ]
+            },
+            {
+              "t": 2682,
+              "title": "Kafka with Node.js",
+              "topics": [
+                "3-kafka-events"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "id": "v-Xe8CkYZvCig",
+          "youtubeId": "Xe8CkYZvCig",
+          "label": "React crash course",
+          "title": "ReactJs Crash Course: Master the Basics in One Video! Ignite Your Front-End Mastery Series!",
+          "channel": "Sheryians Coding School",
+          "topic": "React basics",
+          "seconds": 4855,
+          "role": "optional",
+          "note": "Demo UIs only. Bonus.",
+          "topics": [
+            "2-react-jsx",
+            "2-react-hooks",
+            "2-react-api"
+          ],
+          "chapters": []
+        },
+        {
+          "kind": "gap",
+          "id": "gap-bash",
+          "title": "Bash scripting and environment variables",
+          "note": "No video yet. The Linux video covers commands, not scripts.",
+          "see": []
+        },
+        {
+          "kind": "gap",
+          "id": "gap-oauth",
+          "title": "OAuth2 and role-based access",
+          "note": "No video yet. The authentication video covers tokens and OTP, not OAuth2.",
+          "see": []
+        },
+        {
+          "kind": "gap",
+          "id": "gap-sql-windows",
+          "title": "SQL window functions and CTEs",
+          "note": "No video yet. The SQL video has no chapter on them.",
+          "see": []
+        },
+        {
+          "kind": "gap",
+          "id": "gap-testing",
+          "title": "Testing, logging, retries, caching and rate limiting",
+          "note": "Learn pytest, logging, retry with backoff, caching and rate limits from the library docs.",
+          "see": []
+        },
+        {
+          "kind": "checkpoint",
+          "id": "cp-p1",
+          "title": "Build checkpoint: a small API on GitHub",
+          "description": "A FastAPI service with Postgres and JWT login, a few pytest tests and a README, pushed to GitHub."
+        }
+      ]
+    },
+    {
+      "id": "p2-llm-apis",
+      "title": "Phase 2: LLM APIs, prompting, tool calling",
+      "topics": [
+        {
+          "id": "5-llm-params",
+          "title": "Context window, temperature & top-p",
+          "group": "LLM Fundamentals",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "5-llm-prompt",
+          "title": "System prompts, few-shot & chain-of-thought",
+          "group": "LLM Fundamentals",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "5-llm-apis",
+          "title": "LLM APIs & structured outputs",
+          "group": "LLM Fundamentals",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "5-genai1-foundations",
+          "title": "Gen AI foundations & API workflows",
+          "group": "Gen AI foundations and RAG",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "5-genai2-tools",
+          "title": "Function / tool calling",
+          "group": "Tools, agents and frameworks",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        }
+      ],
+      "playlist": [
+        {
+          "kind": "video",
+          "id": "v-WS352jTTkPU",
+          "youtubeId": "WS352jTTkPU",
+          "label": "WebSockets vs polling vs SSE",
+          "title": "WebSockets vs Polling vs Server Sent Events",
+          "channel": "Piyush Garg",
+          "topic": "WebSockets and SSE",
+          "seconds": 1643,
+          "role": "skim",
+          "note": "Short. SSE is how LLM tokens stream to a browser. The examples mix Node and Python.",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Introduction",
+              "topics": []
+            },
+            {
+              "t": 50,
+              "title": "Request Response Cycle",
+              "topics": [
+                "3-ws-basics"
+              ]
+            },
+            {
+              "t": 140,
+              "title": "Problem of Real Time Communication",
+              "topics": [
+                "3-ws-basics"
+              ]
+            },
+            {
+              "t": 330,
+              "title": "WebSockets - Full Duplex Real-Time Communication",
+              "topics": [
+                "3-ws-basics"
+              ]
+            },
+            {
+              "t": 750,
+              "title": "Polling - Short Polling and Long Polling",
+              "topics": [
+                "3-sse-streaming"
+              ]
+            },
+            {
+              "t": 1404,
+              "title": "SSE - Server Sent Events",
+              "topics": [
+                "3-sse-streaming"
+              ]
+            },
+            {
+              "t": 1540,
+              "title": "Outro",
+              "topics": []
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "id": "v-YHNi88FaGug",
+          "youtubeId": "YHNi88FaGug",
+          "label": "LLM fundamentals",
+          "title": "LLM Fundamentals Crash Course For Beginners 2026 (Tokens, Prompting, APIs & Tool Calls)",
+          "channel": "Harish Neel | AI",
+          "topic": "LLM basics and APIs",
+          "seconds": 4423,
+          "role": "core",
+          "note": "Tokens, context window, prompting, few-shot, chain-of-thought, OpenAI and Anthropic APIs, streaming, structured outputs and tool calls.",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Introduction",
+              "topics": []
+            },
+            {
+              "t": 128,
+              "title": "How LLMs Work (Tokens, Context Window & How a Model Generates a Response)",
+              "topics": [
+                "5-llm-arch",
+                "5-llm-params"
+              ]
+            },
+            {
+              "t": 932,
+              "title": "Prompting Fundamentals (System Prompts, User Prompts, Temperature, Max Tokens)",
+              "topics": [
+                "5-llm-params",
+                "5-llm-prompt"
+              ]
+            },
+            {
+              "t": 1388,
+              "title": "Prompting Techniques (Zero-Shot, Few-Shot & Chain-of-Thought)",
+              "topics": [
+                "5-llm-prompt"
+              ]
+            },
+            {
+              "t": 2088,
+              "title": "Calling LLM APIs (OpenAI, Anthropic, Gemini) & Streaming",
+              "topics": [
+                "3-sse-streaming",
+                "5-llm-apis",
+                "5-genai1-foundations"
+              ]
+            },
+            {
+              "t": 2824,
+              "title": "Structured Outputs (Getting LLMs to Return JSON Reliably)",
+              "topics": [
+                "1-pydantic-structured",
+                "5-llm-apis"
+              ]
+            },
+            {
+              "t": 3179,
+              "title": "Understanding OpenAI Response Payload",
+              "topics": [
+                "5-llm-apis"
+              ]
+            },
+            {
+              "t": 3524,
+              "title": "Tool Calls (How LLMs Call External Functions)",
+              "topics": [
+                "5-genai2-tools"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "checkpoint",
+          "id": "cp-p2",
+          "title": "Build checkpoint: an LLM caller",
+          "description": "A script or endpoint that calls two LLM APIs, streams the answer and returns JSON validated with Pydantic, including one tool call."
+        }
+      ]
+    },
+    {
+      "id": "p3-rag",
+      "title": "Phase 3: RAG",
+      "topics": [
+        {
+          "id": "4-vdb-embeddings",
+          "title": "Storing & indexing embeddings",
+          "group": "Vector DB",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "4-vdb-similarity",
+          "title": "Cosine / L2 similarity & top-k search",
+          "group": "Vector DB",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "4-vdb-filter",
+          "title": "Metadata filtering & pgvector / Qdrant / Chroma",
+          "group": "Vector DB",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "5-genai1-chunking",
+          "title": "Document parsing & chunking",
+          "group": "Gen AI foundations and RAG",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "5-genai1-rag",
+          "title": "RAG pipeline basics",
+          "group": "Gen AI foundations and RAG",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        }
+      ],
+      "playlist": [
+        {
+          "kind": "video",
+          "id": "v-8KrTO9bS91s",
+          "youtubeId": "8KrTO9bS91s",
+          "label": "Vector databases (Chroma, Pinecone, Weaviate)",
+          "title": "Complete Tutorial on Vector Database - Learn ChromaDB, Pinecone & Weaviate | Generative AI",
+          "channel": "DSwithBappy",
+          "topic": "Embeddings and vector search",
+          "seconds": 6927,
+          "role": "core",
+          "note": "No chapter list, so scrub through it.",
+          "topics": [
+            "4-vdb-embeddings",
+            "4-vdb-similarity",
+            "4-vdb-filter"
+          ],
+          "chapters": []
+        },
+        {
+          "kind": "gap",
+          "id": "gap-rag-pipeline",
+          "title": "A RAG pipeline end to end",
+          "note": "Part 2 of the agent course builds one inside a LangGraph chatbot. It needs the LangGraph basics from part 1 first.",
+          "see": [
+            {
+              "youtubeId": "YIv_GDxJqbA",
+              "t": 19405,
+              "label": "RAG in an agentic chatbot"
+            }
+          ]
+        },
+        {
+          "kind": "gap",
+          "id": "gap-chunking",
+          "title": "Document parsing and chunking",
+          "note": "No video yet. Cover PDF and HTML parsing, then fixed, recursive and structure-aware chunking.",
+          "see": []
+        },
+        {
+          "kind": "gap",
+          "id": "gap-hybrid",
+          "title": "Hybrid search (BM25 plus vectors)",
+          "note": "No video yet.",
+          "see": []
+        },
+        {
+          "kind": "gap",
+          "id": "gap-rerank",
+          "title": "Reranking",
+          "note": "No video yet.",
+          "see": []
+        },
+        {
+          "kind": "checkpoint",
+          "id": "cp-p3",
+          "title": "Build checkpoint: a RAG app over your own files",
+          "description": "A RAG app over your own PDFs that cites its sources and says it does not know when the answer is not in them."
+        }
+      ]
+    },
+    {
+      "id": "p4-ml",
+      "title": "Phase 4: ML basics",
+      "topics": [
+        {
+          "id": "5-ml-sup",
+          "title": "Supervised vs unsupervised learning",
+          "group": "ML Basics",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "5-ml-overfit",
+          "title": "Overfitting & train/val/test split",
+          "group": "ML Basics",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "5-ml-metrics",
+          "title": "Metrics (Accuracy, Precision, Recall, F1, ROC-AUC)",
+          "group": "ML Basics",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "5-ml-sklearn",
+          "title": "scikit-learn & feature engineering",
+          "group": "ML Basics",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "5-dl-nn",
+          "title": "Neural networks & activation functions",
+          "group": "DL Basics",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "5-dl-backprop",
+          "title": "Loss functions, gradient descent & backprop",
+          "group": "DL Basics",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "5-dl-pytorch",
+          "title": "PyTorch tensors & training loop",
+          "group": "DL Basics",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "5-llm-arch",
+          "title": "Transformers, attention & tokenization",
+          "group": "LLM Fundamentals",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        }
+      ],
+      "playlist": [
+        {
+          "kind": "video",
+          "id": "v-Utgwk0r9Zq4",
+          "youtubeId": "Utgwk0r9Zq4",
+          "label": "NumPy",
+          "title": "Complete Data Science Course for Beginners | NumPy | Sheryians AI School",
+          "channel": "Sheryians AI School",
+          "topic": "NumPy",
+          "seconds": 7200,
+          "role": "core",
+          "note": "Prerequisite for the ML videos.",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Introduction",
+              "topics": []
+            },
+            {
+              "t": 28,
+              "title": "Notebooks",
+              "topics": []
+            },
+            {
+              "t": 1038,
+              "title": "Origin story of NumPy",
+              "topics": []
+            },
+            {
+              "t": 1168,
+              "title": "NumPy Arrays",
+              "topics": [
+                "1-numpy-arrays"
+              ]
+            },
+            {
+              "t": 2817,
+              "title": "Arrays Indexing and Slicing",
+              "topics": [
+                "1-numpy-slicing"
+              ]
+            },
+            {
+              "t": 3852,
+              "title": "Array operations",
+              "topics": [
+                "1-numpy-linalg"
+              ]
+            },
+            {
+              "t": 5401,
+              "title": "NumPy Exersise",
+              "topics": []
+            },
+            {
+              "t": 7174,
+              "title": "Outro",
+              "topics": []
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "id": "v-QUaSmqBeR9w",
+          "youtubeId": "QUaSmqBeR9w",
+          "label": "Pandas",
+          "title": "Complete Data Science Course for Beginners| Pandas Library | Sheryians AI School",
+          "channel": "Sheryians AI School",
+          "topic": "Pandas",
+          "seconds": 8618,
+          "role": "core",
+          "note": "Prerequisite for the ML videos.",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Intro",
+              "topics": []
+            },
+            {
+              "t": 25,
+              "title": "Origin story of Pandas",
+              "topics": []
+            },
+            {
+              "t": 144,
+              "title": "Table of content",
+              "topics": []
+            },
+            {
+              "t": 212,
+              "title": "Pandas Series",
+              "topics": [
+                "1-pandas-df"
+              ]
+            },
+            {
+              "t": 687,
+              "title": "Dataframes in Pandas",
+              "topics": [
+                "1-pandas-df"
+              ]
+            },
+            {
+              "t": 2120,
+              "title": "Missing Data",
+              "topics": [
+                "1-pandas-clean"
+              ]
+            },
+            {
+              "t": 2733,
+              "title": "Merging Joining and concatination",
+              "topics": [
+                "1-pandas-agg"
+              ]
+            },
+            {
+              "t": 3466,
+              "title": "GroupBy and Aggregation",
+              "topics": [
+                "1-pandas-agg"
+              ]
+            },
+            {
+              "t": 4082,
+              "title": "Pivot Tables",
+              "topics": [
+                "1-pandas-agg"
+              ]
+            },
+            {
+              "t": 4640,
+              "title": "Operations",
+              "topics": []
+            },
+            {
+              "t": 5087,
+              "title": "Finding Data",
+              "topics": [
+                "1-pandas-clean"
+              ]
+            },
+            {
+              "t": 5278,
+              "title": "Feature Extraction Project",
+              "topics": []
+            },
+            {
+              "t": 6979,
+              "title": "Data Capstone Project",
+              "topics": []
+            },
+            {
+              "t": 8596,
+              "title": "Outro",
+              "topics": []
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "id": "v-JxgmHe2NyeY",
+          "youtubeId": "JxgmHe2NyeY",
+          "label": "Machine learning in 6 hours",
+          "title": "Complete Machine Learning In 6 Hours| Krish Naik",
+          "channel": "Krish Naik",
+          "topic": "Machine learning basics",
+          "seconds": 23872,
+          "role": "core",
+          "note": "Long. Start with supervised vs unsupervised, overfitting and metrics.",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Introduction",
+              "topics": []
+            },
+            {
+              "t": 85,
+              "title": "AI Vs ML vs DL vs Data Science",
+              "topics": [
+                "5-ml-sup"
+              ]
+            },
+            {
+              "t": 476,
+              "title": "Machine LEarning and Deep Learning",
+              "topics": []
+            },
+            {
+              "t": 545,
+              "title": "Regression And Classification",
+              "topics": [
+                "5-ml-sup"
+              ]
+            },
+            {
+              "t": 1094,
+              "title": "Linear Regression Algorithm",
+              "topics": []
+            },
+            {
+              "t": 4034,
+              "title": "Ridge And Lasso Regression Algorithms",
+              "topics": []
+            },
+            {
+              "t": 5588,
+              "title": "Logistic Regression Algorithm",
+              "topics": []
+            },
+            {
+              "t": 8032,
+              "title": "Linear Regression Practical Implementation",
+              "topics": [
+                "5-ml-sklearn"
+              ]
+            },
+            {
+              "t": 8910,
+              "title": "Ridge And Lasso Regression Practical Implementation",
+              "topics": []
+            },
+            {
+              "t": 10461,
+              "title": "Naive Baye's Algorithms",
+              "topics": []
+            },
+            {
+              "t": 11762,
+              "title": "KNN Algorithm Intuition",
+              "topics": []
+            },
+            {
+              "t": 12227,
+              "title": "Decision Tree Classification Algorithms",
+              "topics": []
+            },
+            {
+              "t": 14225,
+              "title": "Decision Tree Regression Algorithms",
+              "topics": []
+            },
+            {
+              "t": 14577,
+              "title": "Practical Implementation Of Deicsion Tree Classifier",
+              "topics": [
+                "5-ml-sklearn"
+              ]
+            },
+            {
+              "t": 14954,
+              "title": "Ensemble Bagging And Bossting Techniques",
+              "topics": []
+            },
+            {
+              "t": 15689,
+              "title": "Random Forest Classifier And Regressor",
+              "topics": []
+            },
+            {
+              "t": 16198,
+              "title": "Boosting, Adaboost Machine Learning Algorithms",
+              "topics": []
+            },
+            {
+              "t": 17250,
+              "title": "K Means Clustering Algorithm",
+              "topics": [
+                "5-ml-sup"
+              ]
+            },
+            {
+              "t": 18114,
+              "title": "Hierarichal Clustering Algorithms",
+              "topics": []
+            },
+            {
+              "t": 18688,
+              "title": "Silhoutte Clustering- Validating Clusters",
+              "topics": []
+            },
+            {
+              "t": 19066,
+              "title": "Dbscan Clustering Algorithms",
+              "topics": []
+            },
+            {
+              "t": 19557,
+              "title": "Clustering Practical Examples",
+              "topics": [
+                "5-ml-sklearn"
+              ]
+            },
+            {
+              "t": 20151,
+              "title": "Bias And Variance Algorithms",
+              "topics": [
+                "5-ml-overfit"
+              ]
+            },
+            {
+              "t": 20624,
+              "title": "Xgboost Classifier Algorithms",
+              "topics": []
+            },
+            {
+              "t": 21600,
+              "title": "Xgboost Regressor Algorithms",
+              "topics": []
+            },
+            {
+              "t": 22744,
+              "title": "SVM Algorithm Machine LEarning Algorithm",
+              "topics": []
+            }
+          ]
+        },
+        {
+          "kind": "gap",
+          "id": "gap-ml-metrics",
+          "title": "ML metrics: accuracy, precision, recall, F1, ROC-AUC",
+          "note": "No video yet. The ML video has no chapter on evaluation metrics.",
+          "see": []
+        },
+        {
+          "kind": "video",
+          "id": "v-d2kxUVwWWwU",
+          "youtubeId": "d2kxUVwWWwU",
+          "label": "Deep learning in 5 hours",
+          "title": "Deep Learning Indepth Tutorials In 5 Hours With Krish Naik",
+          "channel": "Krish Naik",
+          "topic": "Deep learning basics",
+          "seconds": 20540,
+          "role": "core",
+          "note": "Neural networks and backprop. After ML basics.",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Introduction",
+              "topics": []
+            },
+            {
+              "t": 230,
+              "title": "AI vs ML vs DL vs Data Science",
+              "topics": []
+            },
+            {
+              "t": 869,
+              "title": "Why Deep Learning Is Becoming Popular?",
+              "topics": []
+            },
+            {
+              "t": 1337,
+              "title": "Introduction To Perceptron",
+              "topics": [
+                "5-dl-nn"
+              ]
+            },
+            {
+              "t": 1827,
+              "title": "Working Of Perceptron With Weights And Bias",
+              "topics": [
+                "5-dl-nn"
+              ]
+            },
+            {
+              "t": 3621,
+              "title": "Forward Propogation,Backward Propogation And Weight Updateion Formula",
+              "topics": [
+                "5-dl-backprop"
+              ]
+            },
+            {
+              "t": 4736,
+              "title": "Chain Rule Of Derivatives",
+              "topics": [
+                "5-dl-backprop"
+              ]
+            },
+            {
+              "t": 5623,
+              "title": "Vanishing Gradient Problem",
+              "topics": [
+                "5-dl-backprop"
+              ]
+            },
+            {
+              "t": 6298,
+              "title": "Different types Of Activation Functions",
+              "topics": [
+                "5-dl-nn"
+              ]
+            },
+            {
+              "t": 7459,
+              "title": "Different types Of Loss functions",
+              "topics": [
+                "5-dl-backprop"
+              ]
+            },
+            {
+              "t": 9279,
+              "title": "Different type Of Optimizers",
+              "topics": [
+                "5-dl-backprop"
+              ]
+            },
+            {
+              "t": 12684,
+              "title": "Practical Implementation OF ANN",
+              "topics": [
+                "5-dl-nn"
+              ]
+            },
+            {
+              "t": 16248,
+              "title": "Black Box Models VsWhite Box Models",
+              "topics": []
+            },
+            {
+              "t": 16603,
+              "title": "Convolutional Neural Network",
+              "topics": []
+            },
+            {
+              "t": 19850,
+              "title": "Practical Implementation Of CNN",
+              "topics": []
+            }
+          ]
+        },
+        {
+          "kind": "gap",
+          "id": "gap-pytorch",
+          "title": "PyTorch tensors and the training loop",
+          "note": "No video yet.",
+          "see": []
+        },
+        {
+          "kind": "video",
+          "id": "v--jTD74eEy2I",
+          "youtubeId": "-jTD74eEy2I",
+          "label": "Matplotlib and Seaborn",
+          "title": "Complete Data Visualization Course for Beginners |  Matplotlib & Seaborn | Sheryians AI School",
+          "channel": "Sheryians AI School",
+          "topic": "Data visualization",
+          "seconds": 9308,
+          "role": "optional",
+          "note": "Useful for data work, not on the critical path.",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Introduction",
+              "topics": []
+            },
+            {
+              "t": 20,
+              "title": "Origin story",
+              "topics": []
+            },
+            {
+              "t": 169,
+              "title": "Types of Data visualization",
+              "topics": []
+            },
+            {
+              "t": 329,
+              "title": "Matplotlib",
+              "topics": [
+                "1-viz-matplotlib"
+              ]
+            },
+            {
+              "t": 2481,
+              "title": "Distribution plots",
+              "topics": [
+                "1-viz-seaborn"
+              ]
+            },
+            {
+              "t": 3957,
+              "title": "categorical plots",
+              "topics": [
+                "1-viz-seaborn"
+              ]
+            },
+            {
+              "t": 5016,
+              "title": "Matrix plots",
+              "topics": [
+                "1-viz-seaborn"
+              ]
+            },
+            {
+              "t": 5829,
+              "title": "Regression plots",
+              "topics": [
+                "1-viz-seaborn"
+              ]
+            },
+            {
+              "t": 6309,
+              "title": "Plotly and Cufflinks",
+              "topics": []
+            },
+            {
+              "t": 6953,
+              "title": "IPL project",
+              "topics": [
+                "1-viz-eda"
+              ]
+            },
+            {
+              "t": 9284,
+              "title": "Outro",
+              "topics": []
+            }
+          ]
+        },
+        {
+          "kind": "checkpoint",
+          "id": "cp-p4",
+          "title": "Build checkpoint: a trained and evaluated model",
+          "description": "A notebook that trains a scikit-learn model with a train, validation and test split, reports accuracy, precision, recall and F1, and ends with a short written conclusion."
+        }
+      ]
+    },
+    {
+      "id": "p5-agents",
+      "title": "Phase 5: Agents, MCP, LangGraph",
+      "topics": [
+        {
+          "id": "5-genai2-agents",
+          "title": "Agents, memory & orchestration",
+          "group": "Tools, agents and frameworks",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "5-genai2-frameworks",
+          "title": "LangChain / LangGraph & MCP",
+          "group": "Tools, agents and frameworks",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        }
+      ],
+      "playlist": [
+        {
+          "kind": "video",
+          "id": "v-4RtKGasvNC0",
+          "youtubeId": "4RtKGasvNC0",
+          "label": "Agentic AI with LangGraph, part 1: agents, LangChain, workflows",
+          "title": "Agentic AI Full Course with LangGraph: Build AI Agents & Automate Workflows (Zero to Hero) - Part 1",
+          "channel": "DSwithBappy",
+          "topic": "Agents and LangGraph basics",
+          "seconds": 41750,
+          "role": "core",
+          "note": "Async, Pydantic, single and multi-agent systems with LangChain, then LangGraph workflows. No RAG or chunking here.",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Agentic AI Course Plan: Complete Learning Path",
+              "topics": []
+            },
+            {
+              "t": 513,
+              "title": "Evolution from LLMs to Agentic AI",
+              "topics": [
+                "5-genai1-foundations"
+              ]
+            },
+            {
+              "t": 2486,
+              "title": "Agentic AI Explained: Core Characteristics & Components",
+              "topics": [
+                "5-genai1-foundations",
+                "5-genai2-agents"
+              ]
+            },
+            {
+              "t": 5598,
+              "title": "Asynchronous Programming for AI Agents",
+              "topics": [
+                "1-python-async",
+                "3-fastapi-async"
+              ]
+            },
+            {
+              "t": 7645,
+              "title": "Pydantic for AI Agents: Pydantic Data Validation",
+              "topics": [
+                "1-pydantic-structured"
+              ]
+            },
+            {
+              "t": 12426,
+              "title": "Building End-to-End Single AI Agent System using LangChain",
+              "topics": [
+                "5-genai2-agents"
+              ]
+            },
+            {
+              "t": 17375,
+              "title": "Building End-to-End Multi-Agent AI System with LangChain",
+              "topics": [
+                "5-genai2-agents"
+              ]
+            },
+            {
+              "t": 23377,
+              "title": "What is LangGraph & Why It’s Required?: LangChain vs LangGraph",
+              "topics": [
+                "5-genai2-frameworks"
+              ]
+            },
+            {
+              "t": 27882,
+              "title": "Understanding LangGraph Core Components",
+              "topics": [
+                "5-genai2-frameworks"
+              ]
+            },
+            {
+              "t": 30547,
+              "title": "Build Sequential Workflows in LangGraph",
+              "topics": [
+                "5-genai2-frameworks"
+              ]
+            },
+            {
+              "t": 33545,
+              "title": "Implement Parallel Workflows in LangGraph",
+              "topics": [
+                "5-genai2-frameworks"
+              ]
+            },
+            {
+              "t": 36926,
+              "title": "Build Conditional Workflows in LangGraph",
+              "topics": [
+                "5-genai2-frameworks"
+              ]
+            },
+            {
+              "t": 39964,
+              "title": "Build Iterative Workflows in LangGraph",
+              "topics": [
+                "5-genai2-frameworks"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "id": "v-YIv_GDxJqbA",
+          "youtubeId": "YIv_GDxJqbA",
+          "label": "Agentic AI with LangGraph, part 2: chatbot, memory, tools, RAG, deployment",
+          "title": "Agentic AI Full Course with LangGraph Part 2 | Build AI Agents & Automate Workflows (Zero to Hero)",
+          "channel": "DSwithBappy",
+          "topic": "Agentic chatbot, tools and deployment",
+          "seconds": 39000,
+          "role": "core",
+          "note": "Memory, tools, RAG (5:23:25), human-in-the-loop (6:19:10), Docker with GitHub Actions on AWS (7:15:21) and a Render deploy (8:20:48).",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Plan for this video",
+              "topics": []
+            },
+            {
+              "t": 661,
+              "title": "Build Your First Agentic Chatbot with LangGraph",
+              "topics": []
+            },
+            {
+              "t": 4352,
+              "title": "Why Persistence is Required in LangGraph",
+              "topics": [
+                "5-genai2-agents"
+              ]
+            },
+            {
+              "t": 8084,
+              "title": "Streaming Responses in Agentic Chatbot with LangGraph",
+              "topics": []
+            },
+            {
+              "t": 9531,
+              "title": "How to Add Chat Threading in Agentic Chatbot using LangGraph",
+              "topics": []
+            },
+            {
+              "t": 11445,
+              "title": "Build Permanent Chat Persistence Memory with LangGraph and Database",
+              "topics": [
+                "5-genai2-agents"
+              ]
+            },
+            {
+              "t": 13514,
+              "title": "Monitor Your Agentic Chatbot with LangSmith & LangGraph",
+              "topics": [
+                "5-genai3-guardrails"
+              ]
+            },
+            {
+              "t": 14947,
+              "title": "How to Integrate Tools in Agentic Chatbot with LangGraph",
+              "topics": [
+                "5-genai2-tools"
+              ]
+            },
+            {
+              "t": 19405,
+              "title": "Implement RAG in Agentic Chatbot with LangGraph",
+              "topics": [
+                "5-genai1-rag"
+              ]
+            },
+            {
+              "t": 22750,
+              "title": "Implement Human-in-the-Loop (HITL) in Agentic Chatbot using LangGraph",
+              "topics": []
+            },
+            {
+              "t": 26121,
+              "title": "Agentic Chatbot CI/CD Deployment on AWS with Docker & GitHub Actions",
+              "topics": [
+                "5-genai3-deploy",
+                "tutor-docker",
+                "tutor-cloud",
+                "tutor-cicd"
+              ]
+            },
+            {
+              "t": 30048,
+              "title": "Deploy Agentic AI Chatbot on Render for FREE with Docker",
+              "topics": [
+                "5-genai3-deploy",
+                "tutor-cloud"
+              ]
+            },
+            {
+              "t": 30910,
+              "title": "Project: Build Your Own ChatGPT Agent with LLMs, LangGraph, FastAPI, LangSmith, ChromaDB, SQLAlchemy & AWS",
+              "topics": []
+            }
+          ]
+        },
+        {
+          "kind": "video",
+          "id": "v-GNkqbA9aDao",
+          "youtubeId": "GNkqbA9aDao",
+          "label": "Agentic AI with LangGraph, part 3: multi-agent, guardrails, MCP, evals",
+          "title": "Agentic AI Full Course with LangGraph (Zero to Hero) - Final Part",
+          "channel": "DSwithBappy",
+          "topic": "Multi-agent, MCP and guardrails",
+          "seconds": 38017,
+          "role": "core",
+          "note": "Guardrails (3:08:31), MCP (6:09:06) and agent evaluation (9:34:03).",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Introduction & LangGraph Subgraphs: Build Powerful Multi-Agent AI Systems",
+              "topics": []
+            },
+            {
+              "t": 2786,
+              "title": "Build End to End AgentWriter AI: Real-Time Multi-Agent Blog Writing Platform with LangGraph, SubGraph & FastAPI",
+              "topics": []
+            },
+            {
+              "t": 11311,
+              "title": "Guardrails: Build Safe & Reliable AI Agents",
+              "topics": [
+                "5-genai3-guardrails"
+              ]
+            },
+            {
+              "t": 15812,
+              "title": "Build End-to-End: Multi-Agent Travel Planner with Groq, LangGraph, PostgreSQL & FastAPI",
+              "topics": []
+            },
+            {
+              "t": 22146,
+              "title": "What is MCP? Why AI Agents Need It | Model Context Protocol",
+              "topics": [
+                "5-genai2-frameworks"
+              ]
+            },
+            {
+              "t": 24744,
+              "title": "Build a Full Multi Agent AI App with MCP, Groq, LangGraph, Database & FastAPI",
+              "topics": [
+                "5-genai2-frameworks"
+              ]
+            },
+            {
+              "t": 30016,
+              "title": "Build an End-to-End Multi-Agent AI System with LangGraph, MCP, Supervisor, Guardrails Safety & HITL",
+              "topics": []
+            },
+            {
+              "t": 34443,
+              "title": "AI Agent Evaluation: Evaluate & Improve AI Agents for Production",
+              "topics": [
+                "5-genai3-evals"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "checkpoint",
+          "id": "cp-p5",
+          "title": "Build checkpoint: an agent with tools",
+          "description": "An agent with at least two tools, memory and a human approval step, with a README and an architecture diagram."
+        }
+      ]
+    },
+    {
+      "id": "p6-evals",
+      "title": "Phase 6: Evals, observability, guardrails",
+      "topics": [
+        {
+          "id": "5-genai3-evals",
+          "title": "Evals, RAG metrics & LLM-as-judge",
+          "group": "Evals, guardrails and deployment",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "5-genai3-guardrails",
+          "title": "Observability, guardrails & security",
+          "group": "Evals, guardrails and deployment",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        }
+      ],
+      "playlist": [
+        {
+          "kind": "gap",
+          "id": "gap-rag-evals",
+          "title": "RAG evals, golden dataset and LLM-as-judge",
+          "note": "No video yet. Build 50 or more hand-labeled questions, then measure recall@k, faithfulness and correctness.",
+          "see": []
+        },
+        {
+          "kind": "gap",
+          "id": "gap-agent-evals",
+          "title": "Guardrails and agent evaluation",
+          "note": "Covered by chapters in part 3 of the agent course.",
+          "see": [
+            {
+              "youtubeId": "GNkqbA9aDao",
+              "t": 11311,
+              "label": "Guardrails"
+            },
+            {
+              "youtubeId": "GNkqbA9aDao",
+              "t": 34443,
+              "label": "Agent evaluation"
+            }
+          ]
+        },
+        {
+          "kind": "checkpoint",
+          "id": "cp-p6",
+          "title": "Build checkpoint: an eval report",
+          "description": "A golden set of 50 or more labeled questions for your RAG app, an eval script and a report with recall@k and faithfulness."
+        }
+      ]
+    },
+    {
+      "id": "p7-deploy",
+      "title": "Phase 7: Deployment",
+      "topics": [
+        {
+          "id": "5-genai3-deploy",
+          "title": "Deployment, cost & latency optimization",
+          "group": "Evals, guardrails and deployment",
+          "priority": "often",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "tutor-docker",
+          "title": "Docker",
+          "group": "From tutor notes",
+          "priority": "must",
+          "source": "tutor",
+          "items": []
+        },
+        {
+          "id": "tutor-cloud",
+          "title": "One cloud (AWS, GCP or Azure), env vars and secrets",
+          "group": "From tutor notes",
+          "priority": "must",
+          "source": "tutor",
+          "items": []
+        },
+        {
+          "id": "tutor-cicd",
+          "title": "CI/CD with GitHub Actions",
+          "group": "From tutor notes",
+          "priority": "often",
+          "source": "tutor",
+          "items": []
+        }
+      ],
+      "playlist": [
+        {
+          "kind": "gap",
+          "id": "gap-deploy",
+          "title": "Docker, CI/CD and one cloud",
+          "note": "Covered by chapters in other videos.",
+          "see": [
+            {
+              "youtubeId": "pGQfWLN2tMY",
+              "t": 27850,
+              "label": "Docker and Docker Compose"
+            },
+            {
+              "youtubeId": "YIv_GDxJqbA",
+              "t": 26121,
+              "label": "Docker, GitHub Actions and AWS"
+            },
+            {
+              "youtubeId": "YIv_GDxJqbA",
+              "t": 30048,
+              "label": "Deploy on Render"
+            }
+          ]
+        },
+        {
+          "kind": "checkpoint",
+          "id": "cp-p7",
+          "title": "Build checkpoint: a live deployment",
+          "description": "Your RAG or agent app running from a Docker image, with a GitHub Actions workflow and a public URL."
+        }
+      ]
+    },
+    {
+      "id": "p8-finetune",
+      "title": "Phase 8: Fine-tuning",
+      "topics": [
+        {
+          "id": "tutor-ft-choose",
+          "title": "Prompting vs RAG vs fine-tuning: when to use which",
+          "group": "From tutor notes",
+          "priority": "often",
+          "source": "tutor",
+          "items": []
+        },
+        {
+          "id": "tutor-ft-lora",
+          "title": "LoRA, QLoRA and instruction tuning",
+          "group": "From tutor notes",
+          "priority": "often",
+          "source": "tutor",
+          "items": []
+        },
+        {
+          "id": "tutor-ft-data",
+          "title": "Dataset prep with Hugging Face Transformers, PEFT and TRL",
+          "group": "From tutor notes",
+          "priority": "often",
+          "source": "tutor",
+          "items": []
+        }
+      ],
+      "playlist": [
+        {
+          "kind": "gap",
+          "id": "gap-finetune",
+          "title": "Fine-tuning: LoRA, QLoRA, PEFT and TRL",
+          "note": "No video yet. First learn when to prompt, use RAG or fine-tune.",
+          "see": []
+        },
+        {
+          "kind": "checkpoint",
+          "id": "cp-p8",
+          "title": "Build checkpoint: a small fine-tune",
+          "description": "A small LoRA fine-tune compared with plain prompting on the same test questions."
+        }
+      ]
+    },
+    {
+      "id": "p9-fde",
+      "title": "Continuous: Forward Deployed Engineer skills and interview prep",
+      "topics": [
+        {
+          "id": "6-apt-quant",
+          "title": "Quantitative aptitude (percentages, ratios, probability)",
+          "group": "Aptitude",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "6-apt-logic",
+          "title": "Logical reasoning & puzzles",
+          "group": "Aptitude",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "6-apt-speed",
+          "title": "Timed speed & accuracy practice",
+          "group": "Aptitude",
+          "priority": "must",
+          "source": "tracker",
+          "items": []
+        },
+        {
+          "id": "tutor-fde-scope",
+          "title": "Turn vague asks into scoped tasks",
+          "group": "From tutor notes",
+          "priority": "must",
+          "source": "tutor",
+          "items": []
+        },
+        {
+          "id": "tutor-fde-docs",
+          "title": "READMEs, architecture diagrams and one-page summaries",
+          "group": "From tutor notes",
+          "priority": "must",
+          "source": "tutor",
+          "items": []
+        },
+        {
+          "id": "tutor-fde-demo",
+          "title": "Demo to non-technical people",
+          "group": "From tutor notes",
+          "priority": "must",
+          "source": "tutor",
+          "items": []
+        },
+        {
+          "id": "tutor-fde-integrate",
+          "title": "Integrate with customer systems (REST, SQL, SFTP, CSV, email, Slack, CRMs)",
+          "group": "From tutor notes",
+          "priority": "must",
+          "source": "tutor",
+          "items": []
+        }
+      ],
+      "playlist": [
+        {
+          "kind": "video",
+          "id": "v-rRABH8uiGDU",
+          "youtubeId": "rRABH8uiGDU",
+          "label": "Aptitude for placements",
+          "title": "full aptitude course in one video | aptitude for placement preparation",
+          "channel": "The Coding Icons",
+          "topic": "Aptitude",
+          "seconds": 22677,
+          "role": "optional",
+          "note": "Not part of the AI roadmap. Do it before placement interviews.",
+          "topics": [],
+          "chapters": [
+            {
+              "t": 0,
+              "title": "Introduction",
+              "topics": []
+            },
+            {
+              "t": 68,
+              "title": "Time and Work",
+              "topics": []
+            },
+            {
+              "t": 2535,
+              "title": "Simple Interest",
+              "topics": [
+                "6-apt-quant"
+              ]
+            },
+            {
+              "t": 4088,
+              "title": "Percentage",
+              "topics": [
+                "6-apt-quant"
+              ]
+            },
+            {
+              "t": 5348,
+              "title": "Average",
+              "topics": [
+                "6-apt-quant"
+              ]
+            },
+            {
+              "t": 6643,
+              "title": "Number System",
+              "topics": []
+            },
+            {
+              "t": 7879,
+              "title": "Mixture & Allegation",
+              "topics": []
+            },
+            {
+              "t": 9582,
+              "title": "Simplification",
+              "topics": []
+            },
+            {
+              "t": 11105,
+              "title": "Permutation",
+              "topics": []
+            },
+            {
+              "t": 12377,
+              "title": "Time & Distance",
+              "topics": []
+            },
+            {
+              "t": 13633,
+              "title": "Compound Interest",
+              "topics": [
+                "6-apt-quant"
+              ]
+            },
+            {
+              "t": 15212,
+              "title": "Ration & Proportion",
+              "topics": [
+                "6-apt-quant"
+              ]
+            },
+            {
+              "t": 16230,
+              "title": "Boat And Stream",
+              "topics": []
+            },
+            {
+              "t": 17371,
+              "title": "Area",
+              "topics": []
+            },
+            {
+              "t": 18298,
+              "title": "Clock",
+              "topics": []
+            },
+            {
+              "t": 19106,
+              "title": "Age based Problems",
+              "topics": []
+            },
+            {
+              "t": 19804,
+              "title": "HCF & LCM",
+              "topics": []
+            },
+            {
+              "t": 20780,
+              "title": "Combination",
+              "topics": []
+            },
+            {
+              "t": 21747,
+              "title": "Profit and Loss",
+              "topics": [
+                "6-apt-quant"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "checkpoint",
+          "id": "cp-p9",
+          "title": "Build checkpoint: a client-ready write-up",
+          "description": "A one-page summary, an architecture diagram and a 5 minute demo that a non-technical person can follow."
+        }
+      ]
+    }
+  ]
+}

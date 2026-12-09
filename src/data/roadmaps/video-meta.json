@@ -1,0 +1,1362 @@
+{
+  "fetchedAt": "2026-12-08",
+  "videos": [
+    {
+      "youtubeId": "_aWbUudZ5Yo",
+      "title": "Python Full Course for Beginners to Advanced | 12 Hours Complete Tutorial + Python Book",
+      "channel": "Sheryians AI School",
+      "seconds": 41715,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "Introduction & course overview"
+        },
+        {
+          "t": 133,
+          "title": "Python history & origin"
+        },
+        {
+          "t": 287,
+          "title": "How Python works internally"
+        },
+        {
+          "t": 379,
+          "title": "Installation & VS Code setup"
+        },
+        {
+          "t": 932,
+          "title": "Comments & variables"
+        },
+        {
+          "t": 1519,
+          "title": "Data types in Python"
+        },
+        {
+          "t": 2068,
+          "title": "Strings & type conversion"
+        },
+        {
+          "t": 3109,
+          "title": "Input & output in Python"
+        },
+        {
+          "t": 3551,
+          "title": "Operators in Python (all types)"
+        },
+        {
+          "t": 5967,
+          "title": "If-Else & conditional statements"
+        },
+        {
+          "t": 8174,
+          "title": "Loops concept in Python"
+        },
+        {
+          "t": 10219,
+          "title": "For loop questions & practice"
+        },
+        {
+          "t": 13237,
+          "title": "While loop questions & mini game"
+        },
+        {
+          "t": 14782,
+          "title": "Functions in Python"
+        },
+        {
+          "t": 16235,
+          "title": "Data structures overview"
+        },
+        {
+          "t": 16418,
+          "title": "Lists in Python"
+        },
+        {
+          "t": 19020,
+          "title": "Tuples in Python"
+        },
+        {
+          "t": 19570,
+          "title": "Sets in Python"
+        },
+        {
+          "t": 20971,
+          "title": "Dictionaries in Python"
+        },
+        {
+          "t": 23004,
+          "title": "Exception handling"
+        },
+        {
+          "t": 24203,
+          "title": "File handling basics"
+        },
+        {
+          "t": 24750,
+          "title": "File handling project"
+        },
+        {
+          "t": 26657,
+          "title": "Object Oriented Programming (OOP)"
+        },
+        {
+          "t": 33512,
+          "title": "Advanced Python concepts"
+        },
+        {
+          "t": 36309,
+          "title": "OOPs project — Bank Management System"
+        },
+        {
+          "t": 41690,
+          "title": "Outro & next steps"
+        }
+      ]
+    },
+    {
+      "youtubeId": "Utgwk0r9Zq4",
+      "title": "Complete Data Science Course for Beginners | NumPy | Sheryians AI School",
+      "channel": "Sheryians AI School",
+      "seconds": 7200,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "Introduction"
+        },
+        {
+          "t": 28,
+          "title": "Notebooks"
+        },
+        {
+          "t": 1038,
+          "title": "Origin story of NumPy"
+        },
+        {
+          "t": 1168,
+          "title": "NumPy Arrays"
+        },
+        {
+          "t": 2817,
+          "title": "Arrays Indexing and Slicing"
+        },
+        {
+          "t": 3852,
+          "title": "Array operations"
+        },
+        {
+          "t": 5401,
+          "title": "NumPy Exersise"
+        },
+        {
+          "t": 7174,
+          "title": "Outro"
+        }
+      ]
+    },
+    {
+      "youtubeId": "QUaSmqBeR9w",
+      "title": "Complete Data Science Course for Beginners| Pandas Library | Sheryians AI School",
+      "channel": "Sheryians AI School",
+      "seconds": 8618,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "Intro"
+        },
+        {
+          "t": 25,
+          "title": "Origin story of Pandas"
+        },
+        {
+          "t": 144,
+          "title": "Table of content"
+        },
+        {
+          "t": 212,
+          "title": "Pandas Series"
+        },
+        {
+          "t": 687,
+          "title": "Dataframes in Pandas"
+        },
+        {
+          "t": 2120,
+          "title": "Missing Data"
+        },
+        {
+          "t": 2733,
+          "title": "Merging Joining and concatination"
+        },
+        {
+          "t": 3466,
+          "title": "GroupBy and Aggregation"
+        },
+        {
+          "t": 4082,
+          "title": "Pivot Tables"
+        },
+        {
+          "t": 4640,
+          "title": "Operations"
+        },
+        {
+          "t": 5087,
+          "title": "Finding Data"
+        },
+        {
+          "t": 5278,
+          "title": "Feature Extraction Project"
+        },
+        {
+          "t": 6979,
+          "title": "Data Capstone Project"
+        },
+        {
+          "t": 8596,
+          "title": "Outro"
+        }
+      ]
+    },
+    {
+      "youtubeId": "-jTD74eEy2I",
+      "title": "Complete Data Visualization Course for Beginners |  Matplotlib & Seaborn | Sheryians AI School",
+      "channel": "Sheryians AI School",
+      "seconds": 9308,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "Introduction"
+        },
+        {
+          "t": 20,
+          "title": "Origin story"
+        },
+        {
+          "t": 169,
+          "title": "Types of Data visualization"
+        },
+        {
+          "t": 329,
+          "title": "Matplotlib"
+        },
+        {
+          "t": 2481,
+          "title": "Distribution plots"
+        },
+        {
+          "t": 3957,
+          "title": "categorical plots"
+        },
+        {
+          "t": 5016,
+          "title": "Matrix plots"
+        },
+        {
+          "t": 5829,
+          "title": "Regression plots"
+        },
+        {
+          "t": 6309,
+          "title": "Plotly and Cufflinks"
+        },
+        {
+          "t": 6953,
+          "title": "IPL project"
+        },
+        {
+          "t": 9284,
+          "title": "Outro"
+        }
+      ]
+    },
+    {
+      "youtubeId": "lRArylZCeOs",
+      "title": "Pydantic Crash Course | Data Validation in Python | CampusX",
+      "channel": "CampusX",
+      "seconds": 5130,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "Intro"
+        },
+        {
+          "t": 145,
+          "title": "Why is Pydantic used?"
+        },
+        {
+          "t": 804,
+          "title": "How does Pydantic Works?"
+        },
+        {
+          "t": 2970,
+          "title": "Field Validator"
+        },
+        {
+          "t": 3805,
+          "title": "Model Validator"
+        },
+        {
+          "t": 4005,
+          "title": "Computed Fields"
+        },
+        {
+          "t": 4304,
+          "title": "Nested Models"
+        },
+        {
+          "t": 4730,
+          "title": "Serialization"
+        },
+        {
+          "t": 5100,
+          "title": "Outro"
+        }
+      ]
+    },
+    {
+      "youtubeId": "AB3J8ufDYHQ",
+      "title": "Complete Git and GitHub Tutorial for Beginners in Hindi (2027) | Full Course",
+      "channel": "CodeWithHarry",
+      "seconds": 9091,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "Gabbar Singh Opening Skit (Sholay Parody)"
+        },
+        {
+          "t": 335,
+          "title": "Introduction to Git & GitHub Course"
+        },
+        {
+          "t": 408,
+          "title": "What Is Git? (Version Control Explained)"
+        },
+        {
+          "t": 443,
+          "title": "How Linus Torvalds Created Git!"
+        },
+        {
+          "t": 559,
+          "title": "Centralised vs Distributed Version Control Systems"
+        },
+        {
+          "t": 665,
+          "title": "Git vs GitHub Explained"
+        },
+        {
+          "t": 822,
+          "title": "Installing Git on Windows & Mac"
+        },
+        {
+          "t": 1187,
+          "title": "How Git Works Internally?"
+        },
+        {
+          "t": 1397,
+          "title": "Hands-on Git Commands (git init, add, commit, status, log)"
+        },
+        {
+          "t": 2143,
+          "title": "Git Scenario 1: Single User Setup & Workflow"
+        },
+        {
+          "t": 2786,
+          "title": "Ignoring Files in Git (.gitignore)"
+        },
+        {
+          "t": 3194,
+          "title": "Tracking Empty Directories (.gitkeep)"
+        },
+        {
+          "t": 3358,
+          "title": "Branching in Git (git branch, checkout, switch, merge)"
+        },
+        {
+          "t": 4417,
+          "title": "Resolving Merge Conflicts in Git"
+        },
+        {
+          "t": 4733,
+          "title": "Stashing in Git (git stash & pop)"
+        },
+        {
+          "t": 5164,
+          "title": "Git Tags & Version Releases"
+        },
+        {
+          "t": 5348,
+          "title": "Git Rebase Explained (Merge vs Rebase)"
+        },
+        {
+          "t": 5918,
+          "title": "Using GitHub to Host Repositories (Push, Pull, Clone, Remote)"
+        },
+        {
+          "t": 6737,
+          "title": "GitHub Desktop: GUI for Git and GitHub"
+        },
+        {
+          "t": 7670,
+          "title": "Using Git & GitHub Inside VS Code"
+        },
+        {
+          "t": 8135,
+          "title": "Git Scenario 2: Multi-User Team Setup (Pull Requests & Collaboration)"
+        },
+        {
+          "t": 8853,
+          "title": "Modern Git Workflow Used in Companies"
+        },
+        {
+          "t": 8963,
+          "title": "Conclusion & Next Steps"
+        }
+      ]
+    },
+    {
+      "youtubeId": "e01GGTKmtpc",
+      "title": "Linux For DevOps In One Shot | Complete Beginners to Advanced Linux (Hindi)",
+      "channel": "TrainWithShubham",
+      "seconds": 20759,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "Intro"
+        },
+        {
+          "t": 106,
+          "title": "How does the Internet Work? What are servers?"
+        },
+        {
+          "t": 990,
+          "title": "What is Linux OS? How to Setup a Linux Server?"
+        },
+        {
+          "t": 3160,
+          "title": "Linux Basic Commands For DevOps Engineers"
+        },
+        {
+          "t": 5940,
+          "title": "Advanced Linux Commands For DevOps"
+        },
+        {
+          "t": 7070,
+          "title": "Users and Groups Management in Linux"
+        },
+        {
+          "t": 9930,
+          "title": "File Management In Linux"
+        },
+        {
+          "t": 12040,
+          "title": "File Transfer Commands"
+        },
+        {
+          "t": 13060,
+          "title": "Linux Networking Commands"
+        },
+        {
+          "t": 16230,
+          "title": "Pro Linux Commands AWK, GREP, FIND, SED"
+        },
+        {
+          "t": 18218,
+          "title": "Linux Volume Management"
+        },
+        {
+          "t": 20700,
+          "title": "LVM (Logical Volume Manager) In Linux"
+        }
+      ]
+    },
+    {
+      "youtubeId": "Xe8CkYZvCig",
+      "title": "ReactJs Crash Course: Master the Basics in One Video! Ignite Your Front-End Mastery Series!",
+      "channel": "Sheryians Coding School",
+      "seconds": 4855,
+      "chapters": []
+    },
+    {
+      "youtubeId": "pGQfWLN2tMY",
+      "title": "FastAPI Full Course: Build & Deploy a Real API (Pydantic + PostgreSQL + Docker)",
+      "channel": "Sheryians AI School",
+      "seconds": 31075,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "Course Overview & Introduction"
+        },
+        {
+          "t": 160,
+          "title": "What is an API? (Client-Server Architecture)"
+        },
+        {
+          "t": 480,
+          "title": "What is FastAPI & Why Developers Love It"
+        },
+        {
+          "t": 690,
+          "title": "Virtual Environment Setup & Installation"
+        },
+        {
+          "t": 900,
+          "title": "Writing Your First FastAPI Endpoint (main.py & Uvicorn)"
+        },
+        {
+          "t": 1065,
+          "title": "Exploring Interactive Swagger UI (/docs)"
+        },
+        {
+          "t": 1440,
+          "title": "HTTP Methods Overview (GET, POST, PUT, DELETE)"
+        },
+        {
+          "t": 2145,
+          "title": "Loading JSON Data via Helper Function"
+        },
+        {
+          "t": 2580,
+          "title": "Understanding HTTP Status Codes"
+        },
+        {
+          "t": 3050,
+          "title": "Path Parameters & Error Handling (HTTPException)"
+        },
+        {
+          "t": 4380,
+          "title": "Customizing Path Parameters (Descriptions & Validation)"
+        },
+        {
+          "t": 4760,
+          "title": "Introduction to Query Parameters"
+        },
+        {
+          "t": 5115,
+          "title": "Filtering Data with Query Parameters"
+        },
+        {
+          "t": 6230,
+          "title": "Sorting Data (Sort By & Order Logic)"
+        },
+        {
+          "t": 7600,
+          "title": "Implementing Pagination (Offset, Limit & Calculation)"
+        },
+        {
+          "t": 8970,
+          "title": "Pydantic Fundamentals & The Need for Data Validation"
+        },
+        {
+          "t": 9420,
+          "title": "Creating Pydantic Base Models & Type Hints"
+        },
+        {
+          "t": 9915,
+          "title": "Adding Field Constraints (gt, lt, min_length)"
+        },
+        {
+          "t": 10440,
+          "title": "Email Validation with EmailStr"
+        },
+        {
+          "t": 10800,
+          "title": "Custom Validation using @field_validator"
+        },
+        {
+          "t": 11710,
+          "title": "Dynamic Grade Calculation using @computed_field"
+        },
+        {
+          "t": 12080,
+          "title": "Converting Models to Dict using .model_dump()"
+        },
+        {
+          "t": 13455,
+          "title": "Building CRUD: Request Body & POST Route (/create-student)"
+        },
+        {
+          "t": 15675,
+          "title": "Building CRUD: PUT Route (/update-student with Partial Updates)"
+        },
+        {
+          "t": 16845,
+          "title": "Building CRUD: DELETE Route (/delete-student)"
+        },
+        {
+          "t": 17610,
+          "title": "Testing Frontends (Streamlit & HTML/CSS UI with CORS)"
+        },
+        {
+          "t": 18750,
+          "title": "Connecting FastAPI to PostgreSQL via SQLAlchemy"
+        },
+        {
+          "t": 19050,
+          "title": "Database URL, .env Setup & Creating the Engine"
+        },
+        {
+          "t": 20680,
+          "title": "Defining SQLAlchemy Database Models (DeclarativeBase)"
+        },
+        {
+          "t": 21300,
+          "title": "Managing Database Sessions with get_db & Dependency Injection"
+        },
+        {
+          "t": 21660,
+          "title": "Full API Rewrite: Pydantic Input/Output Schemas"
+        },
+        {
+          "t": 23235,
+          "title": "Database Endpoints: Fetching Single Student"
+        },
+        {
+          "t": 24300,
+          "title": "Formatting Responses with response_model"
+        },
+        {
+          "t": 24960,
+          "title": "Database Endpoints: Creating New Student"
+        },
+        {
+          "t": 25590,
+          "title": "Database Endpoints: Updating Existing Student"
+        },
+        {
+          "t": 26315,
+          "title": "Database Endpoints: Deleting a Student"
+        },
+        {
+          "t": 26540,
+          "title": "Database Endpoints: Fetch All, Filters, Sorting & Pagination"
+        },
+        {
+          "t": 27850,
+          "title": "Containerization with Docker & Docker Compose"
+        },
+        {
+          "t": 29595,
+          "title": "Cloud Deployment on Render"
+        },
+        {
+          "t": 31020,
+          "title": "Outro & Summary"
+        }
+      ]
+    },
+    {
+      "youtubeId": "-58TX3yCHI4",
+      "title": "API Full Course for Beginners (2026) | REST APIs | Vishwa Sir | upGrad",
+      "channel": "upGrad",
+      "seconds": 4275,
+      "chapters": []
+    },
+    {
+      "youtubeId": "pkKn8q5AvsY",
+      "title": "Complete Authentication System | JWT, Refresh Token, OTP, Logout All Devices",
+      "channel": "Sheryians Coding School",
+      "seconds": 9797,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "Introduction"
+        },
+        {
+          "t": 50,
+          "title": "What is Authentication"
+        },
+        {
+          "t": 249,
+          "title": "How Authentication System Works"
+        },
+        {
+          "t": 853,
+          "title": "Registering User & MongoDB Database Setup"
+        },
+        {
+          "t": 2893,
+          "title": "Identifying User from Request"
+        },
+        {
+          "t": 3680,
+          "title": "Access Token & Refresh Token Working"
+        },
+        {
+          "t": 4584,
+          "title": "Implementing Access Token, Refresh Token & Token Rotation"
+        },
+        {
+          "t": 5476,
+          "title": "Managing Sessions, Logout & Logout From All Devices Feature"
+        },
+        {
+          "t": 7659,
+          "title": "OTP Based Authentication Working"
+        },
+        {
+          "t": 8003,
+          "title": "OTP Based Authentication Implementation"
+        },
+        {
+          "t": 9760,
+          "title": "Outro"
+        }
+      ]
+    },
+    {
+      "youtubeId": "ZJJHm_bd9Zo",
+      "title": "Apache Kafka Crash Course | What is Kafka?",
+      "channel": "Piyush Garg",
+      "seconds": 4624,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "Kafka Introduction"
+        },
+        {
+          "t": 18,
+          "title": "Problem Statement"
+        },
+        {
+          "t": 795,
+          "title": "How Kafka Solves the Problem"
+        },
+        {
+          "t": 1350,
+          "title": "Architecture of Kafka"
+        },
+        {
+          "t": 2255,
+          "title": "Consumer Groups in Kafka"
+        },
+        {
+          "t": 2682,
+          "title": "Kafka with Node.js"
+        }
+      ]
+    },
+    {
+      "youtubeId": "WS352jTTkPU",
+      "title": "WebSockets vs Polling vs Server Sent Events",
+      "channel": "Piyush Garg",
+      "seconds": 1643,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "Introduction"
+        },
+        {
+          "t": 50,
+          "title": "Request Response Cycle"
+        },
+        {
+          "t": 140,
+          "title": "Problem of Real Time Communication"
+        },
+        {
+          "t": 330,
+          "title": "WebSockets - Full Duplex Real-Time Communication"
+        },
+        {
+          "t": 750,
+          "title": "Polling - Short Polling and Long Polling"
+        },
+        {
+          "t": 1404,
+          "title": "SSE - Server Sent Events"
+        },
+        {
+          "t": 1540,
+          "title": "Outro"
+        }
+      ]
+    },
+    {
+      "youtubeId": "p1epCuYb5OQ",
+      "title": "Complete SQL in 1 shot for Data analytics in 2025",
+      "channel": "Sheryians AI School",
+      "seconds": 19133,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "intro"
+        },
+        {
+          "t": 32,
+          "title": "SQL Basics"
+        },
+        {
+          "t": 778,
+          "title": "Windows Installation"
+        },
+        {
+          "t": 1047,
+          "title": "MAC Installation"
+        },
+        {
+          "t": 1509,
+          "title": "Important things in PgAdmin"
+        },
+        {
+          "t": 1878,
+          "title": "Basic CRUD operations"
+        },
+        {
+          "t": 3398,
+          "title": "Data Types in SQL"
+        },
+        {
+          "t": 4587,
+          "title": "Constraints in SQL"
+        },
+        {
+          "t": 5394,
+          "title": "Exercise 1 / Test 1"
+        },
+        {
+          "t": 6360,
+          "title": "Some Problems"
+        },
+        {
+          "t": 6853,
+          "title": "Clauses in SQL"
+        },
+        {
+          "t": 7880,
+          "title": "Operators in SQL"
+        },
+        {
+          "t": 8771,
+          "title": "Aggregation Function"
+        },
+        {
+          "t": 9122,
+          "title": "Exercise 2 / Test 2"
+        },
+        {
+          "t": 9903,
+          "title": "String Functions"
+        },
+        {
+          "t": 10841,
+          "title": "Alter with Examples"
+        },
+        {
+          "t": 12176,
+          "title": "Case in SQL"
+        },
+        {
+          "t": 13344,
+          "title": "Relationships"
+        },
+        {
+          "t": 13691,
+          "title": "One to One Relationship"
+        },
+        {
+          "t": 14377,
+          "title": "One to Many relationship"
+        },
+        {
+          "t": 14796,
+          "title": "Joins"
+        },
+        {
+          "t": 15573,
+          "title": "Exercise 3 / Test 3"
+        },
+        {
+          "t": 17185,
+          "title": "Many to many Relationship"
+        },
+        {
+          "t": 17952,
+          "title": "Important Message"
+        },
+        {
+          "t": 18120,
+          "title": "Views is SQL"
+        },
+        {
+          "t": 18586,
+          "title": "Procedures"
+        },
+        {
+          "t": 19090,
+          "title": "Outro"
+        }
+      ]
+    },
+    {
+      "youtubeId": "8KrTO9bS91s",
+      "title": "Complete Tutorial on Vector Database - Learn ChromaDB, Pinecone & Weaviate | Generative AI",
+      "channel": "DSwithBappy",
+      "seconds": 6927,
+      "chapters": []
+    },
+    {
+      "youtubeId": "JxgmHe2NyeY",
+      "title": "Complete Machine Learning In 6 Hours| Krish Naik",
+      "channel": "Krish Naik",
+      "seconds": 23872,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "Introduction"
+        },
+        {
+          "t": 85,
+          "title": "AI Vs ML vs DL vs Data Science"
+        },
+        {
+          "t": 476,
+          "title": "Machine LEarning and Deep Learning"
+        },
+        {
+          "t": 545,
+          "title": "Regression And Classification"
+        },
+        {
+          "t": 1094,
+          "title": "Linear Regression Algorithm"
+        },
+        {
+          "t": 4034,
+          "title": "Ridge And Lasso Regression Algorithms"
+        },
+        {
+          "t": 5588,
+          "title": "Logistic Regression Algorithm"
+        },
+        {
+          "t": 8032,
+          "title": "Linear Regression Practical Implementation"
+        },
+        {
+          "t": 8910,
+          "title": "Ridge And Lasso Regression Practical Implementation"
+        },
+        {
+          "t": 10461,
+          "title": "Naive Baye's Algorithms"
+        },
+        {
+          "t": 11762,
+          "title": "KNN Algorithm Intuition"
+        },
+        {
+          "t": 12227,
+          "title": "Decision Tree Classification Algorithms"
+        },
+        {
+          "t": 14225,
+          "title": "Decision Tree Regression Algorithms"
+        },
+        {
+          "t": 14577,
+          "title": "Practical Implementation Of Deicsion Tree Classifier"
+        },
+        {
+          "t": 14954,
+          "title": "Ensemble Bagging And Bossting Techniques"
+        },
+        {
+          "t": 15689,
+          "title": "Random Forest Classifier And Regressor"
+        },
+        {
+          "t": 16198,
+          "title": "Boosting, Adaboost Machine Learning Algorithms"
+        },
+        {
+          "t": 17250,
+          "title": "K Means Clustering Algorithm"
+        },
+        {
+          "t": 18114,
+          "title": "Hierarichal Clustering Algorithms"
+        },
+        {
+          "t": 18688,
+          "title": "Silhoutte Clustering- Validating Clusters"
+        },
+        {
+          "t": 19066,
+          "title": "Dbscan Clustering Algorithms"
+        },
+        {
+          "t": 19557,
+          "title": "Clustering Practical Examples"
+        },
+        {
+          "t": 20151,
+          "title": "Bias And Variance Algorithms"
+        },
+        {
+          "t": 20624,
+          "title": "Xgboost Classifier Algorithms"
+        },
+        {
+          "t": 21600,
+          "title": "Xgboost Regressor Algorithms"
+        },
+        {
+          "t": 22744,
+          "title": "SVM Algorithm Machine LEarning Algorithm"
+        }
+      ]
+    },
+    {
+      "youtubeId": "d2kxUVwWWwU",
+      "title": "Deep Learning Indepth Tutorials In 5 Hours With Krish Naik",
+      "channel": "Krish Naik",
+      "seconds": 20540,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "Introduction"
+        },
+        {
+          "t": 230,
+          "title": "AI vs ML vs DL vs Data Science"
+        },
+        {
+          "t": 869,
+          "title": "Why Deep Learning Is Becoming Popular?"
+        },
+        {
+          "t": 1337,
+          "title": "Introduction To Perceptron"
+        },
+        {
+          "t": 1827,
+          "title": "Working Of Perceptron With Weights And Bias"
+        },
+        {
+          "t": 3621,
+          "title": "Forward Propogation,Backward Propogation And Weight Updateion Formula"
+        },
+        {
+          "t": 4736,
+          "title": "Chain Rule Of Derivatives"
+        },
+        {
+          "t": 5623,
+          "title": "Vanishing Gradient Problem"
+        },
+        {
+          "t": 6298,
+          "title": "Different types Of Activation Functions"
+        },
+        {
+          "t": 7459,
+          "title": "Different types Of Loss functions"
+        },
+        {
+          "t": 9279,
+          "title": "Different type Of Optimizers"
+        },
+        {
+          "t": 12684,
+          "title": "Practical Implementation OF ANN"
+        },
+        {
+          "t": 16248,
+          "title": "Black Box Models VsWhite Box Models"
+        },
+        {
+          "t": 16603,
+          "title": "Convolutional Neural Network"
+        },
+        {
+          "t": 19850,
+          "title": "Practical Implementation Of CNN"
+        }
+      ]
+    },
+    {
+      "youtubeId": "YHNi88FaGug",
+      "title": "LLM Fundamentals Crash Course For Beginners 2026 (Tokens, Prompting, APIs & Tool Calls)",
+      "channel": "Harish Neel | AI",
+      "seconds": 4423,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "Introduction"
+        },
+        {
+          "t": 128,
+          "title": "How LLMs Work (Tokens, Context Window & How a Model Generates a Response)"
+        },
+        {
+          "t": 932,
+          "title": "Prompting Fundamentals (System Prompts, User Prompts, Temperature, Max Tokens)"
+        },
+        {
+          "t": 1388,
+          "title": "Prompting Techniques (Zero-Shot, Few-Shot & Chain-of-Thought)"
+        },
+        {
+          "t": 2088,
+          "title": "Calling LLM APIs (OpenAI, Anthropic, Gemini) & Streaming"
+        },
+        {
+          "t": 2824,
+          "title": "Structured Outputs (Getting LLMs to Return JSON Reliably)"
+        },
+        {
+          "t": 3179,
+          "title": "Understanding OpenAI Response Payload"
+        },
+        {
+          "t": 3524,
+          "title": "Tool Calls (How LLMs Call External Functions)"
+        }
+      ]
+    },
+    {
+      "youtubeId": "4RtKGasvNC0",
+      "title": "Agentic AI Full Course with LangGraph: Build AI Agents & Automate Workflows (Zero to Hero) - Part 1",
+      "channel": "DSwithBappy",
+      "seconds": 41750,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "Agentic AI Course Plan: Complete Learning Path"
+        },
+        {
+          "t": 513,
+          "title": "Evolution from LLMs to Agentic AI"
+        },
+        {
+          "t": 2486,
+          "title": "Agentic AI Explained: Core Characteristics & Components"
+        },
+        {
+          "t": 5598,
+          "title": "Asynchronous Programming for AI Agents"
+        },
+        {
+          "t": 7645,
+          "title": "Pydantic for AI Agents: Pydantic Data Validation"
+        },
+        {
+          "t": 12426,
+          "title": "Building End-to-End Single AI Agent System using LangChain"
+        },
+        {
+          "t": 17375,
+          "title": "Building End-to-End Multi-Agent AI System with LangChain"
+        },
+        {
+          "t": 23377,
+          "title": "What is LangGraph & Why It’s Required?: LangChain vs LangGraph"
+        },
+        {
+          "t": 27882,
+          "title": "Understanding LangGraph Core Components"
+        },
+        {
+          "t": 30547,
+          "title": "Build Sequential Workflows in LangGraph"
+        },
+        {
+          "t": 33545,
+          "title": "Implement Parallel Workflows in LangGraph"
+        },
+        {
+          "t": 36926,
+          "title": "Build Conditional Workflows in LangGraph"
+        },
+        {
+          "t": 39964,
+          "title": "Build Iterative Workflows in LangGraph"
+        }
+      ]
+    },
+    {
+      "youtubeId": "YIv_GDxJqbA",
+      "title": "Agentic AI Full Course with LangGraph Part 2 | Build AI Agents & Automate Workflows (Zero to Hero)",
+      "channel": "DSwithBappy",
+      "seconds": 39000,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "Plan for this video"
+        },
+        {
+          "t": 661,
+          "title": "Build Your First Agentic Chatbot with LangGraph"
+        },
+        {
+          "t": 4352,
+          "title": "Why Persistence is Required in LangGraph"
+        },
+        {
+          "t": 8084,
+          "title": "Streaming Responses in Agentic Chatbot with LangGraph"
+        },
+        {
+          "t": 9531,
+          "title": "How to Add Chat Threading in Agentic Chatbot using LangGraph"
+        },
+        {
+          "t": 11445,
+          "title": "Build Permanent Chat Persistence Memory with LangGraph and Database"
+        },
+        {
+          "t": 13514,
+          "title": "Monitor Your Agentic Chatbot with LangSmith & LangGraph"
+        },
+        {
+          "t": 14947,
+          "title": "How to Integrate Tools in Agentic Chatbot with LangGraph"
+        },
+        {
+          "t": 19405,
+          "title": "Implement RAG in Agentic Chatbot with LangGraph"
+        },
+        {
+          "t": 22750,
+          "title": "Implement Human-in-the-Loop (HITL) in Agentic Chatbot using LangGraph"
+        },
+        {
+          "t": 26121,
+          "title": "Agentic Chatbot CI/CD Deployment on AWS with Docker & GitHub Actions"
+        },
+        {
+          "t": 30048,
+          "title": "Deploy Agentic AI Chatbot on Render for FREE with Docker"
+        },
+        {
+          "t": 30910,
+          "title": "Project: Build Your Own ChatGPT Agent with LLMs, LangGraph, FastAPI, LangSmith, ChromaDB, SQLAlchemy & AWS"
+        }
+      ]
+    },
+    {
+      "youtubeId": "GNkqbA9aDao",
+      "title": "Agentic AI Full Course with LangGraph (Zero to Hero) - Final Part",
+      "channel": "DSwithBappy",
+      "seconds": 38017,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "Introduction & LangGraph Subgraphs: Build Powerful Multi-Agent AI Systems"
+        },
+        {
+          "t": 2786,
+          "title": "Build End to End AgentWriter AI: Real-Time Multi-Agent Blog Writing Platform with LangGraph, SubGraph & FastAPI"
+        },
+        {
+          "t": 11311,
+          "title": "Guardrails: Build Safe & Reliable AI Agents"
+        },
+        {
+          "t": 15812,
+          "title": "Build End-to-End: Multi-Agent Travel Planner with Groq, LangGraph, PostgreSQL & FastAPI"
+        },
+        {
+          "t": 22146,
+          "title": "What is MCP? Why AI Agents Need It | Model Context Protocol"
+        },
+        {
+          "t": 24744,
+          "title": "Build a Full Multi Agent AI App with MCP, Groq, LangGraph, Database & FastAPI"
+        },
+        {
+          "t": 30016,
+          "title": "Build an End-to-End Multi-Agent AI System with LangGraph, MCP, Supervisor, Guardrails Safety & HITL"
+        },
+        {
+          "t": 34443,
+          "title": "AI Agent Evaluation: Evaluate & Improve AI Agents for Production"
+        }
+      ]
+    },
+    {
+      "youtubeId": "rRABH8uiGDU",
+      "title": "full aptitude course in one video | aptitude for placement preparation",
+      "channel": "The Coding Icons",
+      "seconds": 22677,
+      "chapters": [
+        {
+          "t": 0,
+          "title": "Introduction"
+        },
+        {
+          "t": 68,
+          "title": "Time and Work"
+        },
+        {
+          "t": 2535,
+          "title": "Simple Interest"
+        },
+        {
+          "t": 4088,
+          "title": "Percentage"
+        },
+        {
+          "t": 5348,
+          "title": "Average"
+        },
+        {
+          "t": 6643,
+          "title": "Number System"
+        },
+        {
+          "t": 7879,
+          "title": "Mixture & Allegation"
+        },
+        {
+          "t": 9582,
+          "title": "Simplification"
+        },
+        {
+          "t": 11105,
+          "title": "Permutation"
+        },
+        {
+          "t": 12377,
+          "title": "Time & Distance"
+        },
+        {
+          "t": 13633,
+          "title": "Compound Interest"
+        },
+        {
+          "t": 15212,
+          "title": "Ration & Proportion"
+        },
+        {
+          "t": 16230,
+          "title": "Boat And Stream"
+        },
+        {
+          "t": 17371,
+          "title": "Area"
+        },
+        {
+          "t": 18298,
+          "title": "Clock"
+        },
+        {
+          "t": 19106,
+          "title": "Age based Problems"
+        },
+        {
+          "t": 19804,
+          "title": "HCF & LCM"
+        },
+        {
+          "t": 20780,
+          "title": "Combination"
+        },
+        {
+          "t": 21747,
+          "title": "Profit and Loss"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2576 @@
+{
+  "id": "dsa",
+  "title": "DSA",
+  "version": 1,
+  "stages": [
+    {
+      "id": "sec-1",
+      "title": "Basics of programming",
+      "topics": [
+        {
+          "id": "dsa-sec-1-sub-1",
+          "title": "Time and Space Complexity",
+          "group": "Basics of programming",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-1",
+              "title": "Learn about Time and Space Complexity",
+              "kind": "theory",
+              "videoUrl": "https://youtu.be/bLm0wgPU-6A",
+              "articleUrl": "https://codeanddebug.in/blog/time-complexity-and-space-complexity/"
+            },
+            {
+              "id": "dsa-2",
+              "title": "What is TLE Error?",
+              "kind": "theory",
+              "videoUrl": "https://youtu.be/YvvAnuOzOSY"
+            },
+            {
+              "id": "dsa-3",
+              "title": "Time Complexity of Common Python Operations",
+              "kind": "theory",
+              "videoUrl": "https://youtu.be/PLV0f4RAMvI"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-1-sub-2",
+          "title": "Basic Maths Logic Buildup",
+          "group": "Basics of programming",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-4",
+              "title": "Extraction of Digits",
+              "kind": "theory",
+              "videoUrl": "https://youtu.be/yCMCdSZdIbY",
+              "articleUrl": "https://codeanddebug.in/blog/extraction-of-digits-in-python/"
+            },
+            {
+              "id": "dsa-5",
+              "title": "Count Digits",
+              "kind": "practice",
+              "url": "https://www.naukri.com/code360/problems/number-of-digits_4538242",
+              "videoUrl": "https://youtu.be/ww-mxKUIltM",
+              "articleUrl": "https://codeanddebug.in/blog/python-program-to-count-number-of-digits/"
+            },
+            {
+              "id": "dsa-6",
+              "title": "Reverse a number",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/reverse-integer/description/",
+              "articleUrl": "https://codeanddebug.in/blog/reverse-integer-python-program-explained/"
+            },
+            {
+              "id": "dsa-7",
+              "title": "Check palindrome",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/palindrome-number/description/",
+              "videoUrl": "https://youtu.be/ecZVpAZ37UI",
+              "articleUrl": "https://codeanddebug.in/blog/palindrome-number-program-in-python/"
+            },
+            {
+              "id": "dsa-8",
+              "title": "Armstrong Number",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/armstrong-number/description/",
+              "videoUrl": "https://youtu.be/rzRwIe8UwQQ",
+              "articleUrl": "https://codeanddebug.in/blog/python-program-to-check-armstrong-number/"
+            },
+            {
+              "id": "dsa-9",
+              "title": "Print all Divisors of a number",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/number-of-factors1435/1",
+              "videoUrl": "https://youtu.be/YoVlGYyWgyw",
+              "articleUrl": "https://codeanddebug.in/blog/python-program-print-divisors-factors-integer/"
+            },
+            {
+              "id": "dsa-10",
+              "title": "Check Prime",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/prime-number2314/1",
+              "articleUrl": "https://codeanddebug.in/blog/check-if-a-number-is-prime-or-not/"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-1-sub-3",
+          "title": "Recursion Basics",
+          "group": "Basics of programming",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-11",
+              "title": "Introduction to Recursion",
+              "kind": "theory",
+              "videoUrl": "https://youtu.be/-VwidRe3Ob8"
+            },
+            {
+              "id": "dsa-12",
+              "title": "Recursion using Parameters",
+              "kind": "theory",
+              "videoUrl": "https://youtu.be/fgurDxhawRw"
+            },
+            {
+              "id": "dsa-13",
+              "title": "Functional Recursion",
+              "kind": "theory",
+              "videoUrl": "https://youtu.be/UgksZgjPrD4"
+            },
+            {
+              "id": "dsa-14",
+              "title": "Print 1 to N without Loop",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/print-1-to-n-without-using-loops-1587115620/1",
+              "articleUrl": "https://codeanddebug.in/blog/python-program-print-1-to-n-without-loops/"
+            },
+            {
+              "id": "dsa-15",
+              "title": "Print N times with Recursion",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/print-gfg-n-times/1",
+              "articleUrl": "https://codeanddebug.in/blog/print-n-times-with-recursion/"
+            },
+            {
+              "id": "dsa-16",
+              "title": "Print N to 1 without Loop",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/print-n-to-1-without-loop/1",
+              "articleUrl": "https://codeanddebug.in/blog/print-n-to-1-without-loop/"
+            },
+            {
+              "id": "dsa-17",
+              "title": "Sum of first N natural numbers without Loop",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/sum-of-first-n-terms5843/1",
+              "articleUrl": "https://codeanddebug.in/blog/sum-of-first-n-terms/"
+            },
+            {
+              "id": "dsa-18",
+              "title": "Factorial of N numbers",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/factorial5739/1",
+              "videoUrl": "https://youtu.be/HKltpsIOOro",
+              "articleUrl": "https://codeanddebug.in/blog/find-factorial-of-number-using-recursion/"
+            },
+            {
+              "id": "dsa-19",
+              "title": "Reverse an Array without Loop",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/reverse-sub-array5620/1",
+              "videoUrl": "https://youtu.be/RynoW0e9I7U",
+              "articleUrl": "https://codeanddebug.in/blog/reverse-array-using-recursion-and-while-loop/"
+            },
+            {
+              "id": "dsa-20",
+              "title": "Check if String is palindrome",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/palindrome-string0817/1",
+              "videoUrl": "https://youtu.be/uWYF8nL5E1A",
+              "articleUrl": "https://codeanddebug.in/blog/palindrome-string-recursive-iterative-solution/"
+            },
+            {
+              "id": "dsa-21",
+              "title": "Fibonacci Series",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/fibonacci-number/description/",
+              "videoUrl": "https://youtu.be/33UUd-rkN9M",
+              "articleUrl": "https://codeanddebug.in/blog/fibonacci-number/"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-1-sub-4",
+          "title": "Hashing",
+          "group": "Basics of programming",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-22",
+              "title": "[Pre Requirement] How to store frequency",
+              "kind": "theory",
+              "videoUrl": "https://youtu.be/Ocd_uHpsQyg"
+            },
+            {
+              "id": "dsa-23",
+              "title": "Learn basics of hashing",
+              "kind": "theory",
+              "videoUrl": "https://youtu.be/0IE5T63qEHg"
+            },
+            {
+              "id": "dsa-24",
+              "title": "Find the Frequency",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/find-the-frequency/1"
+            },
+            {
+              "id": "dsa-25",
+              "title": "Count Frequency in a range",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/frequency-of-array-elements-1587115620/0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-2",
+      "title": "Different types of Sorting",
+      "topics": [
+        {
+          "id": "dsa-sec-2-sub-1",
+          "title": "Different types of Sorting",
+          "group": "Different types of Sorting",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-26",
+              "title": "Selection Sort",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/selection-sort/1",
+              "videoUrl": "https://youtu.be/X8pZMsEIvJk",
+              "articleUrl": "https://codeanddebug.in/blog/python-program-for-selection-sort-algorithm/"
+            },
+            {
+              "id": "dsa-27",
+              "title": "Bubble Sort",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/bubble-sort/1",
+              "videoUrl": "https://youtu.be/M6Vg8SmGMA8",
+              "articleUrl": "https://codeanddebug.in/blog/bubble-sort-algorithm-in-python/"
+            },
+            {
+              "id": "dsa-28",
+              "title": "Insertion Sort",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/insertion-sort/0",
+              "videoUrl": "https://youtu.be/-CI6Lhv1fOw",
+              "articleUrl": "https://codeanddebug.in/blog/insertion-sort-algorithm-explained-in-python/"
+            },
+            {
+              "id": "dsa-29",
+              "title": "Merge Sort",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/merge-sort/1",
+              "videoUrl": "https://youtu.be/ZDCoxXeksWM",
+              "articleUrl": "https://codeanddebug.in/blog/merge-sort-algorithm-in-python/"
+            },
+            {
+              "id": "dsa-30",
+              "title": "Quick Sort",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/quick-sort/1",
+              "videoUrl": "https://youtu.be/77tOJ3kVeS0",
+              "articleUrl": "https://codeanddebug.in/blog/quick-sort-in-python/"
+            },
+            {
+              "id": "dsa-31",
+              "title": "Recursive Bubble Sort",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/bubble-sort/1",
+              "articleUrl": "https://codeanddebug.in/blog/recursive-bubble-sort/"
+            },
+            {
+              "id": "dsa-32",
+              "title": "Recursive Insertion Sort",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/insertion-sort/1",
+              "articleUrl": "https://codeanddebug.in/blog/recursive-insertion-sort/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-3",
+      "title": "Problems on Arrays",
+      "topics": [
+        {
+          "id": "dsa-sec-3-sub-1",
+          "title": "EASY",
+          "group": "Problems on Arrays",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-33",
+              "title": "Largest Element in an Array",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/largest-element-in-array4009/0",
+              "videoUrl": "https://youtu.be/H52p90uVUGA",
+              "articleUrl": "https://codeanddebug.in/blog/find-the-largest-element-in-an-array/",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-34",
+              "title": "Second Largest Element in an Array without sorting",
+              "kind": "practice",
+              "url": "https://www.naukri.com/code360/problems/ninja-and-the-second-order-elements_6581960",
+              "videoUrl": "https://youtu.be/Z6TwNJJ9OoQ",
+              "articleUrl": "https://codeanddebug.in/blog/find-second-largest-and-second-smallest-element-in-an-array/",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-35",
+              "title": "Check if the array is sorted",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/check-if-an-array-is-sorted0701/1",
+              "videoUrl": "https://youtu.be/_T4Tr2Y6yd4",
+              "articleUrl": "https://codeanddebug.in/blog/check-if-array-is-sorted/",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-36",
+              "title": "Remove duplicates from Sorted array",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/description/",
+              "videoUrl": "https://youtu.be/a2gP9uYrpQo",
+              "articleUrl": "https://codeanddebug.in/blog/remove-duplicates-from-sorted-array-leetcode-26/",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-37",
+              "title": "Right Rotate an array by one place",
+              "kind": "theory",
+              "videoUrl": "https://youtu.be/_EHlC6xhhE0",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-38",
+              "title": "Right rotate an array by K places",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/rotate-array/description/",
+              "videoUrl": "https://youtu.be/HRzQK5TkrZM",
+              "articleUrl": "https://codeanddebug.in/blog/rotate-an-array-by-k-places/",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-39",
+              "title": "Move Zeros to end",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/move-zeroes/description/",
+              "videoUrl": "https://youtu.be/GtssSuFh_Ek",
+              "articleUrl": "https://codeanddebug.in/blog/move-zeroes-leetcode-283/",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-40",
+              "title": "Linear Search",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/search-an-element-in-an-array-1587115621/1",
+              "videoUrl": "https://youtu.be/mjjj1UK0Z1E",
+              "articleUrl": "https://codeanddebug.in/blog/linear-search-in-python/",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-41",
+              "title": "Merge 2 sorted Arrays",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/union-of-two-sorted-arrays-1587115621/1",
+              "videoUrl": "https://youtu.be/d9Rpk0j9ofs",
+              "articleUrl": "https://codeanddebug.in/blog/union-of-2-sorted-with-duplicates/",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-42",
+              "title": "Find missing number in an array",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/missing-number/description/",
+              "videoUrl": "https://youtu.be/Zo1d2EqX45U",
+              "articleUrl": "https://codeanddebug.in/blog/find-the-missing-number/",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-43",
+              "title": "Maximum Consecutive Ones",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/max-consecutive-ones/description/",
+              "videoUrl": "https://youtu.be/1QLnjtdEl9Y",
+              "articleUrl": "https://codeanddebug.in/blog/maximum-consecutive-ones/",
+              "difficulty": "easy"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-3-sub-2",
+          "title": "MEDIUM",
+          "group": "Problems on Arrays",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-44",
+              "title": "2Sum Problem",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/two-sum/description/",
+              "videoUrl": "https://youtu.be/EX2tR_cgCz4",
+              "articleUrl": "https://codeanddebug.in/blog/two-sum-leetcode-1/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-45",
+              "title": "Kadane's Algorithm, maximum subarray sum",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/maximum-subarray/description/",
+              "videoUrl": "https://youtu.be/o3luQXt08W8",
+              "articleUrl": "https://codeanddebug.in/blog/maximum-subarray-kadanes-algorithm/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-46",
+              "title": "Stock Buy and Sell",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/description/",
+              "videoUrl": "https://youtu.be/tGrDqGxWsmc",
+              "articleUrl": "https://codeanddebug.in/blog/best-time-to-buy-and-sell-stock/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-47",
+              "title": "Rearrange the array in alternating positive and negative items",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/rearrange-array-elements-by-sign/description/",
+              "videoUrl": "https://youtu.be/xFm1Tgc-HTI",
+              "articleUrl": "https://codeanddebug.in/blog/rearrange-array-elements-by-sign/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-48",
+              "title": "Longest Consecutive Sequence in an Array",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/longest-consecutive-sequence/description/",
+              "videoUrl": "https://youtu.be/OO2FsBeFcEs",
+              "articleUrl": "https://codeanddebug.in/blog/longest-consecutive-sequence/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-49",
+              "title": "Learn 2D Matrix [Check video]",
+              "kind": "theory",
+              "videoUrl": "https://youtu.be/sfVzamPfIrw",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-50",
+              "title": "Set Matrix Zeros",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/set-matrix-zeroes/description/",
+              "videoUrl": "https://youtu.be/_RMrP1NBftA",
+              "articleUrl": "https://codeanddebug.in/blog/set-matrix-zeros/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-51",
+              "title": "Rotate Matrix by 90 degrees",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/rotate-image/description/",
+              "videoUrl": "https://youtu.be/w9ofZwey57M",
+              "articleUrl": "https://codeanddebug.in/blog/rotate-image/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-52",
+              "title": "Print the matrix in spiral manner",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/spiral-matrix/description/",
+              "videoUrl": "https://youtu.be/FHnZAvZN-Co",
+              "articleUrl": "https://codeanddebug.in/blog/spiral-matrix-leetcode-54/",
+              "difficulty": "medium"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-3-sub-3",
+          "title": "HARD",
+          "group": "Problems on Arrays",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-53",
+              "title": "3-Sum Problem",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/3sum/description/",
+              "videoUrl": "https://youtu.be/Euky4JTEK0I",
+              "articleUrl": "https://codeanddebug.in/blog/3sum-leetcode-15/",
+              "difficulty": "hard"
+            },
+            {
+              "id": "dsa-54",
+              "title": "4-Sum Problem",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/4sum/description/",
+              "videoUrl": "https://youtu.be/8DwLOo5AOR8",
+              "articleUrl": "https://codeanddebug.in/blog/4sum-leetcode-18/",
+              "difficulty": "hard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-4",
+      "title": "Binary Search",
+      "topics": [
+        {
+          "id": "dsa-sec-4-sub-1",
+          "title": "Binary Search on simple 1D Arrays",
+          "group": "Binary Search",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-55",
+              "title": "Binary Search to find X in sorted array",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/binary-search/description/",
+              "videoUrl": "https://youtu.be/fM4Yat0dERo",
+              "articleUrl": "https://codeanddebug.in/blog/binary-search-leetcode-704/"
+            },
+            {
+              "id": "dsa-56",
+              "title": "Implement Lower Bound",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/floor-in-a-sorted-array-1587115620/1",
+              "videoUrl": "https://youtu.be/FfTbMO4o9OI",
+              "articleUrl": "https://codeanddebug.in/blog/implement-lower-bound/"
+            },
+            {
+              "id": "dsa-57",
+              "title": "Implement Upper Bound",
+              "kind": "practice",
+              "url": "https://www.naukri.com/code360/problems/implement-upper-bound_8165383",
+              "videoUrl": "https://youtu.be/FfTbMO4o9OI",
+              "articleUrl": "https://codeanddebug.in/blog/implement-upper-bound/"
+            },
+            {
+              "id": "dsa-58",
+              "title": "Search Insert Position",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/search-insert-position/description/",
+              "videoUrl": "https://youtu.be/MhsEFYyImPs",
+              "articleUrl": "https://codeanddebug.in/blog/search-insert-position-leetcode-35/"
+            },
+            {
+              "id": "dsa-59",
+              "title": "Floor/Ceil in Sorted Array",
+              "kind": "practice",
+              "url": "https://www.naukri.com/code360/problems/ceiling-in-a-sorted-array_1825401",
+              "videoUrl": "https://youtu.be/W1ombWDEPJg",
+              "articleUrl": "https://codeanddebug.in/blog/ceil-the-floor/"
+            },
+            {
+              "id": "dsa-60",
+              "title": "Find the first or last occurrence of a given number in a sorted array",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/description/",
+              "videoUrl": "https://youtu.be/ViotQxoHip4",
+              "articleUrl": "https://codeanddebug.in/blog/find-first-and-last-position-of-element-in-sorted-array/"
+            },
+            {
+              "id": "dsa-61",
+              "title": "Count occurrences of a number in a sorted array with duplicates",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/number-of-occurrence2259/1",
+              "videoUrl": "https://youtu.be/Hs49-Lws_XM",
+              "articleUrl": "https://codeanddebug.in/blog/count-occurrences-of-a-number-in-a-sorted-array-with-duplicates/"
+            },
+            {
+              "id": "dsa-62",
+              "title": "Search in Rotated Sorted Array I",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/description/",
+              "videoUrl": "https://youtu.be/46kRvrls5xM",
+              "articleUrl": "https://codeanddebug.in/blog/search-in-rotated-sorted-array/"
+            },
+            {
+              "id": "dsa-63",
+              "title": "Search in Rotated Sorted Array II",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/search-in-rotated-sorted-array-ii/description/",
+              "videoUrl": "https://youtu.be/oVcBXszcpYs",
+              "articleUrl": "https://codeanddebug.in/blog/search-in-rotated-sorted-array-2/"
+            },
+            {
+              "id": "dsa-64",
+              "title": "Find minimum in Rotated Sorted Array",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/description/",
+              "videoUrl": "https://youtu.be/_B2JakopXLc",
+              "articleUrl": "https://codeanddebug.in/blog/find-minimum-in-rotated-sorted-array/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-6",
+      "title": "Linked List",
+      "topics": [
+        {
+          "id": "dsa-sec-6-sub-1",
+          "title": "Learn Singly Linked List",
+          "group": "Linked List",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-75",
+              "title": "Introduction to LinkedList",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/introduction-to-linked-list/1",
+              "videoUrl": "https://youtu.be/-tlWxkCuEM0",
+              "articleUrl": "https://codeanddebug.in/blog/understanding-singly-linked-list-in-python/"
+            },
+            {
+              "id": "dsa-76",
+              "title": "Inserting a node in LinkedList",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/linked-list-insertion-1587115620/0",
+              "videoUrl": "https://youtu.be/n7w9U7w8jJE",
+              "articleUrl": "https://codeanddebug.in/blog/understanding-singly-linked-list-in-python/"
+            },
+            {
+              "id": "dsa-77",
+              "title": "Deleting a node in LinkedList",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/delete-node-in-a-linked-list/description/",
+              "videoUrl": "https://youtu.be/n7w9U7w8jJE",
+              "articleUrl": "https://codeanddebug.in/blog/understanding-singly-linked-list-in-python/"
+            },
+            {
+              "id": "dsa-78",
+              "title": "Find the length of the linkedlist",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/count-nodes-of-linked-list/0",
+              "videoUrl": "https://youtu.be/n7w9U7w8jJE",
+              "articleUrl": "https://codeanddebug.in/blog/understanding-singly-linked-list-in-python/"
+            },
+            {
+              "id": "dsa-79",
+              "title": "Search an element in the LL",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/search-in-linked-list-1664434326/1",
+              "videoUrl": "https://youtu.be/n7w9U7w8jJE",
+              "articleUrl": "https://codeanddebug.in/blog/understanding-singly-linked-list-in-python/"
+            },
+            {
+              "id": "dsa-80",
+              "title": "Design Linked List",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/design-linked-list/description/",
+              "videoUrl": "https://youtu.be/n7w9U7w8jJE",
+              "articleUrl": "https://codeanddebug.in/blog/design-linked-list-leetcode-707/"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-6-sub-2",
+          "title": "Learn Doubly Linked List",
+          "group": "Linked List",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-81",
+              "title": "Introduction to DLL",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/introduction-to-doubly-linked-list/1",
+              "videoUrl": "https://youtu.be/wiMmDsFHna8"
+            },
+            {
+              "id": "dsa-82",
+              "title": "Insert a node in DLL",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/insert-a-node-in-doubly-linked-list/1",
+              "videoUrl": "https://youtu.be/41q73CppGnc",
+              "articleUrl": "https://codeanddebug.in/blog/understanding-doubly-linked-lists-complete-guide-with-real-life-examples/"
+            },
+            {
+              "id": "dsa-83",
+              "title": "Delete a node in DLL",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/delete-node-in-doubly-linked-list/1",
+              "videoUrl": "https://youtu.be/41q73CppGnc",
+              "articleUrl": "https://codeanddebug.in/blog/understanding-doubly-linked-lists-complete-guide-with-real-life-examples/"
+            },
+            {
+              "id": "dsa-84",
+              "title": "Reverse a DLL",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/reverse-a-doubly-linked-list/1",
+              "videoUrl": "https://youtu.be/G1Q1YQ6YbDA",
+              "articleUrl": "https://codeanddebug.in/blog/reverse-a-doubly-linked-list/"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-6-sub-3",
+          "title": "Medium problems of SLL",
+          "group": "Linked List",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-85",
+              "title": "Middle of a LinkedList [TortoiseHare Method]",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/middle-of-the-linked-list/description/",
+              "videoUrl": "https://youtu.be/7YEZjO03JwA",
+              "articleUrl": "https://codeanddebug.in/blog/middle-of-the-linked-list-leetcode-876/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-86",
+              "title": "Reverse a LinkedList [Iterative]",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/reverse-linked-list/description/",
+              "videoUrl": "https://youtu.be/8DJwQV3fjuI",
+              "articleUrl": "https://codeanddebug.in/blog/reverse-linked-list-leetcode-206/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-87",
+              "title": "Detect a loop in LL",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/linked-list-cycle/description/",
+              "videoUrl": "https://youtu.be/2MlUoKhIjA0",
+              "articleUrl": "https://codeanddebug.in/blog/linked-list-cycle-leetcode-141/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-88",
+              "title": "Find the starting point in LL",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/linked-list-cycle-ii/description/",
+              "videoUrl": "https://youtu.be/8qlar5RrRic",
+              "articleUrl": "https://codeanddebug.in/blog/linked-list-cycle-ii-leetcode-142/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-89",
+              "title": "Length of Loop in LL",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/find-length-of-loop/1",
+              "videoUrl": "https://youtu.be/cCaLT3un9VE",
+              "articleUrl": "https://codeanddebug.in/blog/find-length-of-loop/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-90",
+              "title": "Segrregate odd and even nodes in LL",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/odd-even-linked-list/description/",
+              "videoUrl": "https://youtu.be/DFNPTtevXso",
+              "articleUrl": "https://codeanddebug.in/blog/odd-even-linked-list-leetcode-328/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-91",
+              "title": "Remove Nth node from the back of the LL",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/description/",
+              "videoUrl": "https://youtu.be/L7_0FCrajUA",
+              "articleUrl": "https://codeanddebug.in/blog/remove-nth-node-from-end-of-list-leetcode-19/",
+              "difficulty": "medium"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-6-sub-4",
+          "title": "Medium problems of DLL",
+          "group": "Linked List",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-92",
+              "title": "Delete all occurrences of a key in DLL",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/delete-all-occurrences-of-a-given-key-in-a-doubly-linked-list/1",
+              "videoUrl": "https://youtu.be/apupPCFcwi4",
+              "articleUrl": "https://codeanddebug.in/blog/delete-all-occurrences-of-a-given-key-in-a-doubly-linked-list/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-93",
+              "title": "Find pairs with given sum in DLL",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/find-pairs-with-given-sum-in-doubly-linked-list/1",
+              "videoUrl": "https://youtu.be/nnjpFriAgao",
+              "articleUrl": "https://codeanddebug.in/blog/find-pairs-with-given-sum-in-doubly-linked-list/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-94",
+              "title": "Remove duplicates from sorted DLL",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/remove-duplicates-from-a-sorted-doubly-linked-list/1",
+              "videoUrl": "https://youtu.be/6_4eJ-X8FEU",
+              "articleUrl": "https://codeanddebug.in/blog/remove-duplicates-from-a-sorted-doubly-linked-list/",
+              "difficulty": "medium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-7",
+      "title": "Bit Manipulation",
+      "topics": [
+        {
+          "id": "dsa-sec-7-sub-1",
+          "title": "Learning Bit Manipulation",
+          "group": "Bit Manipulation",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-95",
+              "title": "Introduction to Bit Manipulation",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/bit-manipulation-1666686020/1",
+              "videoUrl": "https://youtu.be/ZwWRAmdGoHo",
+              "articleUrl": "https://codeanddebug.in/blog/bit-manipulation-introduction/"
+            },
+            {
+              "id": "dsa-96",
+              "title": "Check if the i-th bit is set or not",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/check-whether-k-th-bit-is-set-or-not-1587115620/1",
+              "videoUrl": "https://youtu.be/RPXY-k9DSnE",
+              "articleUrl": "https://codeanddebug.in/blog/bit-manipulation-introduction/"
+            },
+            {
+              "id": "dsa-97",
+              "title": "Check if a number is odd or not",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/odd-or-even3618/1",
+              "videoUrl": "https://youtu.be/RPXY-k9DSnE",
+              "articleUrl": "https://codeanddebug.in/blog/bit-manipulation-introduction/"
+            },
+            {
+              "id": "dsa-98",
+              "title": "Check if a number is power of 2 or not",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/power-of-two/description/",
+              "videoUrl": "https://youtu.be/RPXY-k9DSnE",
+              "articleUrl": "https://codeanddebug.in/blog/bit-manipulation-introduction/"
+            },
+            {
+              "id": "dsa-99",
+              "title": "Count the number of set bits",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/count-total-set-bits-1587115620/1",
+              "videoUrl": "https://youtu.be/RPXY-k9DSnE",
+              "articleUrl": "https://codeanddebug.in/blog/bit-manipulation-introduction/"
+            },
+            {
+              "id": "dsa-100",
+              "title": "Set/Unset the rightmost unset bit",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/set-the-rightmost-unset-bit4436/1",
+              "videoUrl": "https://youtu.be/RPXY-k9DSnE",
+              "articleUrl": "https://codeanddebug.in/blog/bit-manipulation-introduction/"
+            },
+            {
+              "id": "dsa-101",
+              "title": "Swap two numbers",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/swap-two-numbers3844/1",
+              "videoUrl": "https://youtu.be/RPXY-k9DSnE",
+              "articleUrl": "https://codeanddebug.in/blog/bit-manipulation-introduction/"
+            },
+            {
+              "id": "dsa-102",
+              "title": "Divide two integers without using multiplication, division and mod operator",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/divide-two-integers/description/",
+              "videoUrl": "https://youtu.be/RPXY-k9DSnE",
+              "articleUrl": "https://codeanddebug.in/blog/bit-manipulation-introduction/"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-7-sub-2",
+          "title": "Problems on Bit Manipulation",
+          "group": "Bit Manipulation",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-103",
+              "title": "Count number of bits to be flipped to convert A to B",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/minimum-bit-flips-to-convert-number/description/",
+              "videoUrl": "https://youtu.be/F7eooluRQrU",
+              "articleUrl": "https://codeanddebug.in/blog/minimum-bit-flips-to-convert-number/"
+            },
+            {
+              "id": "dsa-104",
+              "title": "Find the number that appears odd number of times",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/single-number/description/",
+              "videoUrl": "https://youtu.be/K0YpJf2UqN4",
+              "articleUrl": "https://codeanddebug.in/blog/single-number/"
+            },
+            {
+              "id": "dsa-105",
+              "title": "Power Set",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/subsets/description/",
+              "videoUrl": "https://youtu.be/Cytbo-kPJ3A",
+              "articleUrl": "https://codeanddebug.in/blog/generate-all-subsets-using-bit-manipulation-leetcode-78/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-8",
+      "title": "Recursion",
+      "topics": [
+        {
+          "id": "dsa-sec-8-sub-1",
+          "title": "Learn Basic Recursion",
+          "group": "Recursion",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-106",
+              "title": "Print all subsequences/Power Set",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/subsets/description/",
+              "videoUrl": "https://youtu.be/wNp_FS1Sa_c",
+              "articleUrl": "https://codeanddebug.in/blog/print-all-subsequences/"
+            },
+            {
+              "id": "dsa-107",
+              "title": "Print all subsequences with Sum = K",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/dsa/find-all-subsequences-with-sum-equals-to-k/",
+              "videoUrl": "https://youtu.be/Vy_6A0ZSunU",
+              "articleUrl": "https://codeanddebug.in/blog/print-all-subsequences-with-sum-k/"
+            },
+            {
+              "id": "dsa-108",
+              "title": "Check if there exists a subsequence with sum K",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/check-if-there-exists-a-subsequence-with-sum-k/0",
+              "videoUrl": "https://youtu.be/CwUPDkzpG4A",
+              "articleUrl": "https://codeanddebug.in/blog/check-if-there-exists-a-subsequence-with-sum-k/"
+            },
+            {
+              "id": "dsa-109",
+              "title": "Count all subsequences with sum K",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/perfect-sum-problem5633/1",
+              "videoUrl": "https://youtu.be/d4LA8I9kxWk",
+              "articleUrl": "https://codeanddebug.in/blog/count-all-subsequences-with-sum-k/"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-8-sub-2",
+          "title": "Generate Subsequences",
+          "group": "Recursion",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-110",
+              "title": "Generate all binary strings",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/generate-all-binary-strings/1",
+              "videoUrl": "https://youtu.be/PEso38E8hKU",
+              "articleUrl": "https://codeanddebug.in/blog/generate-all-binary-strings/"
+            },
+            {
+              "id": "dsa-111",
+              "title": "Generate Paranthesis",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/generate-parentheses/",
+              "videoUrl": "https://youtu.be/8BqjZR-1jdg",
+              "articleUrl": "https://codeanddebug.in/blog/generate-parentheses/"
+            },
+            {
+              "id": "dsa-112",
+              "title": "Learn All Patterns of Subsequences",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/better-string/1"
+            },
+            {
+              "id": "dsa-113",
+              "title": "Combination Sum",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/combination-sum/description/",
+              "videoUrl": "https://youtu.be/98-CzNc1O6M",
+              "articleUrl": "https://codeanddebug.in/blog/combination-sum/"
+            },
+            {
+              "id": "dsa-114",
+              "title": "Combination Sum-II",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/combination-sum-ii/description/",
+              "videoUrl": "https://youtu.be/xkO6xL-kfCA",
+              "articleUrl": "https://codeanddebug.in/blog/combination-sum-ii/"
+            },
+            {
+              "id": "dsa-115",
+              "title": "Subset Sum-I",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/subset-sums2234/1",
+              "videoUrl": "https://youtu.be/reJOd6ZjDn8",
+              "articleUrl": "https://codeanddebug.in/blog/subset-sums/"
+            },
+            {
+              "id": "dsa-116",
+              "title": "Combination Sum - III",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/combination-sum-iii/description/",
+              "videoUrl": "https://youtu.be/hpB5_bKPbw0",
+              "articleUrl": "https://codeanddebug.in/blog/combination-sum-iii/"
+            },
+            {
+              "id": "dsa-117",
+              "title": "Letter Combinations of a Phone number",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/description/",
+              "videoUrl": "https://youtu.be/vINkGJQI9i0",
+              "articleUrl": "https://codeanddebug.in/blog/letter-combinations-of-a-phone-number/"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-8-sub-3",
+          "title": "Hard problems on recursion",
+          "group": "Recursion",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-118",
+              "title": "N Queen",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/n-queens/description/",
+              "videoUrl": "https://youtu.be/BxSXlYzXWAk",
+              "articleUrl": "https://codeanddebug.in/blog/n-queens/",
+              "difficulty": "hard"
+            },
+            {
+              "id": "dsa-119",
+              "title": "Rat in a Maze",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1",
+              "videoUrl": "https://youtu.be/kjAtKzMJ-GM",
+              "articleUrl": "https://codeanddebug.in/blog/rat-in-a-maze-problem/",
+              "difficulty": "hard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-9",
+      "title": "Stacks and Queues",
+      "topics": [
+        {
+          "id": "dsa-sec-9-sub-1",
+          "title": "Learn the basics",
+          "group": "Stacks and Queues",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-120",
+              "title": "Implement Stack using Arrays",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/implement-stack-using-array/1",
+              "videoUrl": "https://youtu.be/qP0L6LZ3i2Q",
+              "articleUrl": "https://codeanddebug.in/blog/implement-stack-using-array/"
+            },
+            {
+              "id": "dsa-121",
+              "title": "Implement Queue using Arrays",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/implement-queue-using-array/1",
+              "videoUrl": "https://youtu.be/FeoV_qD453A",
+              "articleUrl": "https://codeanddebug.in/blog/implement-queue-using-array/"
+            },
+            {
+              "id": "dsa-122",
+              "title": "Understand Deque in Python",
+              "kind": "theory",
+              "url": "https://www.geeksforgeeks.org/problems/count-digits5716/1",
+              "videoUrl": "https://youtu.be/IqCe1e6l6Jo"
+            },
+            {
+              "id": "dsa-123",
+              "title": "Implement Stack using Queue",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/implement-stack-using-queues/description/",
+              "videoUrl": "https://youtu.be/CTzX4vS5HB8",
+              "articleUrl": "https://codeanddebug.in/blog/implement-stack-using-queues/"
+            },
+            {
+              "id": "dsa-124",
+              "title": "Implement Queue using Stack",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/implement-queue-using-stacks/description/",
+              "videoUrl": "https://youtu.be/1U-FKK4p6VE",
+              "articleUrl": "https://codeanddebug.in/blog/implement-queue-using-stacks/"
+            },
+            {
+              "id": "dsa-125",
+              "title": "Implement stack using Linkedlist",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/implement-stack-using-linked-list/1",
+              "videoUrl": "https://youtu.be/N3T6wlfoEaM",
+              "articleUrl": "https://codeanddebug.in/blog/implement-stack-using-linked-list/"
+            },
+            {
+              "id": "dsa-126",
+              "title": "Implement queue using Linkedlist",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/implement-queue-using-linked-list/1",
+              "videoUrl": "https://youtu.be/N3T6wlfoEaM",
+              "articleUrl": "https://codeanddebug.in/blog/implement-queue-using-linked-list/"
+            },
+            {
+              "id": "dsa-127",
+              "title": "Check for balanced paranthesis",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/valid-parentheses/description/",
+              "videoUrl": "https://youtu.be/mnNsoWg2IO0",
+              "articleUrl": "https://codeanddebug.in/blog/valid-parentheses/"
+            },
+            {
+              "id": "dsa-128",
+              "title": "Implement Min Stack",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/min-stack/description/",
+              "videoUrl": "https://youtu.be/8BZDEeY-yUc",
+              "articleUrl": "https://codeanddebug.in/blog/min-stack/"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-9-sub-2",
+          "title": "Prefix, Infix, Postfix conversions",
+          "group": "Stacks and Queues",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-129",
+              "title": "Infix to Postfix Conversion using Stack",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/infix-to-postfix-1587115620/1",
+              "videoUrl": "https://youtu.be/cWdtik-TGd0",
+              "articleUrl": "https://codeanddebug.in/blog/infix-postfix-prefix-conversions-explained-in-python/"
+            },
+            {
+              "id": "dsa-130",
+              "title": "Prefix to Infix Conversion",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/prefix-to-infix-conversion/1",
+              "videoUrl": "https://youtu.be/cWdtik-TGd0",
+              "articleUrl": "https://codeanddebug.in/blog/infix-postfix-prefix-conversions-explained-in-python/"
+            },
+            {
+              "id": "dsa-131",
+              "title": "Prefix to Postfix Conversion",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/prefix-to-postfix-conversion/1",
+              "videoUrl": "https://youtu.be/cWdtik-TGd0",
+              "articleUrl": "https://codeanddebug.in/blog/infix-postfix-prefix-conversions-explained-in-python/"
+            },
+            {
+              "id": "dsa-132",
+              "title": "Postfix to Prefix Conversion",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/postfix-to-prefix-conversion/1",
+              "videoUrl": "https://youtu.be/cWdtik-TGd0",
+              "articleUrl": "https://codeanddebug.in/blog/infix-postfix-prefix-conversions-explained-in-python/"
+            },
+            {
+              "id": "dsa-133",
+              "title": "Postfix to Infix",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/postfix-to-infix-conversion/1",
+              "videoUrl": "https://youtu.be/cWdtik-TGd0",
+              "articleUrl": "https://codeanddebug.in/blog/infix-postfix-prefix-conversions-explained-in-python/"
+            },
+            {
+              "id": "dsa-134",
+              "title": "Convert Infix To Prefix Notation",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/infix-to-postfix-1587115620/1",
+              "videoUrl": "https://youtu.be/cWdtik-TGd0",
+              "articleUrl": "https://codeanddebug.in/blog/infix-postfix-prefix-conversions-explained-in-python/"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-9-sub-3",
+          "title": "Monotonic Stack/Queue Problems",
+          "group": "Stacks and Queues",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-135",
+              "title": "Next Greater Element",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/next-larger-element-1587115620/1",
+              "videoUrl": "https://youtu.be/i7N07gXrqh0",
+              "articleUrl": "https://codeanddebug.in/blog/next-larger-element/"
+            },
+            {
+              "id": "dsa-136",
+              "title": "Next Greater Element 2",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/next-greater-element-ii/description/",
+              "videoUrl": "https://youtu.be/WKg2D9HY52Q",
+              "articleUrl": "https://codeanddebug.in/blog/next-greater-element-ii/"
+            },
+            {
+              "id": "dsa-137",
+              "title": "Asteroid Collision",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/asteroid-collision/description/",
+              "videoUrl": "https://youtu.be/VLw3GaRz_aQ",
+              "articleUrl": "https://codeanddebug.in/blog/asteroid-collision/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-10",
+      "title": "Sliding Window and Two Pointers",
+      "topics": [
+        {
+          "id": "dsa-sec-10-sub-1",
+          "title": "Medium level Problems",
+          "group": "Sliding Window and Two Pointers",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-138",
+              "title": "Longest Substring Without Repeating Characters",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/description/",
+              "videoUrl": "https://youtu.be/_zpYpeIREPE",
+              "articleUrl": "https://codeanddebug.in/blog/longest-substring-without-repeating-characters/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-139",
+              "title": "Max Consecutive Ones III",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/max-consecutive-ones-iii/description/",
+              "videoUrl": "https://youtu.be/VgmNapc5ycQ",
+              "articleUrl": "https://codeanddebug.in/blog/max-consecutive-ones-iii/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-140",
+              "title": "Fruit Into Baskets",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/fruit-into-baskets/description/",
+              "videoUrl": "https://youtu.be/bXM1YNPmrwo",
+              "articleUrl": "https://codeanddebug.in/blog/fruit-into-baskets/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-141",
+              "title": "Maximum point you can obtain from cards",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/description/",
+              "videoUrl": "https://youtu.be/SuwXaaXeOa0",
+              "articleUrl": "https://codeanddebug.in/blog/maximum-points-you-can-obtain-from-cards/",
+              "difficulty": "medium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-11",
+      "title": "Greedy Algorithms",
+      "topics": [
+        {
+          "id": "dsa-sec-11-sub-1",
+          "title": "Easy Level Problems",
+          "group": "Greedy Algorithms",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-142",
+              "title": "Assign Cookies",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/assign-cookies/description/",
+              "videoUrl": "https://youtu.be/zbOVRO7xV-0",
+              "articleUrl": "https://codeanddebug.in/blog/assign-cookies/",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-143",
+              "title": "Fractional Knapsack Problem",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/fractional-knapsack-1587115620/1",
+              "videoUrl": "https://youtu.be/K_qtZbLSYm0",
+              "articleUrl": "https://codeanddebug.in/blog/fractional-knapsack/",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-144",
+              "title": "Greedy algorithm to find minimum number of coins",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/-minimum-number-of-coins4426/1",
+              "videoUrl": "https://youtu.be/hMcQXvJpT2o",
+              "articleUrl": "https://codeanddebug.in/blog/minimum-number-of-coins/",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-145",
+              "title": "Lemonade Change",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/lemonade-change/description/",
+              "videoUrl": "https://youtu.be/OtxKdaDnEOE",
+              "articleUrl": "https://codeanddebug.in/blog/lemonade-change/",
+              "difficulty": "easy"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-11-sub-2",
+          "title": "Medium/Hard Level Problems",
+          "group": "Greedy Algorithms",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-146",
+              "title": "N meetings in one room",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/n-meetings-in-one-room-1587115620/1",
+              "videoUrl": "https://youtu.be/OnQlEihg1sA",
+              "articleUrl": "https://codeanddebug.in/blog/n-meetings-in-one-room/",
+              "difficulty": "medium-hard"
+            },
+            {
+              "id": "dsa-147",
+              "title": "Jump Game",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/jump-game/description/",
+              "videoUrl": "https://youtu.be/kw8mIiTkLK4",
+              "articleUrl": "https://codeanddebug.in/blog/jump-game/",
+              "difficulty": "medium-hard"
+            },
+            {
+              "id": "dsa-148",
+              "title": "Jump Game 2",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/jump-game-ii/description/",
+              "videoUrl": "https://youtu.be/H4Tv4-yi9m8",
+              "articleUrl": "https://codeanddebug.in/blog/jump-game-ii/",
+              "difficulty": "medium-hard"
+            },
+            {
+              "id": "dsa-149",
+              "title": "Minimum number of platforms required for a railway",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/minimum-platforms-1587115620/1",
+              "videoUrl": "https://youtu.be/z5yb0JGi4OE",
+              "articleUrl": "https://codeanddebug.in/blog/minimum-platforms/",
+              "difficulty": "medium-hard"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-12",
+      "title": "Binary Trees",
+      "topics": [
+        {
+          "id": "dsa-sec-12-sub-1",
+          "title": "Learn Traversal",
+          "group": "Binary Trees",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-150",
+              "title": "Introduction to Trees",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/introduction-to-trees/1",
+              "videoUrl": "https://youtu.be/zquPPfnD87U"
+            },
+            {
+              "id": "dsa-151",
+              "title": "Create Binary Tree",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/binary-tree-representation/1",
+              "videoUrl": "https://youtu.be/qp2ct1cOgdM"
+            },
+            {
+              "id": "dsa-152",
+              "title": "Binary Tree Traversals in Binary Tree",
+              "kind": "practice",
+              "url": "https://www.naukri.com/code360/problems/tree-traversal_981269",
+              "videoUrl": "https://youtu.be/ev0JrFgPO4E",
+              "articleUrl": "https://codeanddebug.in/blog/depth-first-search-in-binary-trees/"
+            },
+            {
+              "id": "dsa-153",
+              "title": "Preorder Traversal of Binary Tree",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/binary-tree-preorder-traversal/description/",
+              "videoUrl": "https://youtu.be/ev0JrFgPO4E",
+              "articleUrl": "https://codeanddebug.in/blog/depth-first-search-in-binary-trees/"
+            },
+            {
+              "id": "dsa-154",
+              "title": "Inorder Traversal of Binary Tree",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/description/",
+              "videoUrl": "https://youtu.be/ev0JrFgPO4E",
+              "articleUrl": "https://codeanddebug.in/blog/depth-first-search-in-binary-trees/"
+            },
+            {
+              "id": "dsa-155",
+              "title": "Post-order Traversal of Binary Tree",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/binary-tree-postorder-traversal/description/",
+              "videoUrl": "https://youtu.be/ev0JrFgPO4E",
+              "articleUrl": "https://codeanddebug.in/blog/depth-first-search-in-binary-trees/"
+            },
+            {
+              "id": "dsa-156",
+              "title": "Level order Traversal / Level order traversal in spiral form",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/description/",
+              "videoUrl": "https://youtu.be/tRhWzxU-oH0",
+              "articleUrl": "https://codeanddebug.in/blog/breadth-first-search-in-binary-trees/"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-12-sub-2",
+          "title": "Medium Level Problems",
+          "group": "Binary Trees",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-157",
+              "title": "Height of a Binary Tree",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/description/",
+              "videoUrl": "https://youtu.be/qYMxdq2abD8",
+              "articleUrl": "https://codeanddebug.in/blog/maximum-depth-of-binary-tree/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-158",
+              "title": "Check if the Binary tree is height-balanced or not",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/balanced-binary-tree/description/",
+              "videoUrl": "https://youtu.be/zvJZ8A7mBOY",
+              "articleUrl": "https://codeanddebug.in/blog/balanced-binary-tree/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-159",
+              "title": "Diameter of Binary Tree",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/diameter-of-binary-tree/description/",
+              "videoUrl": "https://youtu.be/KsADe9oiK1A",
+              "articleUrl": "https://codeanddebug.in/blog/diameter-of-binary-tree/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-160",
+              "title": "Maximum path sum",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/description/",
+              "videoUrl": "https://youtu.be/kpEWBjT3gbI",
+              "articleUrl": "https://codeanddebug.in/blog/binary-tree-maximum-path-sum/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-161",
+              "title": "Top View of Binary Tree",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/top-view-of-binary-tree/1",
+              "videoUrl": "https://youtu.be/g8cmtH2pCj8",
+              "articleUrl": "https://codeanddebug.in/blog/top-view-of-binary-tree/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-162",
+              "title": "Bottom View of Binary Tree",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/bottom-view-of-binary-tree/1",
+              "videoUrl": "https://youtu.be/KRMSZ8-vQcE",
+              "articleUrl": "https://codeanddebug.in/blog/bottom-view-of-binary-tree/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-163",
+              "title": "Right/Left View of Binary Tree",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/binary-tree-right-side-view/description/",
+              "videoUrl": "https://youtu.be/91dm6RRruhM",
+              "articleUrl": "https://codeanddebug.in/blog/binary-tree-right-side-view/",
+              "difficulty": "medium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-13",
+      "title": "Binary Search Trees",
+      "topics": [
+        {
+          "id": "dsa-sec-13-sub-1",
+          "title": "Introduction",
+          "group": "Binary Search Trees",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-164",
+              "title": "Introduction to Binary Search Tree",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/binary-search-trees/1",
+              "videoUrl": "https://youtu.be/31g6lkNiEik"
+            },
+            {
+              "id": "dsa-165",
+              "title": "Search in a Binary Search Tree",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/search-in-a-binary-search-tree/description/",
+              "videoUrl": "https://youtu.be/nF3EcB3grg8"
+            },
+            {
+              "id": "dsa-166",
+              "title": "Find Min/Max in BST",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/minimum-element-in-bst/1",
+              "videoUrl": "https://youtu.be/GIHS4wevMFU"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-13-sub-2",
+          "title": "Practice Problems",
+          "group": "Binary Search Trees",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-167",
+              "title": "Ceil in a Binary Search Tree",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/implementing-ceil-in-bst/1",
+              "videoUrl": "https://youtu.be/GIHwR_vsmt4"
+            },
+            {
+              "id": "dsa-168",
+              "title": "Floor in a Binary Search Tree",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/floor-in-bst/1",
+              "videoUrl": "https://youtu.be/wEaEmxyYDNs"
+            },
+            {
+              "id": "dsa-169",
+              "title": "Insert a given Node in Binary Search Tree",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/insert-into-a-binary-search-tree/description/",
+              "videoUrl": "https://youtu.be/CLdBM8j_J3c"
+            },
+            {
+              "id": "dsa-170",
+              "title": "Delete a Node in Binary Search Tree",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/delete-node-in-a-bst/description/",
+              "videoUrl": "https://youtu.be/GKvN-M15NkE"
+            },
+            {
+              "id": "dsa-171",
+              "title": "Morris Preorder/Inorder Traversal of a Binary Tree",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/description/",
+              "videoUrl": "https://youtu.be/JwVhYBDVUQ0"
+            },
+            {
+              "id": "dsa-172",
+              "title": "Find K-th smallest/largest element in BST",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/description/",
+              "videoUrl": "https://youtu.be/q4SXMP-BUkk"
+            },
+            {
+              "id": "dsa-173",
+              "title": "Check if a tree is a BST or BT",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/validate-binary-search-tree/description/",
+              "videoUrl": "https://youtu.be/ah604p9o5rA"
+            },
+            {
+              "id": "dsa-174",
+              "title": "LCA in Binary Search Tree",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/description/",
+              "videoUrl": "https://youtu.be/huVyorR9rxE"
+            },
+            {
+              "id": "dsa-175",
+              "title": "Inorder Successor/Predecessor in BST",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/inorder-successor-in-bst/description/",
+              "videoUrl": "https://youtu.be/-PHBkE0u9GA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-14",
+      "title": "Heaps",
+      "topics": [
+        {
+          "id": "dsa-sec-14-sub-1",
+          "title": "Introduction to Heaps",
+          "group": "Heaps",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-176",
+              "title": "Introduction to Priority Queues using Binary Heaps",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/implementation-of-priority-queue-using-binary-heap/1",
+              "videoUrl": "https://youtu.be/rUNcm2PgzPU"
+            },
+            {
+              "id": "dsa-177",
+              "title": "Heapify Algorithm",
+              "kind": "practice",
+              "videoUrl": "https://youtu.be/uLv4UGQi-1U"
+            },
+            {
+              "id": "dsa-178",
+              "title": "Build Heap from a Given Array",
+              "kind": "practice",
+              "videoUrl": "https://youtu.be/dTviye190jU"
+            },
+            {
+              "id": "dsa-179",
+              "title": "Implement Min Heap",
+              "kind": "practice",
+              "videoUrl": "https://youtu.be/Eq0TFkdsL0c"
+            },
+            {
+              "id": "dsa-180",
+              "title": "Implement Max Heap",
+              "kind": "practice",
+              "videoUrl": "https://youtu.be/xdy3XyiJeyE"
+            },
+            {
+              "id": "dsa-181",
+              "title": "Check if an Array Represents a Min Heap",
+              "kind": "practice",
+              "videoUrl": "https://youtu.be/AxcEJLQBELU"
+            },
+            {
+              "id": "dsa-182",
+              "title": "Convert Min Heap to Max Heap",
+              "kind": "practice",
+              "videoUrl": "https://youtu.be/VHdKsoRft8U"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-14-sub-2",
+          "title": "Medium level problems",
+          "group": "Heaps",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-183",
+              "title": "Kth largest element in an array [use priority queue]",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/description/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-184",
+              "title": "Kth smallest element in an array [use priority queue]",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/kth-smallest-element5635/1",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-185",
+              "title": "Merge M sorted Lists",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/merge-k-sorted-lists/description/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-186",
+              "title": "Replace each array element by its corresponding rank",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/replace-elements-by-its-rank-in-the-array/1",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-187",
+              "title": "Task Scheduler",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/task-scheduler/description/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-188",
+              "title": "Hands of Straights",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/hand-of-straights/description/",
+              "difficulty": "medium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-15",
+      "title": "Graphs",
+      "topics": [
+        {
+          "id": "dsa-sec-15-sub-1",
+          "title": "Introduction to Graphs",
+          "group": "Graphs",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-189",
+              "title": "Graph and Types",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/graph-and-vertices/1",
+              "videoUrl": "https://youtu.be/JIVnSenyoRU"
+            },
+            {
+              "id": "dsa-190",
+              "title": "Graph Representation",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/print-adjacency-list-1587115620/1",
+              "videoUrl": "https://youtu.be/YS4FmJBHHDI"
+            },
+            {
+              "id": "dsa-191",
+              "title": "Connected Components",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/description/",
+              "videoUrl": "https://youtu.be/YSROdEqf3ow"
+            },
+            {
+              "id": "dsa-192",
+              "title": "BFS",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/bfs-traversal-of-graph/1",
+              "videoUrl": "https://youtu.be/lxOw5e7ZuVg",
+              "articleUrl": "https://codeanddebug.in/blog/breadth-first-search-in-graph/"
+            },
+            {
+              "id": "dsa-193",
+              "title": "DFS",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1",
+              "videoUrl": "https://youtu.be/eqch9gKiWEQ",
+              "articleUrl": "https://codeanddebug.in/blog/depth-first-search-in-graph/"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-15-sub-2",
+          "title": "Problems based on BFS & DFS",
+          "group": "Graphs",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-194",
+              "title": "Rotten Oranges",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/rotting-oranges/description/",
+              "videoUrl": "https://youtu.be/sBspSzNU7Oc",
+              "articleUrl": "https://codeanddebug.in/blog/rotting-oranges-leetcode-994/"
+            },
+            {
+              "id": "dsa-195",
+              "title": "Flood fill",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/flood-fill/description/",
+              "videoUrl": "https://youtu.be/nisRNyt4ww4",
+              "articleUrl": "https://codeanddebug.in/blog/flood-fill-leetcode-733/"
+            },
+            {
+              "id": "dsa-196",
+              "title": "Cycle Detection in undirected Graph (bfs)",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1",
+              "videoUrl": "https://youtu.be/k7Hd32SiRGo",
+              "articleUrl": "https://codeanddebug.in/blog/detect-cycle-in-an-undirected-graph-using-bfs/"
+            },
+            {
+              "id": "dsa-197",
+              "title": "Cycle Detection in undirected Graph (dfs)",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1",
+              "videoUrl": "https://youtu.be/XUKV0_AFh44",
+              "articleUrl": "https://codeanddebug.in/blog/detect-cycle-in-an-undirected-graph-using-dfs/"
+            },
+            {
+              "id": "dsa-198",
+              "title": "0/1 Matrix (Bfs Problem)",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/01-matrix/description/",
+              "videoUrl": "https://youtu.be/p-omSwqOjaI",
+              "articleUrl": "https://codeanddebug.in/blog/01-matrix-leetcode-542/"
+            },
+            {
+              "id": "dsa-199",
+              "title": "Surrounded Regions (dfs)",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/surrounded-regions/description/",
+              "videoUrl": "https://youtu.be/n05WmMKTcGo",
+              "articleUrl": "https://codeanddebug.in/blog/surrounded-regions-leetcode-130/"
+            },
+            {
+              "id": "dsa-200",
+              "title": "Number of Enclaves [flood fill implementation - multisource]",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/number-of-enclaves/description/",
+              "videoUrl": "https://youtu.be/ScDd1Z2zToI",
+              "articleUrl": "https://codeanddebug.in/blog/number-of-enclaves-leetcode-1020/"
+            },
+            {
+              "id": "dsa-201",
+              "title": "Word ladder - 1",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/word-ladder/description/",
+              "videoUrl": "https://youtu.be/hxZQY5U__NM",
+              "articleUrl": "https://codeanddebug.in/blog/word-ladder-leetcode-127/"
+            },
+            {
+              "id": "dsa-202",
+              "title": "Word ladder - 2",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/word-ladder-ii/description/",
+              "videoUrl": "https://youtu.be/JkPYpeLl4_Q",
+              "articleUrl": "https://codeanddebug.in/blog/word-ladder-ii-leetcode-126/"
+            },
+            {
+              "id": "dsa-203",
+              "title": "Number of Islands",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/number-of-islands/description/",
+              "videoUrl": "https://youtu.be/_vh_eWEiEl8",
+              "articleUrl": "https://codeanddebug.in/blog/number-of-islands-leetcode-200/"
+            },
+            {
+              "id": "dsa-204",
+              "title": "Number of Distinct Islands [dfs multisource]",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/number-of-distinct-islands/1",
+              "videoUrl": "https://youtu.be/-mMmf3BAfLc",
+              "articleUrl": "https://codeanddebug.in/blog/number-of-distinct-islands/"
+            },
+            {
+              "id": "dsa-205",
+              "title": "Bipartite Graph (DFS)",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/is-graph-bipartite/description/",
+              "videoUrl": "https://youtu.be/tJXPMjy5eEM",
+              "articleUrl": "https://codeanddebug.in/blog/is-graph-bipartite/"
+            },
+            {
+              "id": "dsa-206",
+              "title": "Cycle Detection in Directed Graph (DFS)",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/detect-cycle-in-a-directed-graph/1",
+              "videoUrl": "https://youtu.be/BrxY15Gz2DY",
+              "articleUrl": "https://codeanddebug.in/blog/detect-cycle-in-a-directed-graph/"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-15-sub-3",
+          "title": "Topo Sort based problems",
+          "group": "Graphs",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-207",
+              "title": "Topo Sort",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/topological-sort/1",
+              "videoUrl": "https://youtu.be/hy7lViJNkzg",
+              "articleUrl": "https://codeanddebug.in/blog/topological-sort-in-graph/"
+            },
+            {
+              "id": "dsa-208",
+              "title": "Kahn's Algorithm",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/topological-sort/1",
+              "videoUrl": "https://youtu.be/I5E89BRSQ-o",
+              "articleUrl": "https://codeanddebug.in/blog/topo-sort-kahns-algorithm/"
+            },
+            {
+              "id": "dsa-209",
+              "title": "Cycle Detection in Directed Graph (BFS)",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/detect-cycle-in-a-directed-graph/1",
+              "videoUrl": "https://youtu.be/ZrwQaFY_4rE",
+              "articleUrl": "https://codeanddebug.in/blog/detect-cycle-in-a-directed-graph-kahns-algorithm-bfs/"
+            },
+            {
+              "id": "dsa-210",
+              "title": "Course Schedule - I",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/course-schedule/description/",
+              "videoUrl": "https://youtu.be/q2mquGGPmwI",
+              "articleUrl": "https://codeanddebug.in/blog/course-schedule-1/"
+            },
+            {
+              "id": "dsa-211",
+              "title": "Course Schedule - II",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/course-schedule-ii/description/",
+              "videoUrl": "https://youtu.be/q2mquGGPmwI"
+            },
+            {
+              "id": "dsa-212",
+              "title": "Find eventual safe states (BFS)",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/find-eventual-safe-states/description/",
+              "videoUrl": "https://youtu.be/bJLIEOPH4Nc",
+              "articleUrl": "https://codeanddebug.in/blog/find-eventual-safe-states-bfs/"
+            },
+            {
+              "id": "dsa-213",
+              "title": "Find eventual safe states (DFS)",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/find-eventual-safe-states/description/",
+              "videoUrl": "https://youtu.be/-MlOLKzruRY",
+              "articleUrl": "https://codeanddebug.in/blog/find-eventual-safe-states-dfs/"
+            },
+            {
+              "id": "dsa-214",
+              "title": "Alien dictionary",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/alien-dictionary/1",
+              "videoUrl": "https://youtu.be/YjRRRTI3Bmo"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-15-sub-4",
+          "title": "Shortest Path related Problems",
+          "group": "Graphs",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-215",
+              "title": "Shortest Path in UG with unit weights",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/shortest-path-in-undirected-graph-having-unit-distance/1",
+              "videoUrl": "https://youtu.be/dRSEdDT7do0",
+              "articleUrl": "https://codeanddebug.in/blog/shortest-path-in-an-undirected-graph/"
+            },
+            {
+              "id": "dsa-216",
+              "title": "Shortest Path in DAG",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/shortest-path-in-undirected-graph/1",
+              "videoUrl": "https://youtu.be/b8IB5UJ1p4U",
+              "articleUrl": "https://codeanddebug.in/blog/shortest-path-in-a-weighted-dag-topological-sort/"
+            },
+            {
+              "id": "dsa-217",
+              "title": "Djisktra's Algorithm [Using Priority Queue]",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1",
+              "videoUrl": "https://youtu.be/f0Xr7Bfg2Zk",
+              "articleUrl": "https://codeanddebug.in/blog/dijkstra-algorithm-with-a-priority-queue/"
+            },
+            {
+              "id": "dsa-218",
+              "title": "Djisktra's Algorithm [Using Set]",
+              "kind": "practice",
+              "videoUrl": "https://youtu.be/2BLYnNwYpMA",
+              "articleUrl": "https://codeanddebug.in/blog/dijkstra-algorithm-in-python-using-a-set/"
+            },
+            {
+              "id": "dsa-219",
+              "title": "Why priority Queue is used in Djisktra's Algorithm",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1",
+              "videoUrl": "https://youtu.be/kb4O-6cbWZg"
+            },
+            {
+              "id": "dsa-220",
+              "title": "Print the Shortest Path",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/shortest-path-in-weighted-undirected-graph/1",
+              "videoUrl": "https://youtu.be/laRgnK9uwCE",
+              "articleUrl": "https://codeanddebug.in/blog/print-shortest-path-with-dijkstra-algorithm/"
+            },
+            {
+              "id": "dsa-221",
+              "title": "Shortest path in a binary maze",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/shortest-path-in-binary-matrix/description/",
+              "videoUrl": "https://youtu.be/u6iPL2SQ0Fo",
+              "articleUrl": "https://codeanddebug.in/blog/shortest-path-in-a-binary-matrix/"
+            },
+            {
+              "id": "dsa-222",
+              "title": "Path with minimum effort",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/path-with-minimum-effort/description/",
+              "videoUrl": "https://youtu.be/scW82V_e1FY",
+              "articleUrl": "https://codeanddebug.in/blog/path-with-minimum-effort/"
+            },
+            {
+              "id": "dsa-223",
+              "title": "Cheapest flights within k stops",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/description/",
+              "videoUrl": "https://youtu.be/8UJ4iq3LBUw",
+              "articleUrl": "https://codeanddebug.in/blog/cheapest-flights-within-k-stops-leetcode-787-easy-bfs-approach-in-python/"
+            },
+            {
+              "id": "dsa-224",
+              "title": "Minimum steps to reach end from start by performing multiplication and mod operations with array elements",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/minimum-multiplications-to-reach-end/1",
+              "videoUrl": "https://youtu.be/HSp2KcyvQ6I",
+              "articleUrl": "https://codeanddebug.in/blog/minimum-multiplications-to-reach-end-python-bfs/"
+            },
+            {
+              "id": "dsa-225",
+              "title": "Number of ways to arrive at destination",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/description/",
+              "videoUrl": "https://youtu.be/7vFSTfY4uGM",
+              "articleUrl": "https://codeanddebug.in/blog/number-of-ways-to-arrive-at-destination-python/"
+            },
+            {
+              "id": "dsa-226",
+              "title": "Bellman Ford Algorithm",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/distance-from-the-source-bellman-ford-algorithm/1",
+              "videoUrl": "https://youtu.be/7C_w5RIEyoU",
+              "articleUrl": "https://codeanddebug.in/blog/bellman-ford-algorithm/"
+            },
+            {
+              "id": "dsa-227",
+              "title": "Floyd Warshal Algorithm",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/implementing-floyd-warshall2042/1",
+              "videoUrl": "https://youtu.be/LULHxlvOhGc",
+              "articleUrl": "https://codeanddebug.in/blog/floyd-warshall-vs-dijkstra-all-pairs-shortest-paths/"
+            },
+            {
+              "id": "dsa-228",
+              "title": "Find the city with the smallest number of neighbors in a threshold distance",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/description/",
+              "videoUrl": "https://youtu.be/KludkoXzOXY",
+              "articleUrl": "https://codeanddebug.in/blog/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-15-sub-5",
+          "title": "Minimum Spanning Tree and Disjoint Set",
+          "group": "Graphs",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-229",
+              "title": "Minimum Spanning Tree",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/minimum-spanning-tree/1",
+              "videoUrl": "https://youtu.be/Q-FY2yCRhvk"
+            },
+            {
+              "id": "dsa-230",
+              "title": "Prim's Algorithm",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/minimum-spanning-tree/1",
+              "videoUrl": "https://youtu.be/T2CNZcsYR7o"
+            },
+            {
+              "id": "dsa-231",
+              "title": "Disjoint Set [Union by Rank]",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/disjoint-set-union-find/1",
+              "videoUrl": "https://youtu.be/E__JlsiBTik"
+            },
+            {
+              "id": "dsa-232",
+              "title": "Disjoint Set [Union by Size]",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/disjoint-set-union-find/1",
+              "videoUrl": "https://youtu.be/E__JlsiBTik"
+            },
+            {
+              "id": "dsa-233",
+              "title": "Kruskal's Algorithm",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/minimum-spanning-tree/1",
+              "videoUrl": "https://youtu.be/LdknY_dfTyo"
+            },
+            {
+              "id": "dsa-234",
+              "title": "Number of Provinces",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/number-of-provinces/1",
+              "videoUrl": "https://youtu.be/SOmFfGoaW1w"
+            },
+            {
+              "id": "dsa-235",
+              "title": "Number of operations to make network connected",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/description/",
+              "videoUrl": "https://youtu.be/RiW-WVWxO3k"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-16",
+      "title": "Dynamic Programming",
+      "topics": [
+        {
+          "id": "dsa-sec-16-sub-1",
+          "title": "Introduction to Dynamic Programming",
+          "group": "Dynamic Programming",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-236",
+              "title": "Dynamic Programming Introduction",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/nth-fibonacci-number1335/1",
+              "videoUrl": "https://youtu.be/-CK7HfwqhLs",
+              "articleUrl": "https://codeanddebug.in/blog/nth-fibonacci-number-introduction-to-dynamic-programming/"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-16-sub-2",
+          "title": "DP on 1D",
+          "group": "Dynamic Programming",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-237",
+              "title": "Climbing Stars",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/climbing-stairs/description/",
+              "videoUrl": "https://youtu.be/VB_Qj4VWYRg",
+              "articleUrl": "https://codeanddebug.in/blog/climbing-stairs-leetcode-70/"
+            },
+            {
+              "id": "dsa-238",
+              "title": "Frog Jump",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/geek-jump/1",
+              "videoUrl": "https://youtu.be/oz15y1jeJRg",
+              "articleUrl": "https://codeanddebug.in/blog/frog-jump/"
+            },
+            {
+              "id": "dsa-239",
+              "title": "Maximum sum of non-adjacent elements",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/house-robber/description/",
+              "videoUrl": "https://youtu.be/eyRPBmmUAc4",
+              "articleUrl": "https://codeanddebug.in/blog/house-robber/"
+            },
+            {
+              "id": "dsa-240",
+              "title": "House Robber 2",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/house-robber-ii/description/",
+              "videoUrl": "https://youtu.be/9DXrm35Cvds",
+              "articleUrl": "https://codeanddebug.in/blog/house-robber-ii/"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-16-sub-3",
+          "title": "DP on 2D/3D or Grids",
+          "group": "Dynamic Programming",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-241",
+              "title": "Ninja's Training",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/geeks-training/1",
+              "videoUrl": "https://youtu.be/pbIWcpuzvYs",
+              "articleUrl": "https://codeanddebug.in/blog/geeks-training/"
+            },
+            {
+              "id": "dsa-242",
+              "title": "Grid Unique Paths : DP on Grids",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/unique-paths/description/",
+              "videoUrl": "https://youtu.be/dZNV9dDvo4g",
+              "articleUrl": "https://codeanddebug.in/blog/unique-paths/"
+            },
+            {
+              "id": "dsa-243",
+              "title": "Grid Unique Paths 2",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/unique-paths-ii/description/",
+              "videoUrl": "https://youtu.be/DBqyiEdYTLI",
+              "articleUrl": "https://codeanddebug.in/blog/unique-paths-ii/"
+            },
+            {
+              "id": "dsa-244",
+              "title": "Minimum path sum in Grid",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/minimum-path-sum/description/",
+              "videoUrl": "https://youtu.be/oLGfWUt2gFY",
+              "articleUrl": "https://codeanddebug.in/blog/minimum-path-sum/"
+            },
+            {
+              "id": "dsa-245",
+              "title": "Minimum path sum in Triangular Grid",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/triangle/description/",
+              "videoUrl": "https://youtu.be/tmEbfHnj5QA",
+              "articleUrl": "https://codeanddebug.in/blog/triangle/"
+            },
+            {
+              "id": "dsa-246",
+              "title": "Minimum/Maximum Falling Path Sum",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/minimum-falling-path-sum/description/",
+              "videoUrl": "https://youtu.be/cB8jXLNCN9Y",
+              "articleUrl": "https://codeanddebug.in/blog/minimum-falling-path-sum/"
+            },
+            {
+              "id": "dsa-247",
+              "title": "3-d DP : Ninja and his friends",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/cherry-pickup-ii/description/",
+              "videoUrl": "https://youtu.be/R2wbmFgbQMY",
+              "articleUrl": "https://codeanddebug.in/blog/cherry-pickup-ii/"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-16-sub-4",
+          "title": "DP on subsequences",
+          "group": "Dynamic Programming",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-248",
+              "title": "Subset sum equal to target",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1",
+              "videoUrl": "https://youtu.be/GDG84KrUfUQ",
+              "articleUrl": "https://codeanddebug.in/blog/subset-sum-problem/"
+            },
+            {
+              "id": "dsa-249",
+              "title": "Partition Equal Subset Sum",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/partition-equal-subset-sum/description/",
+              "videoUrl": "https://youtu.be/s57L65SYkHc",
+              "articleUrl": "https://codeanddebug.in/blog/partition-equal-subset-sum/"
+            },
+            {
+              "id": "dsa-250",
+              "title": "Partition Set Into 2 Subsets With Min Absolute Sum Diff",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/minimum-sum-partition3317/1",
+              "videoUrl": "https://youtu.be/hc_PlkbISfM",
+              "articleUrl": "https://codeanddebug.in/blog/minimum-sum-partition/"
+            },
+            {
+              "id": "dsa-251",
+              "title": "Count Subsets with Sum K",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/perfect-sum-problem5633/1",
+              "videoUrl": "https://youtu.be/-OdBMAZS4hY",
+              "articleUrl": "https://codeanddebug.in/blog/perfect-sum-problem/"
+            },
+            {
+              "id": "dsa-252",
+              "title": "Count Partitions with Given Difference",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/partitions-with-given-difference/1",
+              "videoUrl": "https://youtu.be/4EaT73nr62w",
+              "articleUrl": "https://codeanddebug.in/blog/partitions-with-given-difference/"
+            },
+            {
+              "id": "dsa-253",
+              "title": "0/1 Knapsack",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1",
+              "videoUrl": "https://youtu.be/pqL1iTVUyes",
+              "articleUrl": "https://codeanddebug.in/blog/0-1-knapsack-problem/"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-16-sub-5",
+          "title": "DP on Strings",
+          "group": "Dynamic Programming",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-254",
+              "title": "Longest Common Subsequence",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/longest-common-subsequence/description/",
+              "videoUrl": "https://youtu.be/GLlFa1Lo73c",
+              "articleUrl": "https://codeanddebug.in/blog/longest-common-subsequence/"
+            },
+            {
+              "id": "dsa-255",
+              "title": "Print Longest Common Subsequence",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/print-all-lcs-sequences3413/1",
+              "videoUrl": "https://youtu.be/Qv0ZXe2L90I",
+              "articleUrl": "https://codeanddebug.in/blog/print-the-longest-common-subsequence/"
+            },
+            {
+              "id": "dsa-256",
+              "title": "Longest Common Substring",
+              "kind": "practice",
+              "url": "https://www.geeksforgeeks.org/problems/longest-common-substring1452/1",
+              "videoUrl": "https://youtu.be/dsARpzWOtxs",
+              "articleUrl": "https://codeanddebug.in/blog/longest-common-substring/"
+            },
+            {
+              "id": "dsa-257",
+              "title": "Longest Palindromic Subsequence",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/longest-palindromic-subsequence/description/",
+              "videoUrl": "https://youtu.be/RXsA5vYlPX8",
+              "articleUrl": "https://codeanddebug.in/blog/longest-palindromic-subsequence/"
+            },
+            {
+              "id": "dsa-258",
+              "title": "Minimum insertions to make string palindrome",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/description/",
+              "videoUrl": "https://youtu.be/790o950eDMI",
+              "articleUrl": "https://codeanddebug.in/blog/minimum-insertion-steps-to-make-a-string-palindrome/"
+            },
+            {
+              "id": "dsa-259",
+              "title": "Minimum Insertions/Deletions to Convert String",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/delete-operation-for-two-strings/description/",
+              "videoUrl": "https://youtu.be/ZHUE1OR2ek8",
+              "articleUrl": "https://codeanddebug.in/blog/delete-operation-for-two-strings/"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-16-sub-6",
+          "title": "DP on Stocks",
+          "group": "Dynamic Programming",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-260",
+              "title": "Best Time to Buy and Sell Stock",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/description/"
+            },
+            {
+              "id": "dsa-261",
+              "title": "Buy and Sell Stock - II",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/description/",
+              "videoUrl": "https://youtu.be/QE6tM6NXMRw",
+              "articleUrl": "https://codeanddebug.in/blog/best-time-to-buy-and-sell-stock-ii/"
+            },
+            {
+              "id": "dsa-262",
+              "title": "Buy and Sell Stocks III",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/description/",
+              "videoUrl": "https://youtu.be/nKhfbZOz1aQ",
+              "articleUrl": "https://codeanddebug.in/blog/best-time-to-buy-and-sell-stock-iii/"
+            },
+            {
+              "id": "dsa-263",
+              "title": "Buy and Stock Sell IV",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/description/",
+              "videoUrl": "https://youtu.be/JBShufRNGzw",
+              "articleUrl": "https://codeanddebug.in/blog/best-time-to-buy-and-sell-stock-iv/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-17",
+      "title": "Tries",
+      "topics": [
+        {
+          "id": "dsa-sec-17-sub-1",
+          "title": "Introduction and Problems",
+          "group": "Tries",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-264",
+              "title": "Implement TRIE | INSERT | SEARCH | STARTSWITH",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/implement-trie-prefix-tree/description/",
+              "videoUrl": "https://youtu.be/qKFGIJLE3mA",
+              "articleUrl": "https://codeanddebug.in/blog/implement-trie-prefix-tree/"
+            },
+            {
+              "id": "dsa-265",
+              "title": "Implement Trie - 2 (Prefix Tree)",
+              "kind": "practice",
+              "url": "https://www.naukri.com/code360/problems/implement-trie_1387095",
+              "videoUrl": "https://youtu.be/9gDAwZzJnZ4",
+              "articleUrl": "https://codeanddebug.in/blog/implement-trie-ll/"
+            },
+            {
+              "id": "dsa-266",
+              "title": "Longest String with All Prefixes",
+              "kind": "practice",
+              "url": "https://www.naukri.com/code360/problems/complete-string_2687860",
+              "videoUrl": "https://youtu.be/nTzyGe6s0SU",
+              "articleUrl": "https://codeanddebug.in/blog/complete-string/"
+            },
+            {
+              "id": "dsa-267",
+              "title": "Number of Distinct Substrings in a String",
+              "kind": "practice",
+              "url": "https://www.naukri.com/code360/problems/count-distinct-substrings_985292",
+              "videoUrl": "https://youtu.be/f9PKrK0pqOo",
+              "articleUrl": "https://codeanddebug.in/blog/count-distinct-substrings/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-5",
+      "title": "Strings",
+      "note": "The tracker says to do Strings last, because these problems reuse patterns from the other sections.",
+      "topics": [
+        {
+          "id": "dsa-sec-5-sub-1",
+          "title": "EASY",
+          "group": "Strings",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-65",
+              "title": "Remove outermost Paranthesis",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/remove-outermost-parentheses/description/",
+              "videoUrl": "https://youtu.be/yjso9jkYPbs",
+              "articleUrl": "https://codeanddebug.in/blog/remove-outermost-parentheses/",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-66",
+              "title": "Reverse words in a given string",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/reverse-words-in-a-string/description/",
+              "videoUrl": "https://youtu.be/EBd-u0ehi98",
+              "articleUrl": "https://codeanddebug.in/blog/reverse-words-in-a-string/",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-67",
+              "title": "Largest odd number in a string",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/largest-odd-number-in-string/description/",
+              "videoUrl": "https://youtu.be/kOiapvrtjo0",
+              "articleUrl": "https://codeanddebug.in/blog/largest-odd-number-in-string/",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-68",
+              "title": "Longest Common Prefix",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/longest-common-prefix/description/",
+              "videoUrl": "https://youtu.be/2iY7YYLNLAA",
+              "articleUrl": "https://codeanddebug.in/blog/longest-common-prefix/",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-69",
+              "title": "Isomorphic String",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/isomorphic-strings/description/",
+              "videoUrl": "https://youtu.be/cX9vCdjWyBo",
+              "articleUrl": "https://codeanddebug.in/blog/isomorphic-strings/",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-70",
+              "title": "Check whether one string is a rotation of another",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/rotate-string/description/",
+              "videoUrl": "https://youtu.be/PrSGLUfmLh0",
+              "articleUrl": "https://codeanddebug.in/blog/rotate-string/",
+              "difficulty": "easy"
+            },
+            {
+              "id": "dsa-71",
+              "title": "Check if two strings are anagram of each other",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/valid-anagram/description/",
+              "videoUrl": "https://youtu.be/EnrE4tnmYZo",
+              "articleUrl": "https://codeanddebug.in/blog/valid-anagram/",
+              "difficulty": "easy"
+            }
+          ]
+        },
+        {
+          "id": "dsa-sec-5-sub-2",
+          "title": "MEDIUM",
+          "group": "Strings",
+          "source": "tracker",
+          "items": [
+            {
+              "id": "dsa-72",
+              "title": "Sort Characters by frequency",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/sort-characters-by-frequency/description/",
+              "videoUrl": "https://youtu.be/pyOb7lwnA7M",
+              "articleUrl": "https://codeanddebug.in/blog/sort-characters-by-frequency/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-73",
+              "title": "Maximum Nesting Depth of Paranthesis",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/description/",
+              "videoUrl": "https://youtu.be/5XgWK4Dj9UY",
+              "articleUrl": "https://codeanddebug.in/blog/maximum-nesting-depth-of-the-parentheses/",
+              "difficulty": "medium"
+            },
+            {
+              "id": "dsa-74",
+              "title": "Roman Number to Integer and vice versa",
+              "kind": "practice",
+              "url": "https://leetcode.com/problems/roman-to-integer/description/",
+              "videoUrl": "https://youtu.be/1a7aYSZtCaY",
+              "articleUrl": "https://codeanddebug.in/blog/roman-to-integer/",
+              "difficulty": "medium"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
