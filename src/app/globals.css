@@ -8,7 +8,7 @@
   --line: #2a1d5c; /* dim border: dividers, empty bars, inputs */
   --glow: #a78bfa; /* accent */
   --glow-soft: rgba(167, 139, 250, 0.4); /* glow around accented things */
-  --glow-bottom: rgba(109, 61, 240, 0.18); /* the soft wash of colour behind the page */
+  --glow-bottom: rgba(109, 61, 240, 0.18); /* the faint glow along the bottom edge of the page */
   --muted: #a79bc9;
   --danger: #ff4d5e;
   --gold: #ffc94d; /* XP */
@@ -66,7 +66,7 @@ body {
   min-height: 100dvh;
   background-color: var(--background);
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -5%, var(--glow-bottom), transparent 70%),
+    radial-gradient(ellipse 90% 38% at 50% 104%, var(--glow-bottom), transparent 72%),
     linear-gradient(var(--grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: auto, 36px 36px, 36px 36px;

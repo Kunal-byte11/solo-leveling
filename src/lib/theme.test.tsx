@@ -34,6 +34,12 @@ describe("the palette", () => {
   it("gives every rank in the game a colour rule", () => {
     for (const { rank } of RANKS) expect(css, rank).toMatch(new RegExp(`\\[data-rank="${rank}"\\]\\s*{\\s*--rank:\\s*var\\(--rank-${rank.toLowerCase()}\\)`));
   });
+  it("puts the soft glow on the bottom edge, from the bottom glow token and nothing else", () => {
+    const body = css.match(/\nbody\s*{([^}]*)}/)![1];
+    expect(body).toMatch(/radial-gradient\(ellipse [\d.]+% [\d.]+% at 50% 10\d%, var\(--glow-bottom\)/);
+    expect(body).not.toMatch(/at 50% -/);
+    expect(body.match(/radial-gradient/g)).toHaveLength(1);
+  });
   it("leaves no part of the old blue palette in the theme", () => {
     expect(css).not.toMatch(/#050914|#3b9cff|#d8e6ff|#9fb6da|#ffcf5a|#ff4d6d|#2a7fff|#050a18|59, 156, 255|120, 160, 220/i);
   });
