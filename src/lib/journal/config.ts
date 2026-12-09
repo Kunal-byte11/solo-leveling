@@ -10,6 +10,10 @@ export const UNDO_MINUTES = 5;
 /** The wait-it-out timer: choose between these lengths, in minutes. */
 export const WAIT_MINUTES = { min: 10, max: 15 } as const;
 export const WAIT_CHOICES = [WAIT_MINUTES.min, 12, WAIT_MINUTES.max] as const;
+/** The phone buzzes in this pattern (milliseconds on, off, on, ...) when the wait-it-out timer ends. */
+export const WAIT_VIBRATION_MS = [300, 150, 300, 150, 600] as const;
+/** A wait that ended while the phone was locked still shows its "time is up" message for this long afterwards. */
+export const WAIT_MESSAGE_GRACE_MINUTES = 60;
 /** The longest "why I started" line. */
 export const WHY_MAX_CHARS = 200;
 
@@ -20,8 +24,8 @@ export const PIN_ITERATIONS = 210_000;
 /** After this many wrong PINs in a row, entry is paused for PIN_PAUSE_SECONDS. */
 export const PIN_MAX_TRIES = 5;
 export const PIN_PAUSE_SECONDS = 60;
-/** The Journal locks again if the app was hidden for longer than this. */
-export const RELOCK_AFTER_HIDDEN_SECONDS = 30;
+/** The Journal locks again if the app was in the background for this long or longer. */
+export const RELOCK_AFTER_HIDDEN_SECONDS = 120;
 
 // --- Entry tags: fixed choices only, so nothing personal is ever typed into an entry ---------------------------------
 export const TAG_CHOICES = {

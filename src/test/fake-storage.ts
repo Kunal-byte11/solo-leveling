@@ -4,7 +4,7 @@ import { validateProof } from "@/lib/quests/proof";
 import { xpForProof } from "@/lib/quests/xp";
 import { workoutHistory, workoutXp } from "@/lib/gym/progress";
 import type { Routine } from "@/lib/gym/routine";
-import { EMPTY_JOURNAL, type EntryTags, type JournalData, type JournalEntry, type JournalState } from "@/lib/journal/schema";
+import { EMPTY_JOURNAL, type EntryTags, type JournalData, type JournalEntry, type JournalState, type PinRecord } from "@/lib/journal/schema";
 import type { DsaRow } from "@/lib/dsa/attempts";
 import { MIN_MINUTES_FOR, type DsaResult, type DsaSlot } from "@/lib/dsa/config";
 import type { CompletionRecord } from "@/lib/roadmap/pick";
@@ -72,7 +72,24 @@ export class FakeStorage implements GameStorage {
     return { ok: true, row };
   }
 
-  async getJournal(): Promise<JournalState> { return structuredClone(this.journal); }
+  /** How many times each Journal read was made, so a test can check the content is not read before the PIN. */
+  journalReads = { lock: 0, full: 0 };
+  /** Set to a promise to make the full Journal read wait. */
+  journalGate: Promise<void> | null = null;
+  async getJournalLock() { this.journalReads.lock++; return { pin: structuredClone(this.journal.data.pin) }; }
+  async setJournalPin(pin: PinRecord) {
+    if (this.failJournalWrites) throw new Error("Could not save the Journal");
+    this.journal.data = { ...this.journal.data, pin: structuredClone(pin) };
+  }
+  async exportJournal() {
+    const { why, startDay, best } = this.journal.data;
+    return { version: 1 as const, exportedAt: "2026-03-11T12:00:00.000Z", journal: { why, startDay, best, entries: this.journal.entries.map((e) => ({ occurredAt: e.occurredAt, tags: structuredClone(e.tags) })) } };
+  }
+  async getJournal(): Promise<JournalState> {
+    this.journalReads.full++;
+    if (this.journalGate) await this.journalGate;
+    return structuredClone(this.journal);
+  }
   async saveJournalData(data: JournalData) {
     if (this.failJournalWrites) throw new Error("Could not save the Journal");
     this.journal.data = structuredClone(data);

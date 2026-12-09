@@ -12,7 +12,7 @@ import { z } from "zod";
 import type { DsaRow } from "@/lib/dsa/attempts";
 import { DSA_MAX_MINUTES, DSA_RESULTS, DSA_SLOTS, MIN_MINUTES_FOR, type DsaResult, type DsaSlot } from "@/lib/dsa/config";
 import type { CompletionRecord } from "@/lib/roadmap/pick";
-import { entryTagsSchema, parseJournalData, type EntryTags, type JournalData, type JournalEntry, type JournalState } from "@/lib/journal/schema";
+import { entryTagsSchema, parseJournalData, pinRecordSchema, type EntryTags, type JournalData, type JournalEntry, type JournalState, type PinRecord } from "@/lib/journal/schema";
 import { checkImport } from "./export";
 import {
   EXPORT_VERSION,
@@ -21,6 +21,7 @@ import {
   type DsaWriteResult,
   type ExportFile,
   type GameStorage,
+  type JournalExport,
   type StoredQuest,
 } from "./types";
 
@@ -132,6 +133,22 @@ export class SupabaseStorage implements GameStorage {
     return this.writeDsa({ ...ok.data, result: null, minutes: null, skipped: true, slot: null });
   }
 
+  async getJournalLock(): Promise<{ pin: PinRecord | null }> {
+    // Asks the database for the PIN record alone, not the rest of the settings and not the entries.
+    const r = await this.db.from("clean_streak").select("pin:data->pin").eq("user_id", this.userId).maybeSingle();
+    fail("check journal lock", r.error);
+    const pin = pinRecordSchema.safeParse((r.data as { pin?: unknown } | null)?.pin);
+    return { pin: pin.success ? pin.data : null };
+  }
+  async setJournalPin(pin: PinRecord): Promise<void> {
+    const cur = await this.db.from("clean_streak").select("data").eq("user_id", this.userId).maybeSingle();
+    fail("set journal pin", cur.error);
+    await this.saveJournalData({ ...parseJournalData(cur.data?.data), pin: pinRecordSchema.parse(pin) });
+  }
+  async exportJournal(): Promise<JournalExport> {
+    const j = (await this.journalForBackup()) ?? { why: "", startDay: null, best: 0, entries: [] };
+    return { version: 1, exportedAt: new Date().toISOString(), journal: j };
+  }
   async getJournal(): Promise<JournalState> {
     const [d, e] = await Promise.all([
       this.db.from("clean_streak").select("data").eq("user_id", this.userId).maybeSingle(),
@@ -487,7 +504,11 @@ export class SupabaseStorage implements GameStorage {
     return out;
   }
 
+  /** The main backup. It leaves the Journal out: that has its own export, with its own warning. */
   async exportAll(): Promise<ExportFile> {
+    return this.buildExport(false);
+  }
+  private async buildExport(includeJournal: boolean): Promise<ExportFile> {
     const uid = this.userId;
     const [player, questRows, compRows, eventRows, reviewRows] = await Promise.all([
       this.loadPlayer(),
@@ -551,7 +572,7 @@ export class SupabaseStorage implements GameStorage {
       })),
       weeklyReviews: reviewRows.map((w) => ({ weekStart: w.week_start, data: w.data })),
       dsaProgress: (await this.listDsaProgress()).map(({ problemId, day, result, minutes, skipped, slot }) => ({ problemId, day, result, minutes, skipped, slot: slot ?? null })),
-      journal: await this.journalForBackup(),
+      journal: includeJournal ? await this.journalForBackup() : null,
       routine: await this.getRoutine(),
       watched: await this.listWatched(),
     };
@@ -569,7 +590,8 @@ export class SupabaseStorage implements GameStorage {
     if (!checked.ok) throw new Error(`Import rejected: ${checked.error}`);
 
     // Keep a copy so a failure halfway can put the old data back.
-    const backup = await this.exportAll();
+    // The safety copy includes the Journal only when the import is going to replace it.
+    const backup = await this.buildExport(checked.file.journal !== null);
     try {
       await this.wipe(checked.file.journal !== null);
       await this.write(checked.file);

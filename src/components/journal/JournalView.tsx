@@ -6,84 +6,94 @@ import { RELOCK_AFTER_HIDDEN_SECONDS } from "@/lib/journal/config";
 import { computeInsights } from "@/lib/journal/insights";
 import type { PinRecord, JournalState } from "@/lib/journal/schema";
 import { badges, bestStreak, currentStreak, undoable } from "@/lib/journal/streak";
+import type { GameStorage } from "@/lib/storage/types";
 import { PageTitle } from "../PageTitle";
 import { usePlayer } from "../PlayerProvider";
 import { smallButton } from "../proof/ui";
 import { SystemPanel } from "../SystemPanel";
+import { ExportJournal } from "./ExportJournal";
 import { BadgesPanel, BasicsForm, InsightsPanel } from "./Panels";
 import { ForgotPin, PinConfirm, PinLock, PinSetup } from "./PinScreens";
 import { ResetFlow } from "./ResetFlow";
-import { WaitItOut, activeWaitEnd } from "./WaitItOut";
+import { WaitItOut, activeWaitEnd, clearEndedWait } from "./WaitItOut";
 
-/** The PIN panel: set one, change it, or remove it. Changing or removing needs the current PIN. */
-function PrivacyPanel({ pin, save }: { pin: PinRecord | null; save: (pin: PinRecord | null) => Promise<void> }) {
-  const [mode, setMode] = useState<null | "set" | "change-confirm" | "change" | "remove">(null);
+/** The PIN panel: change it. Changing needs the current PIN. There is no way to have no PIN. */
+function PrivacyPanel({ pin, save }: { pin: PinRecord; save: (pin: PinRecord) => Promise<void> }) {
+  const [mode, setMode] = useState<null | "confirm" | "change">(null);
   const done = () => setMode(null);
   return (
     <SystemPanel title="Privacy">
       {mode === null ? (
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-sm text-muted">{pin ? "A PIN is set." : "No PIN is set."}</span>
-          {pin ? (
-            <>
-              <button type="button" className={smallButton} onClick={() => setMode("change-confirm")}>
-                Change PIN
-              </button>
-              <button type="button" className={smallButton} onClick={() => setMode("remove")}>
-                Remove PIN
-              </button>
-            </>
-          ) : (
-            <button type="button" className={smallButton} onClick={() => setMode("set")}>
-              Set a PIN
-            </button>
-          )}
+          <span className="text-sm text-muted">A PIN is set.</span>
+          <button type="button" className={smallButton} onClick={() => setMode("confirm")}>
+            Change PIN
+          </button>
         </div>
       ) : null}
-      {mode === "set" || mode === "change" ? (
+      {mode === "confirm" ? <PinConfirm record={pin} label="Continue" onConfirmed={async () => setMode("change")} onCancel={done} /> : null}
+      {mode === "change" ? (
         <PinSetup
+          submitLabel="Save new PIN"
           onDone={async (r) => {
             await save(r);
             done();
           }}
-          onSkip={done}
-        />
-      ) : null}
-      {mode === "change-confirm" && pin ? <PinConfirm record={pin} label="Continue" onConfirmed={async () => setMode("change")} onCancel={done} /> : null}
-      {mode === "remove" && pin ? (
-        <PinConfirm
-          record={pin}
-          label="Remove PIN"
-          onConfirmed={async () => {
-            await save(null);
-            done();
-          }}
-          onCancel={done}
         />
       ) : null}
     </SystemPanel>
   );
 }
 
-/** Settings, then Journal. The title and the nav say nothing about what it tracks. */
+function Header({ children }: { children?: React.ReactNode }) {
+  return (
+    <div className="space-y-5">
+      <PageTitle kicker="[ Settings ]">Journal</PageTitle>
+      {children}
+    </div>
+  );
+}
+
+/**
+ * Settings, then Journal. The title and the nav say nothing about what it tracks.
+ *
+ * Before the PIN is entered, the only thing read from the database is the PIN record itself (a salted hash). The reason, the start
+ * day and the entries are fetched after it is entered, and dropped from memory the moment the page locks.
+ */
 export function JournalView() {
   const { storage } = usePlayer();
+  // undefined: not known yet. null: no PIN has been set. Otherwise the salted hash.
+  const [pin, setPin] = useState<PinRecord | null | undefined>(undefined);
+  const [unlocked, setUnlocked] = useState(false);
+  // The content. It exists only while the page is unlocked.
   const [state, setState] = useState<JournalState | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [unlocked, setUnlocked] = useState(false);
-  const [forgot, setForgot] = useState(false);
-  // A wait that was running when the page was reloaded or the phone was locked comes straight back (after the PIN).
+  const [lockStep, setLockStep] = useState<"pin" | "forgot" | "newpin">("pin");
+  // A wait that was running when the page was reloaded or locked comes straight back (after the PIN).
   const [waiting, setWaiting] = useState(() => typeof window !== "undefined" && activeWaitEnd() !== null);
   const [justReset, setJustReset] = useState(false);
   const [editing, setEditing] = useState(false);
-  const [skippedPin, setSkippedPin] = useState(false);
   // The time is read only after the page has loaded in the browser, never while it is built (a build-time clock would be wrong).
   const [now, setNow] = useState(0);
   const [today, setToday] = useState("");
   const hiddenAt = useRef<number | null>(null);
 
+  // Step 1: ask only for the PIN record.
   useEffect(() => {
     if (!storage) return;
+    let cancelled = false;
+    storage
+      .getJournalLock()
+      .then((l) => !cancelled && setPin(l.pin))
+      .catch((e: Error) => !cancelled && setLoadError(e.message));
+    return () => {
+      cancelled = true;
+    };
+  }, [storage]);
+
+  // Step 2: only once the page is unlocked, read the content.
+  useEffect(() => {
+    if (!storage || !unlocked) return;
     let cancelled = false;
     storage
       .getJournal()
@@ -97,23 +107,38 @@ export function JournalView() {
     return () => {
       cancelled = true;
     };
-  }, [storage]);
+  }, [storage, unlocked]);
 
-  const pin = state?.data.pin ?? null;
-  // Lock again when the app has been in the background for a while.
+  /** Locks the page and drops everything that was read from memory. */
+  const lock = useCallback(() => {
+    setUnlocked(false);
+    setState(null);
+    setEditing(false);
+    setJustReset(false);
+    setWaiting(false);
+    setLockStep("pin");
+  }, []);
+  const unlock = useCallback(() => {
+    setLoadError(null);
+    setWaiting(activeWaitEnd() !== null);
+    setUnlocked(true);
+  }, []);
+
+  // Lock again when the app has been in the background for the set time.
   useEffect(() => {
     const onChange = () => {
       if (document.visibilityState === "hidden") hiddenAt.current = Date.now();
       else if (hiddenAt.current !== null) {
         const away = Date.now() - hiddenAt.current;
         hiddenAt.current = null;
-        if (away > RELOCK_AFTER_HIDDEN_SECONDS * 1000 && !activeWaitEnd()) setUnlocked(false);
+        if (away >= RELOCK_AFTER_HIDDEN_SECONDS * 1000) lock();
       }
     };
     document.addEventListener("visibilitychange", onChange);
     return () => document.removeEventListener("visibilitychange", onChange);
-  }, []);
-  const open = state !== null && (pin === null || unlocked);
+  }, [lock]);
+
+  const open = unlocked && state !== null;
   const undoEntry = state ? undoable(state.entries, now) : null;
   useEffect(() => {
     if (!undoEntry) return;
@@ -122,77 +147,76 @@ export function JournalView() {
   }, [undoEntry]);
 
   const update = useCallback((next: JournalState) => setState(next), []);
-  const saveData = useCallback(
-    async (patch: Partial<JournalState["data"]>) => {
-      if (!storage || !state) return;
-      const data = { ...state.data, ...patch };
-      await storage.saveJournalData(data);
-      setState({ ...state, data });
+  const choosePin = useCallback(
+    async (store: GameStorage, record: PinRecord) => {
+      await store.setJournalPin(record);
+      setPin(record);
+      setState((s) => (s ? { ...s, data: { ...s.data, pin: record } } : s));
     },
-    [storage, state],
+    [],
   );
 
   if (!storage) {
     return (
-      <div className="space-y-5">
-        <PageTitle kicker="[ Settings ]">Journal</PageTitle>
+      <Header>
         <p className="notice-panel p-3 text-sm">Sign in to use this page.</p>
-      </div>
+      </Header>
     );
   }
   if (loadError) {
     return (
-      <div className="space-y-5">
-        <PageTitle kicker="[ Settings ]">Journal</PageTitle>
+      <Header>
         <p role="alert" className="border border-danger p-3 text-sm text-danger">
           Could not load: {loadError}
         </p>
-      </div>
+      </Header>
     );
   }
 
   let body: React.ReactNode;
-  if (!state) {
+  if (pin === undefined) {
     body = <p className="notice-panel p-3 text-xs">Loading...</p>;
-  } else if (pin !== null && !unlocked) {
-    body = forgot ? (
-      <ForgotPin
-        confirmPassword={(p) => storage.confirmPassword(p)}
-        onReset={async () => {
-          await saveData({ pin: null });
-          setForgot(false);
-          setUnlocked(true);
-        }}
-        onCancel={() => setForgot(false)}
-      />
-    ) : (
-      <PinLock record={pin} onUnlock={() => setUnlocked(true)} onForgot={() => setForgot(true)} />
-    );
-  } else if (state.data.startDay === null) {
-    // First time: an optional PIN, then the reason and start day.
+  } else if (pin === null && !unlocked) {
+    // A PIN is required. Nothing is shown until one is chosen, and there is no way to skip it.
     body = (
-      <div className="max-w-md space-y-5">
-        {pin === null && !skippedPin ? (
-          <SystemPanel title="Step 1: PIN (optional)">
+      <div className="max-w-md">
+        <SystemPanel title="Set a PIN">
+          <PinSetup
+            onDone={async (r) => {
+              await choosePin(storage, r);
+              unlock();
+            }}
+          />
+        </SystemPanel>
+      </div>
+    );
+  } else if (!unlocked) {
+    body =
+      lockStep === "forgot" ? (
+        <ForgotPin confirmPassword={(p) => storage.confirmPassword(p)} onVerified={() => setLockStep("newpin")} onCancel={() => setLockStep("pin")} />
+      ) : lockStep === "newpin" ? (
+        <div className="max-w-md">
+          <SystemPanel title="Choose a new PIN">
             <PinSetup
+              submitLabel="Save PIN"
               onDone={async (r) => {
-                await saveData({ pin: r });
-                setUnlocked(true);
+                await choosePin(storage, r);
+                unlock();
               }}
-              onSkip={() => setSkippedPin(true)}
             />
           </SystemPanel>
-        ) : (
-          <SystemPanel title="Set up">
-            <BasicsForm
-              why={state.data.why}
-              startDay={null}
-              today={today}
-              submitLabel="Start"
-              onSave={async (b) => update(await saveBasics(storage, state, b))}
-            />
-          </SystemPanel>
-        )}
+        </div>
+      ) : (
+        <PinLock record={pin!} onUnlock={unlock} onForgot={() => setLockStep("forgot")} />
+      );
+  } else if (state === null) {
+    body = <p className="notice-panel p-3 text-xs">Loading...</p>;
+  } else if (state.data.startDay === null) {
+    body = (
+      <div className="max-w-md">
+        <SystemPanel title="Set up">
+          <BasicsForm why={state.data.why} startDay={null} today={today} submitLabel="Start" onSave={async (b) => update(await saveBasics(storage, state, b))} />
+        </SystemPanel>
       </div>
     );
   } else {
@@ -209,7 +233,14 @@ export function JournalView() {
             Best: {best} {best === 1 ? "day" : "days"} · Started {data.startDay}
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <button type="button" className="h-12 flex-1 border border-glow font-mono text-sm uppercase tracking-widest text-glow hover:bg-glow/10" onClick={() => setWaiting(true)}>
+            <button
+              type="button"
+              className="h-12 flex-1 border border-glow font-mono text-sm uppercase tracking-widest text-glow hover:bg-glow/10"
+              onClick={() => {
+                clearEndedWait();
+                setWaiting(true);
+              }}
+            >
               Wait it out
             </button>
             <button type="button" className={smallButton} onClick={() => setEditing((e) => !e)}>
@@ -255,7 +286,8 @@ export function JournalView() {
         <SystemPanel title="Patterns">
           <InsightsPanel insights={computeInsights(state.entries)} entries={state.entries.length} />
         </SystemPanel>
-        <PrivacyPanel pin={data.pin} save={(p) => saveData({ pin: p })} />
+        {data.pin ? <PrivacyPanel pin={data.pin} save={(r) => choosePin(storage, r)} /> : null}
+        <ExportJournal storage={storage} />
       </div>
     );
   }

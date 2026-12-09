@@ -6,7 +6,7 @@ import { DSA_MAX_MINUTES, DSA_MIN_MINUTES, DSA_RESULTS, DSA_SLOTS, type DsaResul
 import type { DsaRow } from "@/lib/dsa/attempts";
 import { routineSchema, type Routine } from "@/lib/gym/routine";
 import type { CompletionRecord } from "@/lib/roadmap/pick";
-import { entryTagsSchema, type EntryTags, type JournalData, type JournalEntry, type JournalState } from "@/lib/journal/schema";
+import { entryTagsSchema, type EntryTags, type JournalData, type JournalEntry, type JournalState, type PinRecord } from "@/lib/journal/schema";
 import { WHY_MAX_CHARS } from "@/lib/journal/config";
 
 export type StoredQuest = NewQuest & {
@@ -27,6 +27,12 @@ export type DsaWriteResult =
   | { ok: true; row: DsaRow }
   | { ok: false; error: string; code: "duplicate" | "skip_used" | "not_ready" | "invalid" | "failed" };
 
+/** What the separate Journal export holds. It is never part of the main backup. */
+export type JournalExport = {
+  version: 1;
+  exportedAt: string;
+  journal: { why: string; startDay: string | null; best: number; entries: { occurredAt: string; tags: EntryTags }[] };
+};
 export interface GameStorage {
   loadPlayer(): Promise<PlayerState>;
   savePlayer(player: PlayerState): Promise<void>;
@@ -46,8 +52,14 @@ export interface GameStorage {
   /** Saves a skip. Fails if a problem was already skipped today. */
   skipDsaProblem(input: { problemId: string; day: Day }): Promise<DsaWriteResult>;
 
-  /** The Journal: its settings (start day, reason, PIN record) and its entries, oldest first. Empty when never used. */
+  /** Only the Journal's PIN record (a salted hash), or null if none is set. Nothing else is read, so the page can ask for the PIN first. */
+  getJournalLock(): Promise<{ pin: PinRecord | null }>;
+  /** Sets or changes the PIN, leaving the rest of the Journal as it is (and unread by the caller). */
+  setJournalPin(pin: PinRecord): Promise<void>;
+  /** The Journal: its settings (start day, reason, PIN record) and its entries, oldest first. Empty when never used. Read only after the PIN. */
   getJournal(): Promise<JournalState>;
+  /** The Journal on its own, for the separate "export journal" button. No PIN in it. A plain-text file. */
+  exportJournal(): Promise<JournalExport>;
   /** Saves the Journal's settings, replacing the saved ones. */
   saveJournalData(data: JournalData): Promise<void>;
   /** Adds one entry and returns it with its id. */
@@ -161,8 +173,8 @@ export const exportFileSchema = z.object({
     )
     .default([]),
   /**
-   * The Journal, without its PIN. Older backups have none, and importing one without it leaves the current Journal alone.
-   * A backup file is plain text, so it holds the entries in the clear.
+   * The Journal, without its PIN. The main backup no longer includes it (this is null); the separate Journal export has it.
+   * Older backups may still have one, and importing a backup without it leaves the current Journal alone.
    */
   journal: z
     .object({

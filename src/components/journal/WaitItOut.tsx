@@ -1,19 +1,32 @@
 "use client";
 import { useEffect, useState } from "react";
-import { WAIT_CHOICES } from "@/lib/journal/config";
+import { WAIT_CHOICES, WAIT_MESSAGE_GRACE_MINUTES, WAIT_VIBRATION_MS } from "@/lib/journal/config";
 import { formatCountdown } from "@/lib/time";
 
 export const WAIT_KEY = "journal-wait";
-/** The end time of a wait in progress, or null. It is a clock time, so a reload or a locked phone loses nothing. */
+/**
+ * The end time of a wait in progress, or of one that ended less than an hour ago and was never closed, or null.
+ * It is a clock time, so a reload or a locked phone loses nothing, and "time is up" is still there to read afterwards.
+ */
 export function activeWaitEnd(): number | null {
   try {
-    const n = Number(window.localStorage.getItem(WAIT_KEY));
-    return Number.isFinite(n) && n > Date.now() ? n : null;
+    const raw = window.localStorage.getItem(WAIT_KEY);
+    const n = Number(raw);
+    return raw !== null && Number.isFinite(n) && n > Date.now() - WAIT_MESSAGE_GRACE_MINUTES * 60_000 ? n : null;
   } catch {
     return null;
   }
 }
 
+/** Forgets a wait that already ended, so tapping the button starts a fresh one instead of showing the old "time is up". */
+export function clearEndedWait(): void {
+  try {
+    const end = activeWaitEnd();
+    if (end !== null && end <= Date.now()) window.localStorage.removeItem(WAIT_KEY);
+  } catch {
+    // Nothing to forget.
+  }
+}
 /** A full-screen pause: your reason in large type, a timer, and a short prompt. Can be closed at any time. */
 export function WaitItOut({ why, onClose }: { why: string; onClose: () => void }) {
   const [endAt, setEndAt] = useState<number | null>(() => activeWaitEnd());
@@ -28,6 +41,12 @@ export function WaitItOut({ why, onClose }: { why: string; onClose: () => void }
       document.removeEventListener("visibilitychange", catchUp);
     };
   }, [endAt]);
+  const left = endAt === null ? 0 : Math.max(0, endAt - now);
+  const over = endAt !== null && left === 0;
+  // The phone buzzes once when the time runs out (where the browser allows it; iPhones do not).
+  useEffect(() => {
+    if (over) navigator.vibrate?.([...WAIT_VIBRATION_MS]);
+  }, [over]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
     window.addEventListener("keydown", onKey);
@@ -43,8 +62,6 @@ export function WaitItOut({ why, onClose }: { why: string; onClose: () => void }
     window.localStorage.removeItem(WAIT_KEY);
     onClose();
   }
-  const left = endAt === null ? 0 : Math.max(0, endAt - now);
-  const over = endAt !== null && left === 0;
   return (
     <div role="dialog" aria-modal="true" aria-label="Wait it out" className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-background p-5">
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 py-6">
@@ -63,13 +80,20 @@ export function WaitItOut({ why, onClose }: { why: string; onClose: () => void }
               ))}
             </div>
           </div>
+        ) : over ? (
+          <div role="status" data-testid="wait-over" className="space-y-2 border border-glow p-4">
+            <p className="font-display text-5xl font-bold uppercase leading-none">Time&apos;s up</p>
+            <p data-testid="wait-status" className="text-lg">
+              You waited it out.
+            </p>
+          </div>
         ) : (
           <div className="space-y-2">
             <p role="timer" aria-label="Time left" className="font-mono text-6xl tabular-nums">
-              {over ? "00:00" : formatCountdown(left).slice(3)}
+              {formatCountdown(left).slice(3)}
             </p>
             <p data-testid="wait-status" className="text-base">
-              {over ? "Time is up. You waited it out." : "Wait it out."}
+              Wait it out.
             </p>
           </div>
         )}

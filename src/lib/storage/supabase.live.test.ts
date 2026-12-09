@@ -359,22 +359,62 @@ describe.skipIf(!configured)("Supabase live: RLS isolation and storage contract"
       expect(await storageA.confirmPassword("definitely-not-the-password")).toBe(false);
       expect(await storageA.confirmPassword("")).toBe(false);
     });
-    it("is in a backup without the PIN, and restoring keeps the current PIN", async () => {
+    it("asks for the PIN record alone before the PIN: no reason, start day or entries come with it", async () => {
+      const lock = await storageA.getJournalLock();
+      expect(lock).toEqual({ pin });
+      expect(Object.keys(lock)).toEqual(["pin"]);
+      const raw = await A.db.from("clean_streak").select("pin:data->pin").eq("user_id", A.id).single();
+      expect(Object.keys(raw.data!)).toEqual(["pin"]);
+      expect(JSON.stringify(raw.data)).not.toContain("my reason");
+    });
+    it("says there is no PIN for a user with no Journal, and keeps users apart", async () => {
+      expect(await storageB.getJournalLock()).toEqual({ pin: null });
+    });
+    it("sets a new PIN without touching the reason, start day, best or entries", async () => {
+      const next = { salt: "bmV4dHNhbHRuZXh0", hash: "bmV4dGhhc2huZXh0aGFzaA==", iterations: 1000 };
+      await storageA.setJournalPin(next);
+      const j = await storageA.getJournal();
+      expect(j.data).toEqual({ why: "my reason", startDay: "2099-01-01", best: 9, pin: next });
+      expect(j.entries).toHaveLength(1);
+      expect((await storageA.getJournalLock()).pin).toEqual(next);
+      await storageA.setJournalPin(pin);
+    });
+    it("sets a PIN for a user who had none, and nobody else's", async () => {
+      await storageB.setJournalPin(pin);
+      expect(await storageB.getJournalLock()).toEqual({ pin });
+      expect((await storageA.getJournal()).data.why).toBe("my reason");
+    });
+    it("leaves the Journal out of the main backup", async () => {
       const file = await storageA.exportAll();
-      expect(file.journal).toMatchObject({ why: "my reason", startDay: "2099-01-01", best: 9 });
-      expect(file.journal!.entries).toHaveLength(1);
+      expect(file.journal).toBeNull();
+      expect(JSON.stringify(file)).not.toContain("my reason");
       expect(JSON.stringify(file)).not.toContain(pin.hash);
-      const edited = { ...file, journal: { ...file.journal!, why: "restored reason", entries: [] } };
+    });
+    it("has its own export: the reason, start day, best and entries, and no PIN", async () => {
+      const out = await storageA.exportJournal();
+      expect(out.version).toBe(1);
+      expect(out.journal).toMatchObject({ why: "my reason", startDay: "2099-01-01", best: 9 });
+      expect(out.journal.entries).toHaveLength(1);
+      expect(JSON.stringify(out)).not.toContain(pin.hash);
+      expect(JSON.stringify(out)).not.toContain("salt");
+    });
+    it("an older backup that has a Journal in it can still be restored, and keeps the current PIN", async () => {
+      const file = await storageA.exportAll();
+      const edited = { ...file, journal: { why: "restored reason", startDay: "2099-01-01", best: 9, entries: [] } };
       await storageA.importAll(edited);
       const after = await storageA.getJournal();
       expect(after.data).toEqual({ why: "restored reason", startDay: "2099-01-01", best: 9, pin });
       expect(after.entries).toEqual([]);
     });
-    it("an older backup with no Journal leaves the current one alone", async () => {
+    it("a backup with no Journal leaves the current one alone, and a failed restore does not lose it", async () => {
       await storageA.addJournalEntry({ occurredAt: "2099-01-05T10:00:00.000Z", tags: { streak: 2 } });
       const file = await storageA.exportAll();
       await storageA.importAll({ ...file, journal: null });
       expect((await storageA.getJournal()).entries).toHaveLength(1);
+      const bad = { ...file, journal: { why: "x", startDay: "2099-01-01", best: 0, entries: [{ occurredAt: "not a time", tags: { streak: 1 } }] } };
+      await expect(storageA.importAll(bad)).rejects.toThrow(/rejected/i);
+      expect((await storageA.getJournal()).entries).toHaveLength(1);
+      expect((await storageA.getJournal()).data.why).toBe("restored reason");
     });
   });
   describe("storage contract", () => {

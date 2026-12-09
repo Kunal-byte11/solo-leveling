@@ -167,8 +167,8 @@ export function PinConfirm({ record, label, onConfirmed, onCancel }: { record: P
   );
 }
 
-/** Forgot the PIN: the account password proves it is you, then the PIN is removed. Entries are kept. */
-export function ForgotPin({ confirmPassword, onReset, onCancel }: { confirmPassword: (p: string) => Promise<boolean>; onReset: () => Promise<void>; onCancel: () => void }) {
+/** Forgot the PIN: the account password proves it is you, and then a new PIN must be chosen. Entries are kept. */
+export function ForgotPin({ confirmPassword, onVerified, onCancel }: { confirmPassword: (p: string) => Promise<boolean>; onVerified: () => void; onCancel: () => void }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -178,7 +178,7 @@ export function ForgotPin({ confirmPassword, onReset, onCancel }: { confirmPassw
     setError(null);
     try {
       if (!(await confirmPassword(password))) return setError("That is not your account password.");
-      await onReset();
+      onVerified();
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -187,7 +187,7 @@ export function ForgotPin({ confirmPassword, onReset, onCancel }: { confirmPassw
   }
   return (
     <form onSubmit={submit} className="system-panel max-w-sm space-y-3 p-4" aria-label="Reset PIN">
-      <p className="text-sm text-muted">Enter your account password to remove the PIN. Your entries are kept. You can set a new PIN afterwards.</p>
+      <p className="text-sm text-muted">Enter your account password, then choose a new PIN. Your entries are kept.</p>
       <label className="block">
         <span className="mb-1 block font-mono text-xs uppercase tracking-widest text-muted">Account password</span>
         <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
@@ -199,7 +199,7 @@ export function ForgotPin({ confirmPassword, onReset, onCancel }: { confirmPassw
       ) : null}
       <div className="flex gap-3">
         <button type="submit" className={smallButton} disabled={busy || password.length === 0}>
-          Remove PIN
+          Continue
         </button>
         <button type="button" className={smallButton} onClick={onCancel}>
           Back

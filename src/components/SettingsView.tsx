@@ -72,7 +72,7 @@ export function SettingsView() {
       <div className="max-w-md space-y-5">
         <SystemPanel title="Backup">
           <p className="mb-4 text-sm text-muted">
-            A JSON file on your computer is a second copy of everything, including your Journal, in plain text. Keep it somewhere private. Export weekly.
+            A JSON file on your computer is a second copy of your progress. Export weekly. The Journal is not in it: export that on its own from the Journal page.
           </p>
           <div className="flex flex-wrap gap-2">
             <button type="button" className={button} disabled={!storage || busy} onClick={exportData}>
@@ -105,7 +105,7 @@ export function SettingsView() {
           ) : null}
         </SystemPanel>
         <SystemPanel title="Journal">
-          <p className="mb-3 text-sm text-muted">Private notes. Can be locked with a PIN.</p>
+          <p className="mb-3 text-sm text-muted">Private notes, behind a PIN.</p>
           <Link href="/settings/journal" className={`${button} inline-block`}>
             Open
           </Link>
