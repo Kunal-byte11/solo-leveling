@@ -250,3 +250,47 @@ describe("DSA practice (0007 and 0008)", () => {
     await old.close();
   }, 60_000);
 });
+
+describe("Journal tables (0002): private to their owner, and the PIN record fits in the settings column", () => {
+  const pin = { salt: "c2FsdHNhbHRzYWx0", hash: "aGFzaGhhc2hoYXNoaGFzaA==", iterations: 210000 };
+  it("saves the settings, with the PIN record, as one row per user", async () => {
+    const data = { why: "reason", startDay: "2026-03-01", best: 4, pin };
+    expect((await as(A, `insert into clean_streak (user_id, data) values ($1, $2::jsonb) on conflict (user_id) do update set data = excluded.data`, [A, JSON.stringify(data)])).ok).toBe(true);
+    expect((await as(A, `insert into clean_streak (user_id, data) values ($1, $2::jsonb) on conflict (user_id) do update set data = excluded.data`, [A, JSON.stringify({ ...data, best: 9 })])).ok).toBe(true);
+    const mine = await as(A, `select data from clean_streak`);
+    expect(mine.ok && mine.rows).toHaveLength(1);
+    expect(mine.ok && mine.rows[0].data).toEqual({ ...data, best: 9 });
+  });
+  it("hides the settings from the other user and from signed-out visitors, and refuses writes for someone else", async () => {
+    const theirs = await as(B, `select * from clean_streak`);
+    expect(theirs.ok && theirs.rows).toEqual([]);
+    expect((await as(B, `insert into clean_streak (user_id, data) values ($1, '{}')`, [A])).ok).toBe(false);
+    await as(B, `update clean_streak set data = '{"best":999}'`);
+    await as(B, `delete from clean_streak`);
+    const still = await as(A, `select data from clean_streak`);
+    expect(still.ok && (still.rows[0].data as { best: number }).best).toBe(9);
+    expect((await as(null, `select * from clean_streak`)).ok).toBe(false);
+  });
+  it("saves entries with their tags, and the owner can delete one (Undo)", async () => {
+    const tags = { streak: 12, mood: "tired", before: { start: "2026-02-19", best: 4 } };
+    const ins = await as(A, `insert into relapse_log (user_id, occurred_at, tags) values ($1, '2026-03-05T21:30:00Z', $2::jsonb) returning id`, [A, JSON.stringify(tags)]);
+    expect(ins.ok).toBe(true);
+    const id = ins.ok ? (ins.rows[0].id as string) : "";
+    const row = await as(A, `select tags from relapse_log where id = $1`, [id]);
+    expect(row.ok && row.rows[0].tags).toEqual(tags);
+    expect((await as(A, `delete from relapse_log where id = $1 returning id`, [id])).ok).toBe(true);
+    const gone = await as(A, `select id from relapse_log where id = $1`, [id]);
+    expect(gone.ok && gone.rows).toEqual([]);
+  });
+  it("keeps one user's entries from the other: unreadable, uneditable, undeletable", async () => {
+    const ins = await as(A, `insert into relapse_log (user_id, tags) values ($1, '{"streak":1}') returning id`, [A]);
+    const id = ins.ok ? (ins.rows[0].id as string) : "";
+    const seen = await as(B, `select * from relapse_log`);
+    expect(seen.ok && seen.rows).toEqual([]);
+    await as(B, `update relapse_log set tags = '{"streak":99}' where id = $1`, [id]);
+    await as(B, `delete from relapse_log where id = $1`, [id]);
+    const mine = await as(A, `select tags from relapse_log where id = $1`, [id]);
+    expect(mine.ok && mine.rows[0].tags).toEqual({ streak: 1 });
+    expect((await as(B, `insert into relapse_log (user_id, tags) values ($1, '{}')`, [A])).ok).toBe(false);
+  });
+});

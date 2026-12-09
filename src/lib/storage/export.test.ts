@@ -95,3 +95,35 @@ describe("checkImport: DSA progress (migrations 0007 and 0008)", () => {
     expect(c.ok && c.file.dsaProgress[0]).toMatchObject({ result: "memory", slot: "memory" });
   });
 });
+describe("checkImport: Journal", () => {
+  const journal = (over: Record<string, unknown> = {}) => ({
+    why: "my reason",
+    startDay: "2026-03-01",
+    best: 12,
+    entries: [{ occurredAt: "2026-03-05T21:30:00.000Z", tags: { streak: 4, mood: "tired", before: { start: "2026-03-01", best: 0 } } }],
+    ...over,
+  });
+  const check = (j: unknown) => checkImport({ ...base(), journal: j });
+  it("accepts a backup with no Journal, which leaves the current one alone", () => {
+    const c = checkImport(base());
+    expect(c.ok && c.file.journal).toBeNull();
+  });
+  it("accepts a Journal with entries and keeps the tags", () => {
+    const c = check(journal());
+    expect(c.ok && c.file.journal?.entries[0].tags).toMatchObject({ streak: 4, mood: "tired" });
+  });
+  it("never carries a PIN: one in the file is dropped", () => {
+    const c = check({ ...journal(), pin: { salt: "aaaaaaaa", hash: "bbbbbbbb", iterations: 1 } });
+    expect(c.ok && JSON.stringify(c.file.journal)).not.toContain("salt");
+  });
+  it("refuses a made-up time, a made-up start day and free text in a tag", () => {
+    const bad = (j: unknown) => {
+      const c = check(j);
+      return c.ok ? null : c.error;
+    };
+    expect(bad(journal({ entries: [{ occurredAt: "2026-99-99T99:00:00Z", tags: { streak: 1 } }] }))).toMatch(/invalid time/);
+    expect(bad(journal({ startDay: "2026-13-45" }))).toMatch(/not a date/);
+    expect(bad(journal({ entries: [{ occurredAt: "2026-03-05T21:30:00Z", tags: { streak: 1, mood: "a private sentence" } }] }))).not.toBeNull();
+    expect(bad(journal({ why: "x".repeat(201) }))).not.toBeNull();
+  });
+});

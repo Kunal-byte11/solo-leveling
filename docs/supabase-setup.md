@@ -98,3 +98,8 @@ the DSA quest and keeps the result buttons disabled. Then run `npm run test:live
 `DSA_DAILY_RESULTS` is their sum (5) and is the daily quest's target. To go back to 2 problems after the holiday, set
 `DSA_DAILY_REDO` and `DSA_DAILY_MEMORY` to 0. No migration is needed. A quest already created today keeps the title and
 target it was created with, so the change shows from the next day (the quest completes at the new number either way).
+## 14. Journal (no migration needed)
+The Journal page (Settings, then Journal) uses the `clean_streak` and `relapse_log` tables from migration 0002, with the row-level
+security from 0003. Its settings, including the salted PIN hash, live in the existing `clean_streak.data` jsonb column, so there is no
+0009. The PIN is a screen lock on the page, not encryption: the account password and RLS are what protect the data. A backup file
+includes the Journal entries in plain text (never the PIN), so keep it somewhere private.

@@ -44,5 +44,10 @@ export function checkImport(raw: unknown): ImportCheck {
       results.add(key);
     }
   }
+  // Journal entries need a real time, and a start day in the Journal cannot be a made-up date.
+  for (const e of file.journal?.entries ?? []) {
+    if (Number.isNaN(Date.parse(e.occurredAt))) return { ok: false, error: `A Journal entry has an invalid time: ${e.occurredAt}` };
+  }
+  if (file.journal?.startDay && Number.isNaN(Date.parse(file.journal.startDay))) return { ok: false, error: "The Journal start day is not a date" };
   return { ok: true, file };
 }

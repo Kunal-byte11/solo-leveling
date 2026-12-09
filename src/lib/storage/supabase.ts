@@ -12,6 +12,7 @@ import { z } from "zod";
 import type { DsaRow } from "@/lib/dsa/attempts";
 import { DSA_MAX_MINUTES, DSA_RESULTS, DSA_SLOTS, MIN_MINUTES_FOR, type DsaResult, type DsaSlot } from "@/lib/dsa/config";
 import type { CompletionRecord } from "@/lib/roadmap/pick";
+import { entryTagsSchema, parseJournalData, type EntryTags, type JournalData, type JournalEntry, type JournalState } from "@/lib/journal/schema";
 import { checkImport } from "./export";
 import {
   EXPORT_VERSION,
@@ -131,6 +132,38 @@ export class SupabaseStorage implements GameStorage {
     return this.writeDsa({ ...ok.data, result: null, minutes: null, skipped: true, slot: null });
   }
 
+  async getJournal(): Promise<JournalState> {
+    const [d, e] = await Promise.all([
+      this.db.from("clean_streak").select("data").eq("user_id", this.userId).maybeSingle(),
+      fetchAll<{ id: string; occurred_at: string; tags: unknown }>("load journal", (a, b) =>
+        this.db.from("relapse_log").select("id,occurred_at,tags").eq("user_id", this.userId).order("occurred_at").order("id").range(a, b),
+      ),
+    ]);
+    fail("load journal", d.error);
+    return {
+      data: parseJournalData(d.data?.data),
+      entries: e.map((r) => ({ id: r.id, occurredAt: r.occurred_at, tags: parseTags(r.tags) })),
+    };
+  }
+  async saveJournalData(data: JournalData): Promise<void> {
+    const clean = parseJournalData(data);
+    fail("save journal", (await this.db.from("clean_streak").upsert({ user_id: this.userId, data: clean }, { onConflict: "user_id" })).error);
+  }
+  async addJournalEntry(input: { occurredAt: string; tags: EntryTags }): Promise<JournalEntry> {
+    const tags = entryTagsSchema.parse(input.tags);
+    const r = await this.db.from("relapse_log").insert({ user_id: this.userId, occurred_at: input.occurredAt, tags }).select("id,occurred_at").single();
+    fail("save journal entry", r.error);
+    return { id: r.data!.id as string, occurredAt: r.data!.occurred_at as string, tags };
+  }
+  async deleteJournalEntry(id: string): Promise<void> {
+    fail("remove journal entry", (await this.db.from("relapse_log").delete().eq("user_id", this.userId).eq("id", id)).error);
+  }
+  async confirmPassword(password: string): Promise<boolean> {
+    const u = await this.db.auth.getUser();
+    const email = u.data.user?.email;
+    if (!email || !password) return false;
+    return !(await this.db.auth.signInWithPassword({ email, password })).error;
+  }
   /** False until migration 0006 is run. XP still works, the PR count just is not stored. */
   private async hasXpDetail(): Promise<boolean> {
     if (this.v6 !== null) return this.v6;
@@ -518,11 +551,18 @@ export class SupabaseStorage implements GameStorage {
       })),
       weeklyReviews: reviewRows.map((w) => ({ weekStart: w.week_start, data: w.data })),
       dsaProgress: (await this.listDsaProgress()).map(({ problemId, day, result, minutes, skipped, slot }) => ({ problemId, day, result, minutes, skipped, slot: slot ?? null })),
+      journal: await this.journalForBackup(),
       routine: await this.getRoutine(),
       watched: await this.listWatched(),
     };
   }
 
+  /** The Journal as it goes into a backup: no PIN, and null when it was never used. */
+  private async journalForBackup(): Promise<ExportFile["journal"]> {
+    const j = await this.getJournal();
+    if (j.data.startDay === null && j.data.why === "" && j.entries.length === 0) return null;
+    return { why: j.data.why, startDay: j.data.startDay, best: j.data.best, entries: j.entries.map((e) => ({ occurredAt: e.occurredAt, tags: e.tags })) };
+  }
   async importAll(file: ExportFile): Promise<void> {
     // Validate everything first. Nothing is touched if the file is bad.
     const checked = checkImport(file);
@@ -531,11 +571,11 @@ export class SupabaseStorage implements GameStorage {
     // Keep a copy so a failure halfway can put the old data back.
     const backup = await this.exportAll();
     try {
-      await this.wipe();
+      await this.wipe(checked.file.journal !== null);
       await this.write(checked.file);
     } catch (err) {
       try {
-        await this.wipe();
+        await this.wipe(backup.journal !== null);
         await this.write(backup);
       } catch {
         throw new Error(
@@ -546,7 +586,7 @@ export class SupabaseStorage implements GameStorage {
     }
   }
 
-  private async wipe(): Promise<void> {
+  private async wipe(includeJournal: boolean): Promise<void> {
     const uid = this.userId;
     // Deleting quests cascades to completions.
     const tables = [
@@ -555,6 +595,8 @@ export class SupabaseStorage implements GameStorage {
       "weekly_reviews",
       ...((await this.hasSchemaV5()) ? ["watch_marks"] : []),
       ...((await this.hasSchemaV7()) ? ["dsa_progress"] : []),
+      // Only when the backup has a Journal. The Journal's settings row stays, so the PIN is not lost.
+      ...(includeJournal ? ["relapse_log"] : []),
     ];
     for (const table of tables) {
       const r = await this.db.from(table).delete().eq("user_id", uid);
@@ -627,6 +669,16 @@ export class SupabaseStorage implements GameStorage {
       fail("restore DSA progress", (await this.db.from("dsa_progress").insert(rows)).error);
     }
 
+    if (file.journal) {
+      const current = (await this.getJournal()).data;
+      await this.saveJournalData({ why: file.journal.why, startDay: file.journal.startDay, best: file.journal.best, pin: current.pin });
+      if (file.journal.entries.length > 0) {
+        fail(
+          "restore journal",
+          (await this.db.from("relapse_log").insert(file.journal.entries.map((e) => ({ user_id: uid, occurred_at: e.occurredAt, tags: e.tags })))).error,
+        );
+      }
+    }
     if (file.watched.length > 0 && (await this.hasSchemaV5())) {
       const marks = file.watched.map((mark_key) => ({ user_id: uid, mark_key }));
       fail("restore watched marks", (await this.db.from("watch_marks").insert(marks)).error);
@@ -634,6 +686,11 @@ export class SupabaseStorage implements GameStorage {
   }
 }
 
+/** An entry with unreadable tags still counts as an entry. */
+function parseTags(raw: unknown): EntryTags {
+  const r = entryTagsSchema.safeParse(raw);
+  return r.success ? r.data : { streak: 0 };
+}
 function toStored(r: QuestRow, completedAt: string | null): StoredQuest {
   return {
     id: r.id,

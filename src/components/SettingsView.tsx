@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { markExported } from "@/lib/backup";
 import { toLocalDay } from "@/lib/engine";
@@ -70,7 +71,7 @@ export function SettingsView() {
       <div className="max-w-md space-y-5">
         <SystemPanel title="Backup">
           <p className="mb-4 text-sm text-muted">
-            A JSON file on your computer is a second copy of everything. Export weekly.
+            A JSON file on your computer is a second copy of everything, including your Journal, in plain text. Keep it somewhere private. Export weekly.
           </p>
           <div className="flex flex-wrap gap-2">
             <button type="button" className={button} disabled={!storage || busy} onClick={exportData}>
@@ -101,6 +102,12 @@ export function SettingsView() {
               {note.text}
             </p>
           ) : null}
+        </SystemPanel>
+        <SystemPanel title="Journal">
+          <p className="mb-3 text-sm text-muted">Private notes. Can be locked with a PIN.</p>
+          <Link href="/settings/journal" className={`${button} inline-block`}>
+            Open
+          </Link>
         </SystemPanel>
         <SystemPanel title="Credits">
           <p className="text-sm">

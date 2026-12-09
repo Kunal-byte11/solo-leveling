@@ -4,6 +4,7 @@ import { validateProof } from "@/lib/quests/proof";
 import { xpForProof } from "@/lib/quests/xp";
 import { workoutHistory, workoutXp } from "@/lib/gym/progress";
 import type { Routine } from "@/lib/gym/routine";
+import { EMPTY_JOURNAL, type EntryTags, type JournalData, type JournalEntry, type JournalState } from "@/lib/journal/schema";
 import type { DsaRow } from "@/lib/dsa/attempts";
 import { MIN_MINUTES_FOR, type DsaResult, type DsaSlot } from "@/lib/dsa/config";
 import type { CompletionRecord } from "@/lib/roadmap/pick";
@@ -20,6 +21,11 @@ export class FakeStorage implements GameStorage {
   v5 = true;
   v7 = true;
   dsaRows: DsaRow[] = [];
+  journal: { data: JournalData; entries: JournalEntry[] } = { data: { ...EMPTY_JOURNAL }, entries: [] };
+  /** The password confirmPassword accepts. */
+  password = "correct-password";
+  /** Set to make the next journal write fail. */
+  failJournalWrites = false;
   private seq = 0;
   routine: Routine | null = null;
   ensureCalls: { day: Day; opts: { penalty?: boolean; gymRest?: boolean } }[] = [];
@@ -66,6 +72,18 @@ export class FakeStorage implements GameStorage {
     return { ok: true, row };
   }
 
+  async getJournal(): Promise<JournalState> { return structuredClone(this.journal); }
+  async saveJournalData(data: JournalData) {
+    if (this.failJournalWrites) throw new Error("Could not save the Journal");
+    this.journal.data = structuredClone(data);
+  }
+  async addJournalEntry(i: { occurredAt: string; tags: EntryTags }): Promise<JournalEntry> {
+    const e: JournalEntry = { id: `entry-${this.seq++}`, occurredAt: i.occurredAt, tags: structuredClone(i.tags) };
+    this.journal.entries.push(e);
+    return structuredClone(e);
+  }
+  async deleteJournalEntry(id: string) { this.journal.entries = this.journal.entries.filter((e) => e.id !== id); }
+  async confirmPassword(password: string) { return password === this.password; }
   async getRoutine() { return this.routine ? structuredClone(this.routine) : null; }
   async saveRoutine(r: Routine) { this.routine = structuredClone(r); }
 

@@ -26,6 +26,9 @@ async function clean(s: { db: SupabaseClient; id: string }) {
   await s.db.from("xp_events").delete().eq("user_id", s.id).eq("day", DAY);
   await s.db.from("quests").delete().eq("user_id", s.id).eq("day", DAY);
   await s.db.from("dsa_progress").delete().eq("user_id", s.id).gte("day", "2099-01-01"); // errors harmlessly before 0007
+  // The test users have no real Journal, so everything in it is test data.
+  await s.db.from("relapse_log").delete().eq("user_id", s.id);
+  await s.db.from("clean_streak").delete().eq("user_id", s.id);
 }
 
 async function signIn(who: "a" | "b"): Promise<{ db: SupabaseClient; id: string }> {
@@ -319,6 +322,59 @@ describe.skipIf(!configured)("Supabase live: RLS isolation and storage contract"
       if (!ready) ctx.skip();
       const file = await storageA.exportAll();
       expect(file.dsaProgress.find((r) => r.problemId === "dsa-32" && r.day === day(2))).toMatchObject({ result: "memory", slot: "memory", minutes: 5 });
+    });
+  });
+  describe("Journal (tables exist since 0002, no migration needed)", () => {
+    const pin = { salt: "c2FsdHNhbHRzYWx0", hash: "aGFzaGhhc2hoYXNoaGFzaA==", iterations: 1000 };
+    it("saves the settings, with the PIN record, and reads them back", async () => {
+      await storageA.saveJournalData({ why: "my reason", startDay: "2099-01-01", best: 4, pin });
+      await storageA.saveJournalData({ why: "my reason", startDay: "2099-01-01", best: 9, pin });
+      const j = await storageA.getJournal();
+      expect(j.data).toEqual({ why: "my reason", startDay: "2099-01-01", best: 9, pin });
+    });
+    it("adds entries with their tags, lists them oldest first, and deletes one", async () => {
+      const a = await storageA.addJournalEntry({ occurredAt: "2099-01-02T10:00:00.000Z", tags: { streak: 3, mood: "tired", before: { start: "2099-01-01", best: 0 } } });
+      const b = await storageA.addJournalEntry({ occurredAt: "2099-01-01T09:00:00.000Z", tags: { streak: 1 } });
+      const list = await storageA.getJournal();
+      expect(list.entries.map((e) => e.id)).toEqual([b.id, a.id]);
+      expect(list.entries[1].tags).toMatchObject({ streak: 3, mood: "tired", before: { start: "2099-01-01", best: 0 } });
+      await storageA.deleteJournalEntry(b.id);
+      expect((await storageA.getJournal()).entries.map((e) => e.id)).toEqual([a.id]);
+    });
+    it("refuses free text in a tag before it reaches the database", async () => {
+      await expect(storageA.addJournalEntry({ occurredAt: "2099-01-03T10:00:00.000Z", tags: { streak: 1, mood: "a private sentence" } as never })).rejects.toThrow();
+    });
+    it("is private: user B sees nothing of A's, and cannot change or delete it", async () => {
+      expect(await storageB.getJournal()).toEqual({ data: { why: "", startDay: null, best: 0, pin: null }, entries: [] });
+      const entry = (await storageA.getJournal()).entries[0];
+      await B.db.from("relapse_log").delete().eq("id", entry.id);
+      await B.db.from("clean_streak").update({ data: { best: 999 } }).eq("user_id", A.id);
+      const still = await storageA.getJournal();
+      expect(still.entries.map((e) => e.id)).toContain(entry.id);
+      expect(still.data.best).toBe(9);
+      expect((await B.db.from("relapse_log").insert({ user_id: A.id, tags: {} })).error).not.toBeNull();
+    });
+    it("knows the account password, and no other", async () => {
+      expect(await storageA.confirmPassword(creds.a.password!)).toBe(true);
+      expect(await storageA.confirmPassword("definitely-not-the-password")).toBe(false);
+      expect(await storageA.confirmPassword("")).toBe(false);
+    });
+    it("is in a backup without the PIN, and restoring keeps the current PIN", async () => {
+      const file = await storageA.exportAll();
+      expect(file.journal).toMatchObject({ why: "my reason", startDay: "2099-01-01", best: 9 });
+      expect(file.journal!.entries).toHaveLength(1);
+      expect(JSON.stringify(file)).not.toContain(pin.hash);
+      const edited = { ...file, journal: { ...file.journal!, why: "restored reason", entries: [] } };
+      await storageA.importAll(edited);
+      const after = await storageA.getJournal();
+      expect(after.data).toEqual({ why: "restored reason", startDay: "2099-01-01", best: 9, pin });
+      expect(after.entries).toEqual([]);
+    });
+    it("an older backup with no Journal leaves the current one alone", async () => {
+      await storageA.addJournalEntry({ occurredAt: "2099-01-05T10:00:00.000Z", tags: { streak: 2 } });
+      const file = await storageA.exportAll();
+      await storageA.importAll({ ...file, journal: null });
+      expect((await storageA.getJournal()).entries).toHaveLength(1);
     });
   });
   describe("storage contract", () => {

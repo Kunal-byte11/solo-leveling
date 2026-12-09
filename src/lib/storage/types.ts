@@ -6,6 +6,8 @@ import { DSA_MAX_MINUTES, DSA_MIN_MINUTES, DSA_RESULTS, DSA_SLOTS, type DsaResul
 import type { DsaRow } from "@/lib/dsa/attempts";
 import { routineSchema, type Routine } from "@/lib/gym/routine";
 import type { CompletionRecord } from "@/lib/roadmap/pick";
+import { entryTagsSchema, type EntryTags, type JournalData, type JournalEntry, type JournalState } from "@/lib/journal/schema";
+import { WHY_MAX_CHARS } from "@/lib/journal/config";
 
 export type StoredQuest = NewQuest & {
   id: string;
@@ -44,6 +46,16 @@ export interface GameStorage {
   /** Saves a skip. Fails if a problem was already skipped today. */
   skipDsaProblem(input: { problemId: string; day: Day }): Promise<DsaWriteResult>;
 
+  /** The Journal: its settings (start day, reason, PIN record) and its entries, oldest first. Empty when never used. */
+  getJournal(): Promise<JournalState>;
+  /** Saves the Journal's settings, replacing the saved ones. */
+  saveJournalData(data: JournalData): Promise<void>;
+  /** Adds one entry and returns it with its id. */
+  addJournalEntry(input: { occurredAt: string; tags: EntryTags }): Promise<JournalEntry>;
+  /** Removes one entry (used by Undo). */
+  deleteJournalEntry(id: string): Promise<void>;
+  /** True if this is the signed-in account's password. Used before the PIN can be reset. */
+  confirmPassword(password: string): Promise<boolean>;
   /** The user's one gym routine, or null if none is saved (or the saved one is unreadable). */
   getRoutine(): Promise<Routine | null>;
   /** Saves the routine, replacing any other. The id must be a UUID. */
@@ -148,6 +160,19 @@ export const exportFileSchema = z.object({
       }),
     )
     .default([]),
+  /**
+   * The Journal, without its PIN. Older backups have none, and importing one without it leaves the current Journal alone.
+   * A backup file is plain text, so it holds the entries in the clear.
+   */
+  journal: z
+    .object({
+      why: z.string().max(WHY_MAX_CHARS),
+      startDay: day.nullable(),
+      best: z.number().int().min(0),
+      entries: z.array(z.object({ occurredAt: z.string().min(10), tags: entryTagsSchema })),
+    })
+    .nullable()
+    .default(null),
   /** The gym routine. Older backups do not have one, and importing one without it keeps the current routine. */
   routine: routineSchema.nullable().default(null),
   /** Watched marks for the AI playlist. Older backups do not have this. */
