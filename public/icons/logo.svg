@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ddd6fe"/><stop offset="1" stop-color="#7c4dff"/></linearGradient>
+    <radialGradient id="bg" cx="50%" cy="46%" r="70%"><stop offset="0" stop-color="#1b1233"/><stop offset="1" stop-color="#07050f"/></radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g filter="url(#glow)" opacity="0.8" stroke="#8b5cf6">
+      <path d="M256 66 L420 161 V351 L256 446 L92 351 V161 Z" stroke-width="14"/>
+      <path d="M168 265 L256 177 L344 265 M168 345 L256 257 L344 345" stroke-width="32"/>
+    </g>
+    <path d="M256 66 L420 161 V351 L256 446 L92 351 V161 Z" stroke="url(#g)" stroke-width="12"/>
+    <path d="M168 265 L256 177 L344 265 M168 345 L256 257 L344 345" stroke="url(#g)" stroke-width="30"/>
+  </g>
+</svg>
