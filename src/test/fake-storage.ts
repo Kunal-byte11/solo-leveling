@@ -163,6 +163,13 @@ export class FakeStorage implements GameStorage {
 
   async exportAll(): Promise<ExportFile> { throw new Error("not needed in tests"); }
   async importAll(): Promise<void> { throw new Error("not needed in tests"); }
+  async startFresh(): Promise<void> {
+    this.quests = [];
+    this.completions = [];
+    this.events = [];
+    this.dsaRows = [];
+    this.player = createPlayer();
+  }
 }
 
 export { addDays };

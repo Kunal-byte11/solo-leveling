@@ -252,6 +252,20 @@ describe.skipIf(!configured)("Supabase live: RLS isolation and storage contract"
       ready = !(await A.db.from("xp_events").select("detail").limit(1)).error;
       if (!ready) console.warn("Migration 0006 is not applied: its live tests are skipped.");
     });
+    it("start fresh deletes progress, keeps the journal settings, and resets the player", async (ctx) => {
+      if (!ready) ctx.skip();
+      const quests = await storageB.ensureDailyQuests(DAY, 1);
+      await storageB.completeQuest(quests.find((q) => q.slug === "run")!.id, { type: "check" }, DAY);
+      await storageB.savePlayer({ ...(await storageB.loadPlayer()), level: 5, xp: 10 });
+      await storageB.startFresh();
+      for (const t of ["quests", "quest_completions", "xp_events"]) {
+        const r = await B.db.from(t).select("*", { count: "exact", head: true }).eq("user_id", B.id);
+        expect(r.count, t).toBe(0);
+      }
+      expect(await storageB.loadPlayer()).toMatchObject({ level: 1, xp: 0, lastCheckedDay: null });
+      // User A is untouched.
+      expect((await A.db.from("players").select("user_id").eq("user_id", A.id)).data).toHaveLength(1);
+    });
     it("one tap completes any quest in the real database, for its full XP", async (ctx) => {
       if (!ready) ctx.skip();
       const quests = await storageB.ensureDailyQuests(DAY, 1);

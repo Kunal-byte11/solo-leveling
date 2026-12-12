@@ -16,26 +16,54 @@ import { VoicePanel } from "./VoicePanel";
 const button =
   "border border-line px-3 py-2 font-mono text-[13px] uppercase tracking-widest hover:border-glow disabled:opacity-40";
 
+const FRESH_WORD = "START";
 export function SettingsView() {
   const { storage } = usePlayer();
   const fileInput = useRef<HTMLInputElement>(null);
   const [note, setNote] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
 
+  /** Downloads a backup of everything except the Journal. Returns how many quests were in it. */
+  async function downloadBackup(): Promise<number> {
+    const file = await storage!.exportAll();
+    const blob = new Blob([JSON.stringify(file, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `solo-leveling-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    markExported(toLocalDay(new Date()));
+    return file.quests.length;
+  }
+  async function startFresh() {
+    if (!storage) return;
+    const typed = window.prompt(
+      `This deletes ALL your progress: level, XP, streak, quests and history. You start again at level 1 today.\n\nThe Journal and your gym routine are kept. A backup file is downloaded first.\n\nType ${FRESH_WORD} to go ahead.`,
+    );
+    if (typed?.trim().toUpperCase() !== FRESH_WORD) {
+      if (typed !== null) setNote({ kind: "error", text: `Nothing was changed. Type ${FRESH_WORD} to start fresh.` });
+      return;
+    }
+    setBusy(true);
+    try {
+      // The backup must succeed first. If it fails, nothing is deleted.
+      await downloadBackup();
+      await storage.startFresh();
+      setNote({ kind: "ok", text: "Done. Starting again from today..." });
+      window.location.replace(new URL("/", window.location.origin));
+    } catch (e) {
+      setNote({ kind: "error", text: (e as Error).message });
+    } finally {
+      setBusy(false);
+    }
+  }
   async function exportData() {
     if (!storage) return;
     setBusy(true);
     try {
-      const file = await storage.exportAll();
-      const blob = new Blob([JSON.stringify(file, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `solo-leveling-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      markExported(toLocalDay(new Date()));
-      setNote({ kind: "ok", text: `Exported ${file.quests.length} quests.` });
+      const n = await downloadBackup();
+      setNote({ kind: "ok", text: `Exported ${n} quests.` });
     } catch (e) {
       setNote({ kind: "error", text: (e as Error).message });
     } finally {
@@ -110,6 +138,14 @@ export function SettingsView() {
           <Link href="/settings/journal" className={`${button} inline-block`}>
             Open
           </Link>
+        </SystemPanel>
+        <SystemPanel title="Start fresh">
+          <p className="mb-3 text-sm text-muted">
+            Back to level 1 from today, with no streak, quests or history. A backup downloads first. The Journal and gym routine stay.
+          </p>
+          <button type="button" className={`${button} border-danger text-danger`} disabled={!storage || busy} onClick={startFresh}>
+            Start fresh
+          </button>
         </SystemPanel>
         <SystemPanel title="Music">
           <p className="mb-3 text-sm text-muted">Your own songs, kept on this device. Plays while you train.</p>

@@ -99,6 +99,11 @@ export interface GameStorage {
   exportAll(): Promise<ExportFile>;
   /** Replaces the user's data with the file's. Validates before writing. */
   importAll(file: ExportFile): Promise<void>;
+  /**
+   * Starts over from today: deletes every quest, completion, XP event, weekly review, watched mark and DSA result,
+   * and resets the player to level 1 with no streak. The Journal and the gym routine are kept. Cannot be undone.
+   */
+  startFresh(): Promise<void>;
 }
 
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);

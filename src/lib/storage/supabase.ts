@@ -610,6 +610,11 @@ export class SupabaseStorage implements GameStorage {
     }
   }
 
+  async startFresh(): Promise<void> {
+    await this.wipe(false);
+    // lastCheckedDay is empty, so the first load counts from yesterday: no missed days, no penalty.
+    await this.savePlayer(createPlayer());
+  }
   private async wipe(includeJournal: boolean): Promise<void> {
     const uid = this.userId;
     // Deleting quests cascades to completions.
