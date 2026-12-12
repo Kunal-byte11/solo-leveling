@@ -296,22 +296,20 @@ describe("gym proof and XP", () => {
     const gym = generateDailyQuests("2026-03-09", 1).find((q) => q.slug === "gym")!;
     expect(gym.params).toEqual({ target: 0, unit: "workout" });
     expect(gym.proofType).toBe("gym_session");
-    expect(gym.title).toBe("Gym: log today's workout");
+    expect(gym.title).toBe("Gym: train today");
     expect(gym.required).toBe(true);
   });
-  it("a simple gym log needs only a description, minutes are optional, and it pays the flat XP", () => {
+  it("the gym tick needs nothing else, and pays the flat XP", () => {
     const quest = { proofType: "gym_session" as const, params: { target: 0, unit: "workout" } };
-    const ok = validateProof(quest.proofType, quest.params, { type: "gym_session", trained: "Back and biceps", note: "felt strong" });
+    const ok = validateProof(quest.proofType, quest.params, { type: "gym_session" });
     expect(ok.ok).toBe(true);
     if (ok.ok) expect(xpForProof(45, ok.proof)).toBe(45);
-    expect(validateProof(quest.proofType, quest.params, { type: "gym_session", trained: "Legs", minutes: 5 }).ok).toBe(true);
-    expect(validateProof(quest.proofType, quest.params, { type: "gym_session", trained: "", minutes: 40 }).ok).toBe(false);
-    expect(validateProof(quest.proofType, quest.params, { type: "gym_session", trained: "Legs", minutes: 0 }).ok).toBe(false);
-    expect(validateProof(quest.proofType, quest.params, { type: "gym_session", trained: "Legs", note: "x".repeat(501) }).ok).toBe(false);
+    // Older logs with details still load.
+    expect(validateProof(quest.proofType, quest.params, { type: "gym_session", trained: "Legs", minutes: 40, note: "ok" }).ok).toBe(true);
   });
   it("a gym quest made before the simple log accepts it too", () => {
     const old = { proofType: "workout_log" as const, params: { target: 8, unit: "sets" } };
-    expect(validateProof(old.proofType, old.params, { type: "gym_session", trained: "Legs" }).ok).toBe(true);
+    expect(validateProof(old.proofType, old.params, { type: "gym_session" }).ok).toBe(true);
   });
   it("on a routine rest day the gym quest becomes optional and never gates the day", () => {
     const gym = generateDailyQuests("2026-03-15", 1, { gymRest: true }).find((q) => q.slug === "gym")!;

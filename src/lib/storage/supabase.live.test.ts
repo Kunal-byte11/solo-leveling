@@ -256,7 +256,7 @@ describe.skipIf(!configured)("Supabase live: RLS isolation and storage contract"
       if (!ready) ctx.skip();
       const quests = await storageB.ensureDailyQuests(DAY, 1);
       const gym = quests.find((q) => q.slug === "gym")!;
-      const r = await storageB.completeQuest(gym.id, { type: "gym_session", trained: "Back and biceps", minutes: 45 }, DAY);
+      const r = await storageB.completeQuest(gym.id, { type: "gym_session" }, DAY);
       expect(r).toEqual({ ok: true, alreadyDone: false, xpAwarded: 45 });
       const ev = await B.db.from("xp_events").select("amount").eq("quest_id", gym.id).single();
       expect(ev.data).toMatchObject({ amount: 45 });

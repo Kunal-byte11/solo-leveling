@@ -34,7 +34,7 @@ export function validProofFor(q: Pick<StoredQuest, "proofType" | "params" | "slu
     case "run_entry":
       return { type: "run_entry", km: q.params.target, minutes: Math.round(q.params.target * 7) };
     case "gym_session":
-      return { type: "gym_session", trained: "Chest and triceps", minutes: 45 };
+      return { type: "gym_session" };
     case "workout_log":
       return {
         type: "workout_log",

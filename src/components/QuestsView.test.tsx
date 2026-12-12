@@ -70,29 +70,13 @@ describe("proof dialog", () => {
     await waitFor(() => expect(states()[3]).toBe("done"));
   });
 
-  it("completes the gym quest from a short log of what you trained, for the flat XP", async () => {
+  it("completes the gym quest with one tap, for the flat XP", async () => {
     render(<QuestsView />);
     fireEvent.click(card("gym"));
-    const d = within(dialog());
-    change(d.getByLabelText("What did you train?"), "Back and biceps");
-    change(d.getByLabelText(/Time in minutes/), "50");
-    fireEvent.click(d.getByRole("button", { name: "Log workout" }));
+    fireEvent.click(within(dialog()).getByRole("button", { name: "I trained today" }));
     await waitFor(() => expect(states()[4]).toBe("done"));
     expect(screen.getByText("45 / 100 XP")).toBeInTheDocument();
   });
-
-  it("completes the gym quest without any minutes, and needs a description", async () => {
-    render(<QuestsView />);
-    fireEvent.click(card("gym"));
-    const d = within(dialog());
-    fireEvent.click(d.getByRole("button", { name: "Log workout" }));
-    expect(await d.findByRole("alert")).toHaveTextContent(/at least 2 characters/);
-    expect(states()[4]).not.toBe("done");
-    change(d.getByLabelText("What did you train?"), "Legs");
-    fireEvent.click(d.getByRole("button", { name: "Log workout" }));
-    await waitFor(() => expect(states()[4]).toBe("done"));
-  });
-
 });
 
 describe("focus session (AI quest)", () => {

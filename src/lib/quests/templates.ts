@@ -80,7 +80,7 @@ export const TEMPLATES: Template[] = [
     proofType: "gym_session",
     baseTarget: 0,
     unit: "workout",
-    title: () => "Gym: log today's workout",
+    title: () => "Gym: train today",
   },
   {
     slug: "redo",

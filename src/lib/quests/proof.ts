@@ -106,11 +106,10 @@ export const workoutLogSchema = z.object({
     .max(30),
 });
 
-/** A workout you did your own way (tracked in another app). Just what you trained and for how long. */
+/** Gym, your way: one tap marks it done. You track the workout itself in your own app. Older logs may carry details. */
 export const gymSessionSchema = z.object({
   type: z.literal("gym_session"),
-  trained: text("What you trained", 2, 120),
-  /** Optional. There is no minimum time: the gym quest is done when you log what you trained. */
+  trained: z.string().trim().max(120, "Too long (max 120)").optional(),
   minutes: z.number("Enter the minutes").int("Minutes must be a whole number").min(1).max(600).optional(),
   note: z.string().trim().max(500, "Note is too long (max 500)").optional(),
 });
