@@ -160,6 +160,8 @@ export function validateProof(
   const proof = parsed.data;
   // Gym quests made before the simple log still ask for a workout_log. They accept the simple log too, with no minimum.
   const legacyGym = proofType === "workout_log" && proof.type === "gym_session";
+  // One tap: every quest can be marked done with a plain check, with no form, timer or minimum.
+  if (proof.type === "check") return { ok: true, proof };
   if (proof.type !== proofType && !legacyGym) return { ok: false, error: `Expected ${proofType} proof` };
 
   const target = typeof params.target === "number" ? params.target : 0;

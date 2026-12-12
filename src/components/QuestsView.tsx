@@ -5,13 +5,11 @@ import {
   AI_ROADMAP,
   DSA_ROADMAP,
   deriveProgress,
-  findItem,
   nextAiTopic,
   nextWatchForTopic,
   watchLine,
 } from "@/lib/roadmap";
-import { DSA_DAILY_RESULTS, REDO_AFTER_DAYS } from "@/lib/dsa/config";
-import { bonusSlot } from "@/lib/dsa/daily";
+import { REDO_AFTER_DAYS } from "@/lib/dsa/config";
 import { dsaView } from "@/lib/dsa/state";
 import { displayQuest } from "@/lib/quests/display";
 import type { StoredQuest } from "@/lib/storage/types";
@@ -20,23 +18,16 @@ import { HudHeader } from "./HudHeader";
 import { PageTitle } from "./PageTitle";
 import { usePlayer } from "./PlayerProvider";
 import { DsaCardLine } from "./dsa/DsaCardLine";
-import { DsaPracticePanel } from "./dsa/DsaPracticePanel";
-import { FocusSessionForm } from "./proof/FocusSessionForm";
-import { QuestDialog } from "./proof/QuestDialog";
-import { RunForm } from "./proof/RunForm";
-import { WordLogForm } from "./proof/WordLogForm";
-import { draftKey } from "@/lib/gym/draft";
-import { GymLogForm } from "./proof/GymLogForm";
-import { GymQuestForm } from "./proof/GymQuestForm";
 import { QuestCard, type QuestState } from "./QuestCard";
 import { StatusSummary } from "./StatusSummary";
 
 export function QuestsView() {
   const {
-    quests, history, watched, routine, dsaRows, schemaV7, penalties, player, day, restToday, schemaReady, connected,
-    loading, error, completeQuest, logDsaResult, skipDsaProblem, spendRest, dismissPenalties,
+    quests, history, watched, dsaRows, schemaV7, penalties, player, day, restToday, schemaReady, connected,
+    loading, error, completeQuest, spendRest, dismissPenalties,
   } = usePlayer();
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [tapError, setTapError] = useState<string | null>(null);
+  const [saving, setSaving] = useState<string | null>(null);
   const [restError, setRestError] = useState<string | null>(null);
 
   const progress = useMemo(() => deriveProgress(history, dsaRows), [history, dsaRows]);
@@ -46,8 +37,6 @@ export function QuestsView() {
   const requiredDone = required.filter((q) => q.completedAt).length;
   const allDone = required.length > 0 && requiredDone === required.length;
   const nextId = required.find((q) => !q.completedAt)?.id;
-  // A quest that just completed (for example the second DSA result) closes its own dialog.
-  const open = quests.find((q) => q.id === openId && !q.completedAt) ?? null;
   const aiNext = useMemo(() => nextAiTopic(AI_ROADMAP, progress), [progress]);
   // The video link follows the quest's topic, not the playlist order.
   const watch = useMemo(
@@ -59,7 +48,6 @@ export function QuestsView() {
   const stateOf = (q: StoredQuest): QuestState =>
     q.completedAt ? "done" : q.id === nextId ? "next" : "todo";
 
-  const titleOf = (id: string) => findItem(DSA_ROADMAP, id)?.item.title ?? id;
 
   function hintFor(q: StoredQuest): { hint?: string; locked?: boolean } {
     if (q.slug === "dsa") {
@@ -76,76 +64,15 @@ export function QuestsView() {
     return {};
   }
 
-  async function submit(quest: StoredQuest, proof: unknown): Promise<string | null> {
-    const result = await completeQuest(quest.id, proof);
-    if (!result.ok) return result.error;
-    setOpenId(null);
-    return null;
+  /** One tap marks a quest done. No forms, timers or minimums. */
+  async function tick(quest: StoredQuest) {
+    if (saving) return;
+    setSaving(quest.id);
+    setTapError(null);
+    const result = await completeQuest(quest.id, { type: "check" });
+    setSaving(null);
+    if (!result.ok) setTapError(result.error);
   }
-
-  function form(q: StoredQuest) {
-    const send = (proof: unknown) => submit(q, proof);
-    switch (q.proofType) {
-      case "problem_log": {
-        // No typing: results are tapped and saved one by one, and the last one completes the quest.
-        const redo = q.slug === "redo";
-        return (
-          <DsaPracticePanel
-            mode={redo ? "redo" : "dsa"}
-            slots={redo ? [bonusSlot(view?.redoCurrent ?? null)] : (view?.plan ?? [])}
-            needed={redo ? 1 : DSA_DAILY_RESULTS}
-            logged={redo ? (view?.todaysRedo ?? []) : (view?.todaysDsa ?? [])}
-            canSkip={view?.canSkip ?? false}
-            ready={schemaV7 || !connected}
-            onResult={logDsaResult}
-            onSkip={skipDsaProblem}
-            titleOf={titleOf}
-          />
-        );
-      }
-      case "focus_session":
-        if (q.slug === "penalty") {
-          return (
-            <FocusSessionForm
-              target={q.params.target}
-              timerKey={`focus-timer:${q.id}`}
-              next={null}
-              heading="You missed a day. Spend this time on what you skipped, then write what you covered."
-              onSubmit={send}
-            />
-          );
-        }
-        return (
-          <FocusSessionForm
-            target={q.params.target}
-            timerKey={`focus-timer:${q.id}`}
-            next={aiNext}
-            watch={watch}
-            onSubmit={send}
-          />
-        );
-      case "word_log":
-        return <WordLogForm count={q.params.target} onSubmit={send} />;
-      case "run_entry":
-        return <RunForm target={q.params.target} onSubmit={send} />;
-      case "gym_session":
-        return <GymLogForm onSubmit={send} />;
-      case "workout_log":
-        return (
-          <GymQuestForm
-            draftKey={draftKey(q.id)}
-            minSets={q.params.target}
-            routine={routine}
-            day={day ?? ""}
-            history={history}
-            onSubmit={send}
-          />
-        );
-      case "check":
-        return null;
-    }
-  }
-
   return (
     <div className="space-y-5">
       <GateBanner allDone={allDone} rest={restToday} />
@@ -182,6 +109,11 @@ export function QuestsView() {
               Could not load your data: {error}
             </p>
           ) : null}
+          {tapError ? (
+            <p role="alert" className="border border-danger p-3 text-sm text-danger">
+              {tapError}
+            </p>
+          ) : null}
           {loading ? (
             <p className="notice-panel p-3 text-xs">Loading quests...</p>
           ) : (
@@ -190,10 +122,9 @@ export function QuestsView() {
                 <QuestCard
                   key={q.id}
                   quest={shown(q)}
-                  count={q.slug === "dsa" ? { done: view?.todaysDsa.length ?? 0, of: DSA_DAILY_RESULTS } : undefined}
                   index={i}
                   state={stateOf(q)}
-                  onSelect={() => setOpenId(q.id)}
+                  onSelect={() => void tick(q)}
                   watch={q.slug === "ai" ? (watch ?? undefined) : undefined}
                   {...hintFor(q)}
                 >
@@ -228,11 +159,6 @@ export function QuestsView() {
           <StatusSummary done={requiredDone} total={required.length} />
         </aside>
       </div>
-      {open ? (
-        <QuestDialog key={open.id} quest={shown(open)} onClose={() => setOpenId(null)}>
-          {form(open)}
-        </QuestDialog>
-      ) : null}
     </div>
   );
 }

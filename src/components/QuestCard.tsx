@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { PROOF_LABEL } from "@/lib/quests/labels";
 import type { StoredQuest } from "@/lib/storage/types";
 
 export type QuestState = "todo" | "next" | "done";
@@ -53,9 +52,9 @@ export function QuestCard({ quest, index, state, onSelect, hint, count, locked, 
           <span className={`block font-medium ${done ? "line-through" : ""}`}>{quest.title}</span>
           {hint && !done ? <span className="mt-1 block text-sm text-muted">{hint}</span> : null}
           <span className="mt-1.5 flex flex-wrap gap-2">
-            <span className="border border-line px-1.5 py-0.5 font-mono text-xs uppercase tracking-wider text-muted">
-              {PROOF_LABEL[quest.proofType]}
-            </span>
+            {done ? null : (
+              <span className="border border-line px-1.5 py-0.5 font-mono text-xs uppercase tracking-wider text-muted">Tap when done</span>
+            )}
             {count && !done ? (
               <span data-testid="quest-count" className="border border-glow px-1.5 py-0.5 font-mono text-xs uppercase tracking-wider text-glow">
                 {Math.min(count.done, count.of)}/{count.of} logged

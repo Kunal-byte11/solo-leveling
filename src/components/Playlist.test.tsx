@@ -6,7 +6,6 @@ import { renderWithPlayer as render } from "@/test/render";
 import { AI_ROADMAP, allVideos, chapterMark, videoMark } from "@/lib/roadmap";
 
 const py = allVideos(AI_ROADMAP).find((v) => v.label === "Python full course")!;
-const card = (slug: string) => screen.getAllByRole("button").filter((b) => b.hasAttribute("data-state"))[["dsa", "ai"].indexOf(slug)];
 const watchLink = () => screen.getByRole("link", { name: /Watch next/ });
 
 const loops = py.chapters.find((c) => c.title.startsWith("Loops concept"))!;
@@ -55,22 +54,9 @@ describe("AI quest card", () => {
     expect(screen.getByText(/marked every video chapter for this topic/)).toBeInTheDocument();
   });
 
-  it("appears on the AI card only, and the same link sits inside the AI proof dialog", () => {
+  it("appears on the AI card only", () => {
     render(<QuestsView />);
     expect(screen.getAllByRole("link", { name: /Watch next/ })).toHaveLength(1);
-    fireEvent.click(card("ai"));
-    const inDialog = within(screen.getByRole("dialog")).getByRole("link", { name: /Watch next/ });
-    expect(inDialog).toHaveAttribute("target", "_blank");
-    expect(inDialog.className).toContain("text-[13px]");
-  });
-
-  it("keeps timer plus summary as the proof", () => {
-    render(<QuestsView />);
-    fireEvent.click(card("ai"));
-    const d = within(screen.getByRole("dialog"));
-    expect(d.getByLabelText("Elapsed time")).toBeInTheDocument();
-    expect(d.getByLabelText(/what did you learn/i)).toBeInTheDocument();
-    expect(d.getByRole("button", { name: "Submit proof" })).toBeDisabled();
   });
 });
 

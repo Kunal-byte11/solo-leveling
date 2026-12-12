@@ -77,8 +77,14 @@ describe("validateProof", () => {
   });
 
   it("rejects proof of the wrong type for the quest", () => {
-    const r = validateProof("run_entry", { target: 2 }, { type: "check" });
+    const r = validateProof("run_entry", { target: 2 }, { type: "word_log", duolingoDone: true, words: [{ word: "brave", sentence: "She was brave all day." }] });
     expect(r).toEqual({ ok: false, error: "Expected run_entry proof" });
+  });
+
+  it("accepts a plain tick for every quest, with no target to meet", () => {
+    for (const t of ["problem_log", "focus_session", "word_log", "run_entry", "workout_log", "gym_session"] as const) {
+      expect(validateProof(t, { target: 99 }, { type: "check" }), t).toEqual({ ok: true, proof: { type: "check" } });
+    }
   });
 
   it("rejects an English log with the Duolingo box unchecked", () => {

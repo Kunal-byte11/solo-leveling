@@ -252,6 +252,13 @@ describe.skipIf(!configured)("Supabase live: RLS isolation and storage contract"
       ready = !(await A.db.from("xp_events").select("detail").limit(1)).error;
       if (!ready) console.warn("Migration 0006 is not applied: its live tests are skipped.");
     });
+    it("one tap completes any quest in the real database, for its full XP", async (ctx) => {
+      if (!ready) ctx.skip();
+      const quests = await storageB.ensureDailyQuests(DAY, 1);
+      const ai = quests.find((q) => q.slug === "ai")!;
+      expect(await storageB.completeQuest(ai.id, { type: "check" }, DAY)).toEqual({ ok: true, alreadyDone: false, xpAwarded: ai.xp });
+      expect(await storageB.completeQuest(ai.id, { type: "check" }, DAY)).toMatchObject({ ok: true, alreadyDone: true, xpAwarded: 0 });
+    });
     it("pays the flat XP for a simple gym log and stores it with the XP event", async (ctx) => {
       if (!ready) ctx.skip();
       const quests = await storageB.ensureDailyQuests(DAY, 1);
