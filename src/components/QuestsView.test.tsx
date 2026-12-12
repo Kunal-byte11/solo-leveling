@@ -2,7 +2,6 @@ import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { QuestsView } from "./QuestsView";
 import { makeQuests, renderWithPlayer as render } from "@/test/render";
-import { starterRoutine } from "@/lib/gym/starters";
 
 const cards = () => screen.getAllByRole("button").filter((b) => b.hasAttribute("data-state"));
 const states = () => cards().map((b) => b.getAttribute("data-state"));
@@ -71,33 +70,29 @@ describe("proof dialog", () => {
     await waitFor(() => expect(states()[3]).toBe("done"));
   });
 
-  it("completes the gym quest from a guided workout, with volume XP for the extra sets", async () => {
-    // Tuesday is the Pull session in the starter plan: 6 exercises, 17 sets in total.
-    render(<QuestsView />, { routine: starterRoutine("ppl", "r") });
+  it("completes the gym quest from a short log of what you trained, for the flat XP", async () => {
+    render(<QuestsView />);
     fireEvent.click(card("gym"));
     const d = within(dialog());
-    expect(d.getByRole("combobox", { name: "Session" })).toHaveValue("pull");
-    // Every first-time lift already has a starting weight, so just work through it one exercise at a time.
-    for (let i = 0; i < 6; i++) {
-      for (const b of d.getAllByRole("button", { name: /set \d+ done$/ })) fireEvent.click(b);
-      if (i < 5) fireEvent.click(d.getByRole("button", { name: /Next/ }));
-    }
-    expect(d.getByTestId("set-count")).toHaveTextContent(/exercise 6\/6 · 17\/17 sets/i);
-    fireEvent.click(d.getByRole("button", { name: "Finish workout" }));
+    change(d.getByLabelText("What did you train?"), "Back and biceps");
+    change(d.getByLabelText(/Time in minutes/), "50");
+    fireEvent.click(d.getByRole("button", { name: "Log workout" }));
     await waitFor(() => expect(states()[4]).toBe("done"));
-    // 45 base + 9 for the 9 sets beyond the minimum of 8. A first workout has no records to beat.
-    expect(screen.getByText("54 / 100 XP")).toBeInTheDocument();
+    expect(screen.getByText("45 / 100 XP")).toBeInTheDocument();
   });
 
-  it("refuses a workout below the minimum sets and keeps the quest open", async () => {
-    render(<QuestsView />, { routine: starterRoutine("ppl", "r") });
+  it("completes the gym quest without any minutes, and needs a description", async () => {
+    render(<QuestsView />);
     fireEvent.click(card("gym"));
     const d = within(dialog());
-    fireEvent.click(d.getAllByRole("button", { name: /set \d+ done$/ })[0]);
-    fireEvent.click(d.getByRole("button", { name: "Finish workout" }));
-    expect(await d.findByRole("alert")).toHaveTextContent("Log at least 8 sets");
+    fireEvent.click(d.getByRole("button", { name: "Log workout" }));
+    expect(await d.findByRole("alert")).toHaveTextContent(/at least 2 characters/);
     expect(states()[4]).not.toBe("done");
+    change(d.getByLabelText("What did you train?"), "Legs");
+    fireEvent.click(d.getByRole("button", { name: "Log workout" }));
+    await waitFor(() => expect(states()[4]).toBe("done"));
   });
+
 });
 
 describe("focus session (AI quest)", () => {

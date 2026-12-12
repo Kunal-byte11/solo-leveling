@@ -26,6 +26,7 @@ import { QuestDialog } from "./proof/QuestDialog";
 import { RunForm } from "./proof/RunForm";
 import { WordLogForm } from "./proof/WordLogForm";
 import { draftKey } from "@/lib/gym/draft";
+import { GymLogForm } from "./proof/GymLogForm";
 import { GymQuestForm } from "./proof/GymQuestForm";
 import { QuestCard, type QuestState } from "./QuestCard";
 import { StatusSummary } from "./StatusSummary";
@@ -127,6 +128,8 @@ export function QuestsView() {
         return <WordLogForm count={q.params.target} onSubmit={send} />;
       case "run_entry":
         return <RunForm target={q.params.target} onSubmit={send} />;
+      case "gym_session":
+        return <GymLogForm onSubmit={send} />;
       case "workout_log":
         return (
           <GymQuestForm

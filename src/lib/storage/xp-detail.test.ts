@@ -12,7 +12,13 @@ const workout = (benchKg: number, benchSets = 4) => ({
   ],
 });
 let s: FakeStorage;
-const gymOn = async (day: string): Promise<StoredQuest> => (await s.ensureDailyQuests(day, 1)).find((q) => q.slug === "gym")!;
+// These cover the older set-by-set gym quest, which phones may still hold from before the simple gym log.
+const gymOn = async (day: string): Promise<StoredQuest> => {
+  const q = (await s.ensureDailyQuests(day, 1)).find((x) => x.slug === "gym")!;
+  q.proofType = "workout_log";
+  q.params = { target: 8, unit: "sets" };
+  return q;
+};
 
 beforeEach(() => {
   s = new FakeStorage({ ...createPlayer() });

@@ -252,15 +252,14 @@ describe.skipIf(!configured)("Supabase live: RLS isolation and storage contract"
       ready = !(await A.db.from("xp_events").select("detail").limit(1)).error;
       if (!ready) console.warn("Migration 0006 is not applied: its live tests are skipped.");
     });
-    it("stores the record count with the XP when a workout is finished", async (ctx) => {
+    it("pays the flat XP for a simple gym log and stores it with the XP event", async (ctx) => {
       if (!ready) ctx.skip();
       const quests = await storageB.ensureDailyQuests(DAY, 1);
       const gym = quests.find((q) => q.slug === "gym")!;
-      const sets = (n: number, w: number) => Array.from({ length: n }, () => ({ reps: 8, weightKg: w }));
-      const r = await storageB.completeQuest(gym.id, { type: "workout_log", exercises: [{ exerciseId: "0025", name: "barbell bench press", sets: sets(5, 60) }, { exerciseId: "0027", name: "barbell bent over row", sets: sets(5, 50) }] }, DAY);
-      expect(r).toEqual({ ok: true, alreadyDone: false, xpAwarded: 47 }); // 45 + 2 extra sets, no earlier workout so no record
-      const ev = await B.db.from("xp_events").select("amount,detail").eq("quest_id", gym.id).single();
-      expect(ev.data).toMatchObject({ amount: 47, detail: { prs: 0, volume: 2 } });
+      const r = await storageB.completeQuest(gym.id, { type: "gym_session", trained: "Back and biceps", minutes: 45 }, DAY);
+      expect(r).toEqual({ ok: true, alreadyDone: false, xpAwarded: 45 });
+      const ev = await B.db.from("xp_events").select("amount").eq("quest_id", gym.id).single();
+      expect(ev.data).toMatchObject({ amount: 45 });
     });
   });
 

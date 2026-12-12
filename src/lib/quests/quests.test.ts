@@ -38,8 +38,8 @@ describe("generateDailyQuests", () => {
     expect(l11.ai).toBe(72);
     expect(l1.dsa).toBe(DSA_DAILY_RESULTS);
     expect(l11.dsa).toBe(DSA_DAILY_RESULTS);
-    expect(l1.gym).toBe(8);
-    expect(l11.gym).toBe(8);
+    expect(l1.gym).toBe(0);
+    expect(l11.gym).toBe(0);
     expect(l11.redo).toBe(1);
   });
 

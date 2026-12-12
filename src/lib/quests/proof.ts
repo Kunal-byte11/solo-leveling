@@ -10,6 +10,7 @@ export const PROOF_TYPES = [
   "word_log",
   "run_entry",
   "workout_log",
+  "gym_session",
   "check",
 ] as const;
 export type ProofType = (typeof PROOF_TYPES)[number];
@@ -105,6 +106,14 @@ export const workoutLogSchema = z.object({
     .max(30),
 });
 
+/** A workout you did your own way (tracked in another app). Just what you trained and for how long. */
+export const gymSessionSchema = z.object({
+  type: z.literal("gym_session"),
+  trained: text("What you trained", 2, 120),
+  /** Optional. There is no minimum time: the gym quest is done when you log what you trained. */
+  minutes: z.number("Enter the minutes").int("Minutes must be a whole number").min(1).max(600).optional(),
+  note: z.string().trim().max(500, "Note is too long (max 500)").optional(),
+});
 export const checkSchema = z.object({ type: z.literal("check") });
 
 export const proofSchema = z.discriminatedUnion("type", [
@@ -113,6 +122,7 @@ export const proofSchema = z.discriminatedUnion("type", [
   wordLogSchema,
   runEntrySchema,
   workoutLogSchema,
+  gymSessionSchema,
   checkSchema,
 ]);
 export type Proof = z.infer<typeof proofSchema>;
@@ -149,7 +159,9 @@ export function validateProof(
   const parsed = proofSchema.safeParse(raw);
   if (!parsed.success) return { ok: false, error: firstIssue(parsed.error) };
   const proof = parsed.data;
-  if (proof.type !== proofType) return { ok: false, error: `Expected ${proofType} proof` };
+  // Gym quests made before the simple log still ask for a workout_log. They accept the simple log too, with no minimum.
+  const legacyGym = proofType === "workout_log" && proof.type === "gym_session";
+  if (proof.type !== proofType && !legacyGym) return { ok: false, error: `Expected ${proofType} proof` };
 
   const target = typeof params.target === "number" ? params.target : 0;
   switch (proof.type) {

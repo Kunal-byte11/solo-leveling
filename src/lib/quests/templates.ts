@@ -1,6 +1,6 @@
 import type { StatKey } from "@/lib/engine/config";
 import { DSA_DAILY_RESULTS } from "@/lib/dsa/config";
-import { GYM_MIN_SETS, PENALTY_QUEST_MINUTES } from "@/lib/engine/config";
+import { PENALTY_QUEST_MINUTES } from "@/lib/engine/config";
 import { scaledTarget } from "@/lib/engine/difficulty";
 import type { Day } from "@/lib/engine/dates";
 import type { ProofType } from "./proof";
@@ -77,10 +77,10 @@ export const TEMPLATES: Template[] = [
     stat: "str",
     xp: 45,
     required: true,
-    proofType: "workout_log",
-    baseTarget: GYM_MIN_SETS,
-    unit: "sets",
-    title: (n) => `Gym: complete today's workout (${n}+ sets)`,
+    proofType: "gym_session",
+    baseTarget: 0,
+    unit: "workout",
+    title: () => "Gym: log today's workout",
   },
   {
     slug: "redo",

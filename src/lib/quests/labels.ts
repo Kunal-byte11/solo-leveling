@@ -6,6 +6,7 @@ export const PROOF_LABEL: Record<ProofType, string> = {
   word_log: "Word log",
   run_entry: "Distance + time",
   workout_log: "Workout log",
+  gym_session: "Gym log",
   check: "Check-off",
 };
 
