@@ -220,6 +220,8 @@ type Props = {
   connectionError?: string | null;
 };
 
+/** At most one refresh per this many ms when you come back to the app. */
+export const REFRESH_MIN_GAP_MS = 5_000;
 const DAY_CHECK_MS = 60_000;
 
 export function PlayerProvider({
@@ -300,6 +302,24 @@ export function PlayerProvider({
     void load();
   }, [storage, load]);
 
+  // Coming back to the app (switching tabs, reopening the installed app on the phone): read the latest data again,
+  // so a quest finished on another device shows as done here too. Skipped while a quest is being saved.
+  useEffect(() => {
+    if (!storage) return;
+    let last = Date.now();
+    const onVisible = () => {
+      if (document.visibilityState !== "visible" || busy.current) return;
+      if (Date.now() - last < REFRESH_MIN_GAP_MS) return;
+      last = Date.now();
+      void load();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", onVisible);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", onVisible);
+    };
+  }, [storage, load]);
   // New calendar day while the app is open: settle yesterday and fetch the new day's quests.
   useEffect(() => {
     if (!storage) return;

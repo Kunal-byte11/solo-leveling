@@ -530,6 +530,8 @@ export class SupabaseStorage implements GameStorage {
             .from("xp_events")
             .select((await this.hasXpDetail()) ? "day,amount,reason,quest_id,detail" : "day,amount,reason,quest_id")
             .eq("user_id", uid)
+            // In the order they were earned. The id is random, so it is only the tie-breaker.
+            .order("created_at")
             .order("id")
             .range(a, b) as unknown as PromiseLike<{
             data: { day: string; amount: number; reason: string; quest_id: string | null; detail?: Record<string, unknown> }[] | null;
@@ -668,8 +670,11 @@ export class SupabaseStorage implements GameStorage {
     if (completions.length) fail("restore completions", (await this.db.from("quest_completions").insert(completions)).error);
 
     const hasDetail = await this.hasXpDetail();
-    const events = file.xpEvents.map((e) => ({
+    // Each event gets its own timestamp, so the backup's order survives the restore (see the DSA rows below).
+    const eventBase = Date.now() - file.xpEvents.length;
+    const events = file.xpEvents.map((e, i) => ({
       user_id: uid,
+      created_at: new Date(eventBase + i).toISOString(),
       day: e.day,
       amount: e.amount,
       reason: e.reason,
