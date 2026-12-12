@@ -109,6 +109,6 @@ describe("everything reads from the theme", () => {
     expect(hits).toEqual([]);
   });
   it("the service worker drops the old cache, so installed phones do not keep the old blue icons", () => {
-    expect(read("public/sw.js")).toMatch(/const CACHE = "shell-v3"/);
+    expect(read("public/sw.js")).toMatch(/const CACHE = "shell-v4"/);
   });
 });
